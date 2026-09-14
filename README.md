@@ -7,7 +7,7 @@
 
 ## 🎯 Compétences
 
-**Finance Quantitative** • Analyse économétrique • Machine Learning • Backtesting • Python • R • Excel
+**Finance Quantitative** • Analyse économétrique • Machine Learning • Backtesting • Python • R • SAS • Excel
 
 ---
 
@@ -38,19 +38,25 @@ Analyse multi-actifs (S&P500, Orange, Danone, CAC40) sur 5 ans
 - **Outils** : R, quantmod, ggplot2, régression autocorrélation
 - [💻 Script R](./Finance.R)
 
-### 🛢️ Mémoire Master 1 - Econométrie
-Base trimestrielle 2010-2024 : Impact chocs pétroliers sur le risque de defaut souverain du Nigeria 
-- **Données** : 60 trimestres, 20 variables (pétrole, macro, dette)
-- **Méthodes** : Interpolation Denton-Cholette, agrégation multi-sources
-- [💻 Script R](./projet.R)
 
+### 🛢️ Mémoire Master 1 - Econométrie
+Base trimestrielle 2010-2024 : Impact chocs pétroliers sur le risque de défaut souverain du Nigeria 
+- **Données** : 60 trimestres (49 pour le ratio dette/PIB), 20 variables (pétrole, macro, dette)
+- **Méthodes** : MCO (Newey-West), VAR (Cholesky, IRF bootstrap 10 000 réplications), interpolation Denton-Cholette, tests de stationnarité (ADF/KPSS/PP + ERS/Schmidt-Phillips/Zivot-Andrews)
+- **Résultat clé** : l'effet du prix du pétrole sur le spread souverain est indirect et conditionnel au canal budgétaire
+  - MCO — canal dette publique : prix réel du pétrole significatif à 1% (β = -0.121, p < 0.001) ; ratio dette/PIB significatif à 1% (β = 1.973, p = 0.002)
+  - VAR4 réordonné (choc structurel sur le ratio dette/PIB) : réponse du spread jusqu'à **+0.63 à +0.70 pp** au 3ème trimestre, IC à 90% excluant zéro sur 4 à 6 trimestres
+  - Chaîne de transmission validée : choc pétrolier négatif → baisse des recettes → hausse de l'endettement → dégradation du spread souverain
+  - Canaux court terme (taux de change, inflation) non significatifs, contrairement au canal budgétaire structurel
+- **Conclusion** : c'est moins le niveau du prix du pétrole que la gestion budgétaire de la rente pétrolière qui détermine le risque souverain perçu par les marchés
+- [📄 Mémoire complet](./Memoire.pdf)  [💻 Script R](./projet.R)
 ---
 
 ## 🛠️ Stack Technique
 
 | Domaine | Technologies |
 |---------|-------------|
-| **Langages** | Python, R, Excel |
+| **Langages** | Python, R, SAS, Excel |
 | **ML/Stats** | scikit-learn, imbalanced-learn, tseries |
 | **Viz** | matplotlib, seaborn, ggplot2 |
 | **Finance** | quantmod, Yahoo Finance API |
