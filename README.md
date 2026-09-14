@@ -103,8 +103,10 @@ Rscript projet.R
 - **Analyse capgemini.xlsx** - Backtesting stratégies trading
 - **Finance.R** - Analyse rendements boursiers
 - **projet.R** - Construction base Nigeria
+-**Memoire.pdf** - Mémoire : Impact des chocs pétroliers sur le risque de défaut souverain au Nigeria (2010-2024)
 - **Impact du niveau d'éducation en Malaisie.docx** - Étude économique
 
 ---
 
-**Dernière mise à jour** : Fevrier 2026
+**Dernière mise à jour** : Septembre  2026
+
