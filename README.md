@@ -7,7 +7,7 @@
 
 ## 🎯 Compétences
 
-**Finance Quantitative** • Analyse économétrique • Machine Learning • Backtesting • Python • R • SAS • Excel
+**Finance Quantitative** • Analyse économétrique • Machine Learning • Backtesting • Python • R • SAS • Excel • Power BI (Power Query, DAX)
 
 ---
 
@@ -38,6 +38,37 @@ Analyse multi-actifs (S&P500, Orange, Danone, CAC40) sur 5 ans
 - **Outils** : R, quantmod, ggplot2, régression autocorrélation
 - [💻 Script R](./Finance.R)
 
+### 📊 Dashboard Ventes - Power BI
+Tableau de bord de suivi commercial 2023 : 1 043 lignes de ventes, 500 commandes, 4 régions, 8 produits
+- **Nettoyage (Power Query)** : à partir d'une table source unique, création d'un **modèle en étoile** — table de faits `ventes` + dimensions `clients`, `produits`, `regions` (sélection des colonnes, suppression des doublons, tri, renommage en français)
+- **Modèle** : relations 1-N (`ventes` → `clients` / `produits` / `regions`), table dédiée aux mesures
+- **Mesures DAX** : Total ventes, Nombre de commandes, Commande moyenne, Quantité vendue, Commandes annulées (nombre, montant, %), CA du dernier jour
+- **Pages** : *Suivi des ventes* (KPI, évolution mensuelle, ventes par région/catégorie, top clients) • *Ventes annulées* (taux et montant d'annulation, évolution, répartition par produit) + info-bulles personnalisées et signets
+- **Résultats** : **2,40 M€** de CA • commande moyenne **≈ 4 796 €** • **24,6 %** des commandes annulées (**550 k€**)
+- [📊 Fichier Power BI](./sales.pbix)
+
+<details>
+<summary>Voir les mesures DAX</summary>
+
+```dax
+Total ventes = SUM(ventes[prix_total])
+Nombre de commandes = DISTINCTCOUNT(ventes[id_commande])
+Commande moyenne = DIVIDE([Total ventes], [Nombre de commandes], 0)
+Quantite vendue = SUM(ventes[quantite])
+
+Total Commande annulées =
+    CALCULATE(DISTINCTCOUNT(ventes[id_commande]), ventes[statut_commande] = "Cancelled")
+Montant Commandes annulées =
+    CALCULATE(SUM(ventes[prix_total]), ventes[statut_commande] = "Cancelled")
+Pourcentage commandes annulées =
+    DIVIDE([Total Commande annulées], [Nombre de commandes], 0)
+
+ca_last_mois =
+    VAR mois_max = LASTDATE(ventes[date_commande])
+    RETURN CALCULATE(SUM(ventes[prix_total]), ventes[date_commande] = mois_max)
+```
+</details>
+
 
 ### 🛢️ Mémoire Master 1 - Econométrie
 Base trimestrielle 2010-2024 : Impact chocs pétroliers sur le risque de défaut souverain du Nigeria 
@@ -56,9 +87,9 @@ Base trimestrielle 2010-2024 : Impact chocs pétroliers sur le risque de défaut
 
 | Domaine | Technologies |
 |---------|-------------|
-| **Langages** | Python, R, SAS, Excel |
+| **Langages** | Python, R, SAS, Excel, DAX, M (Power Query) |
 | **ML/Stats** | scikit-learn, imbalanced-learn, tseries |
-| **Viz** | matplotlib, seaborn, ggplot2 |
+| **Viz / BI** | matplotlib, seaborn, ggplot2, Power BI |
 | **Finance** | quantmod, Yahoo Finance API |
 | **Data** | pandas, numpy, dplyr, tempdisagg |
 
@@ -72,6 +103,7 @@ Base trimestrielle 2010-2024 : Impact chocs pétroliers sur le risque de défaut
 ✓ Trading algo : +1,218€ stratégie RSI (vs +64€ MM)
 ✓ Base économétrique : 60 trimestres × 20 variables (6 sources)
 ✓ Analyse quantitative : Sharpe, optimisation portefeuille, tests autocorrélation
+✓ Dashboard Power BI : modèle en étoile + 8 mesures DAX, 2,40 M€ de CA suivis
 ```
 
 ---
@@ -103,10 +135,10 @@ Rscript projet.R
 - **Analyse capgemini.xlsx** - Backtesting stratégies trading
 - **Finance.R** - Analyse rendements boursiers
 - **projet.R** - Construction base Nigeria
--**Memoire.pdf** - Mémoire : Impact des chocs pétroliers sur le risque de défaut souverain au Nigeria (2010-2024)
+- **sales.pbix** - Dashboard Power BI de suivi des ventes (Power Query + DAX)
+- **Memoire.pdf** - Mémoire : Impact des chocs pétroliers sur le risque de défaut souverain au Nigeria (2010-2024)
 - **Impact du niveau d'éducation en Malaisie.docx** - Étude économique
 
 ---
 
-**Dernière mise à jour** : Septembre  2026
-
+**Dernière mise à jour** : Novembre 2026
