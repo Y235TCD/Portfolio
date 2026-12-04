@@ -16,7 +16,7 @@
 | Détection de fraude bancaire | Machine learning | Python | [Notebook](./Projet%20kaggle%202.ipynb) |
 | Chocs pétroliers et risque souverain (Nigeria) | Économétrie | R | [Mémoire](./Memoire.pdf) · [Script](./projet.R) |
 | Backtesting de stratégies sur Capgemini | Trading | Excel | [Fichier](./Analyse%20capgemini.xlsx) |
-| Rendements boursiers multi-actifs | Finance quantitative | R | [Script](./Finance.R) |
+| Rendements boursiers et portefeuille Orange–Danone | Finance quantitative | R | [Script](./Finance.R) |
 | Dashboard de suivi des ventes | BI | Power BI | [Fichier](./sales.pbix) |
 | Accès aux centres de santé (Centre-Val de Loire) | Géodata / dataviz | R Shiny | [Application en ligne](https://01a2426a-7ed6-c5a3-65d3-1118cbc3dedd.share.connect.posit.cloud/) · [Code](./dashboard-centres-sante-cvl) |
 
@@ -50,8 +50,13 @@
 Comparaison de trois stratégies (filtres, moyennes mobiles, RSI) sur 1 286 jours (2020-2024)
 - **Résultat** : RSI 30 j / 20 % = **+1 218 €**, contre +64 € pour les moyennes mobiles
 
-### 📈 Rendements boursiers
-S&P 500, CAC 40, Orange et Danone sur 5 ans : volatilité, skewness, ratio de Sharpe, autocorrélation, optimisation de portefeuille (quantmod, ggplot2)
+### 📈 Rendements boursiers et portefeuille Orange–Danone
+S&P 500, CAC 40, Orange et Danone, 12/2020 – 11/2025 (quantmod, ggplot2)
+- **Indicateurs** : rendement et volatilité annualisés, ratio de Sharpe, skewness, perte maximale, corrélations
+- **Portefeuille** : frontière rendement/risque Orange–Danone et portefeuille de variance minimale
+- **Résultat** : Orange a le meilleur Sharpe (**0,83**) ; un portefeuille **41 % Orange / 59 % Danone** ramène la volatilité à **13,4 %**, sous celle de chaque titre
+
+<p align="center"><img src="figures/rendements.jpg" width="75%" alt="Frontière rendement/risque Orange–Danone"></p>
 
 ### 📊 Dashboard ventes (Power BI)
 Données 2023 : 1 043 lignes, 500 commandes, 4 régions

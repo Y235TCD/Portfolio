@@ -1,31 +1,45 @@
 # =============================================================================
-# Analyse des rendements boursiers : S&P500 et multi-actifs (Orange, Danone, CAC40)
+# Analyse des rendements boursiers : S&P 500 et multi-actifs (Orange, Danone, CAC 40)
 # Auteur : Saleh Ben Haliki Youssouf
 # L3 Finance
 # =============================================================================
+#
+# Modifications (décembre 2026) :
+# - Packages : library(pacman) + p_load() au lieu de install.packages() à chaque lancement
+# - Période figée (01/12/2020 - 30/11/2025) au lieu de Sys.Date() : résultats reproductibles
+# - Statistiques calculées sur les rendements SIMPLES mensuels : la formule d'annualisation
+#   (1 + moyenne)^12 - 1 était appliquée à des log-rendements, elle est juste sur des rendements simples
+# - Risque de portefeuille (sections 10-11) : calculé sur les RENDEMENTS mensuels
+#   et non plus sur les prix ajustés (variance des niveaux de prix = sans sens financier)
+# - Fusion des prix : na.omit() pour ne garder que les dates communes aux trois actifs
+# - Régressions : séries converties en numérique (as.numeric) pour éviter les soucis d'alignement xts
+# - Ajout : tableau récapitulatif par actif (rendement, volatilité, Sharpe, skewness, perte maximale)
+#   enregistré dans resultats/resume_actifs.csv
+# - Ajout : frontière rendement/risque Orange-Danone, portefeuille de variance minimale,
+#   figure enregistrée dans figures/rendements.jpg
+# =============================================================================
 
 # =============================================================================
-#  Installation et chargement des packages nécessaires
+#  Chargement des packages
 # =============================================================================
-install.packages(c("quantmod", "moments"))
-library(quantmod)
-library(moments)
-library(ggplot2)
-library(zoo)
-library(xts)
+library(pacman)
+p_load(quantmod, moments, ggplot2, zoo, xts, scales)
+
+dir.create("figures", showWarnings = FALSE)
+dir.create("resultats", showWarnings = FALSE)
 
 # =============================================================================
-# 1. Définition de la période d'étude
+# 1. Définition de la période d'étude (figée)
 # =============================================================================
-time_period <- 5  # en années
-end_date <- Sys.Date()                          # Date actuelle
-start_date <- end_date - 365 * time_period      # Date de début
+start_date <- as.Date("2020-12-01")
+end_date   <- as.Date("2025-11-30")
+risk_free_rate <- 3          # taux sans risque annuel en %, utilisé pour le ratio de Sharpe
 
 # =============================================================================
 # 2. Fonction pour récupérer les rendements quotidiens
 # =============================================================================
 get_daily_stock_return.fct <- function(ticker.arg, start_date.arg, end_date.arg) {
-  
+
   price.xts <- getSymbols(
     Symbols = ticker.arg,
     src = "yahoo",
@@ -33,14 +47,14 @@ get_daily_stock_return.fct <- function(ticker.arg, start_date.arg, end_date.arg)
     to = end_date.arg,
     auto.assign = FALSE
   )
-  
-  price_adj.xts <- Ad(price.xts)               # Prix ajustés
+
+  price_adj.xts <- Ad(price.xts)                           # Prix ajustés
   return.xts <- dailyReturn(price_adj.xts, type = "log")  # Rendements log
   return(return.xts)
 }
 
 # =============================================================================
-# 3. Analyse des rendements quotidiens du S&P500
+# 3. Analyse des rendements quotidiens du S&P 500
 # =============================================================================
 
 sp500_return.xts <- get_daily_stock_return.fct("^GSPC", start_date, end_date)
@@ -79,11 +93,11 @@ last_position <- length(sp500_return.xts)
 yesterday_return.xts <- sp500_return.xts[-last_position]
 
 # Régression
-model.lst <- lm(today_return.xts ~ yesterday_return.xts)
+model.lst <- lm(as.numeric(today_return.xts) ~ as.numeric(yesterday_return.xts))
 coef(model.lst)           # Alpha et Bêta
 
 # Nuage de points et droite de régression
-return.df <- data.frame(today_return.xts, yesterday_return.xts)
+return.df <- data.frame(as.numeric(today_return.xts), as.numeric(yesterday_return.xts))
 names(return.df) <- c("today_return.col", "yesterday_return.col")
 
 plot(return.df$yesterday_return.col, return.df$today_return.col,
@@ -131,8 +145,8 @@ ORA_adj.xts <- get_daily_stock_price.fct("ORA.PA", start_date, end_date)
 BN_adj.xts  <- get_daily_stock_price.fct("BN.PA", start_date, end_date)
 C40_adj.xts <- get_daily_stock_price.fct("C40.PA", start_date, end_date)
 
-# Fusion et renommage des colonnes
-prices.xts <- merge(ORA_adj.xts, BN_adj.xts, C40_adj.xts)
+# Fusion et renommage des colonnes (dates communes uniquement)
+prices.xts <- na.omit(merge(ORA_adj.xts, BN_adj.xts, C40_adj.xts))
 names(prices.xts) <- c("ORA.PA", "BN.PA", "C40.PA")
 
 # =============================================================================
@@ -152,15 +166,19 @@ names(normalized_prices.xts) <- c("ORA.PA", "BN.PA", "C40.PA")
 plot.xts(normalized_prices.xts, col = c("orange","blue","red"), main="Prix normalisés")
 
 # =============================================================================
-# 6. Calcul des rendements log mensuels
+# 6. Calcul des rendements mensuels
 # =============================================================================
-monthly_log_returns.xts <- diff(log(prices_monthly.xts))
-monthly_log_returns.xts <- na.omit(monthly_log_returns.xts)
+# Log-rendements : pour les graphiques et histogrammes
+monthly_log_returns.xts <- na.omit(diff(log(prices_monthly.xts)))
+
+# Rendements simples : pour les statistiques annualisées et le portefeuille
+# (le rendement d'un portefeuille est la moyenne pondérée des rendements SIMPLES)
+monthly_returns.xts <- na.omit(prices_monthly.xts / lag.xts(prices_monthly.xts) - 1)
 
 # Conversion en data.frame pour chaque actif
-return_orange.df <- as.data.frame(monthly_log_returns.xts[,1])
-return_danone.df <- as.data.frame(monthly_log_returns.xts[,2])
-return_cac40.df <- as.data.frame(monthly_log_returns.xts[,3])
+return_orange.df <- as.data.frame(monthly_returns.xts[,1])
+return_danone.df <- as.data.frame(monthly_returns.xts[,2])
+return_cac40.df  <- as.data.frame(monthly_returns.xts[,3])
 
 # =============================================================================
 # 7. Graphiques des rendements mensuels
@@ -190,72 +208,162 @@ scatter_plot.fct(return_cac40.df[,1], return_orange.df[,1])
 scatter_plot.fct(return_danone.df[,1], return_cac40.df[,1])
 
 # =============================================================================
-# 9. Statistiques sommaires
+# 9. Statistiques sommaires (annualisées, sur rendements simples mensuels)
 # =============================================================================
-# Rendement moyen mensuel
-mean_monthly_orange <- mean(return_orange.df[,1])
-mean_monthly_danone <- mean(return_danone.df[,1])
-mean_monthly_cac40 <- mean(return_cac40.df[,1])
+# Perte maximale (max drawdown) : plus forte baisse depuis un plus haut, sur prix quotidiens
+max_drawdown.fct <- function(price.arg) {
+  p <- as.numeric(price.arg)
+  min(p / cummax(p) - 1)
+}
 
-# Rendement annuel (annualisation)
-mean_annual_orange <- 100*((1+mean_monthly_orange)^12 - 1)
-mean_annual_danone <- 100*((1+mean_monthly_danone)^12 - 1)
-mean_annual_cac40 <- 100*((1+mean_monthly_cac40)^12 - 1)
+stats_actif.fct <- function(monthly_return.arg, daily_price.arg) {
+  r <- as.numeric(monthly_return.arg)
+  rendement_annuel  <- 100 * ((1 + mean(r))^12 - 1)        # en %
+  volatilite_annuel <- 100 * sd(r) * sqrt(12)              # en %
+  data.frame(
+    rendement_annuel_pct  = rendement_annuel,
+    volatilite_annuel_pct = volatilite_annuel,
+    sharpe                = (rendement_annuel - risk_free_rate) / volatilite_annuel,
+    skewness              = skewness(r),
+    perte_max_pct         = 100 * max_drawdown.fct(daily_price.arg)
+  )
+}
 
-# Écart-type mensuel et annuel
-sd_monthly_orange <- sd(return_orange.df[,1])
-sd_monthly_danone <- sd(return_danone.df[,1])
-sd_monthly_cac40 <- sd(return_cac40.df[,1])
+resume_actifs.df <- rbind(
+  cbind(actif = "Orange", stats_actif.fct(monthly_returns.xts[,1], prices.xts[,1])),
+  cbind(actif = "Danone", stats_actif.fct(monthly_returns.xts[,2], prices.xts[,2])),
+  cbind(actif = "CAC 40", stats_actif.fct(monthly_returns.xts[,3], prices.xts[,3]))
+)
 
-sd_annual_orange <- 100*sd_monthly_orange*sqrt(12)
-sd_annual_danone <- 100*sd_monthly_danone*sqrt(12)
-sd_annual_cac40 <- 100*sd_monthly_cac40*sqrt(12)
+# Garde les noms d'origine pour la suite du script
+mean_annual_orange <- resume_actifs.df$rendement_annuel_pct[1]
+mean_annual_danone <- resume_actifs.df$rendement_annuel_pct[2]
+mean_annual_cac40  <- resume_actifs.df$rendement_annuel_pct[3]
+sd_annual_orange   <- resume_actifs.df$volatilite_annuel_pct[1]
+sd_annual_danone   <- resume_actifs.df$volatilite_annuel_pct[2]
+sd_annual_cac40    <- resume_actifs.df$volatilite_annuel_pct[3]
+(sharpe_orange <- resume_actifs.df$sharpe[1])
+(sharpe_danone <- resume_actifs.df$sharpe[2])
+(sharpe_cac40  <- resume_actifs.df$sharpe[3])
+(skew_orange   <- resume_actifs.df$skewness[1])
+(skew_danone   <- resume_actifs.df$skewness[2])
+(skew_cac40    <- resume_actifs.df$skewness[3])
 
-# Ratio de Sharpe
-risk_free_rate <- 3
-(sharpe_orange <- (mean_annual_orange - risk_free_rate)/sd_annual_orange)
-(sharpe_danone <- (mean_annual_danone - risk_free_rate)/sd_annual_danone)
-(sharpe_cac40 <- (mean_annual_cac40 - risk_free_rate)/sd_annual_cac40)
-
-# Skewness
-(skew_orange <- skewness(return_orange.df[,1]))
-(skew_danone <- skewness(return_danone.df[,1]))
-(skew_cac40 <- skewness(return_cac40.df[,1]))
+# Corrélation des rendements mensuels
+(correlations.mat <- round(cor(monthly_returns.xts), 2))
 
 # =============================================================================
-# 10. Calcul du risque d’un portefeuille binaire
+# 10. Calcul du risque d'un portefeuille binaire (sur RENDEMENTS mensuels)
 # =============================================================================
 portfolio_sd.fct <- function(stock1.arg, stock2.arg, weight.arg) {
-  return.df <- na.omit(data.frame(stock1=stock1.arg, stock2=stock2.arg))
+  return.df <- na.omit(data.frame(stock1 = as.numeric(stock1.arg), stock2 = as.numeric(stock2.arg)))
   w1 <- weight.arg
   w2 <- 1 - weight.arg
   var1 <- var(return.df$stock1)
   var2 <- var(return.df$stock2)
   cov12 <- cov(return.df$stock1, return.df$stock2)
   portfolio_sd <- sqrt(w1^2*var1 + w2^2*var2 + 2*w1*w2*cov12)
-  return(portfolio_sd)
+  return(portfolio_sd)        # écart-type MENSUEL
 }
 
-# Test de la fonction
-portfolio_sd.fct(ORA_adj.xts, C40_adj.xts, 0.5)
-portfolio_sd.fct(C40_adj.xts, BN_adj.xts, 0.8)
-portfolio_sd.fct(ORA_adj.xts, BN_adj.xts, 0.2)
+# Test de la fonction (rendements mensuels, et non plus prix)
+portfolio_sd.fct(monthly_returns.xts[,1], monthly_returns.xts[,3], 0.5)   # Orange / CAC 40
+portfolio_sd.fct(monthly_returns.xts[,3], monthly_returns.xts[,2], 0.8)   # CAC 40 / Danone
+portfolio_sd.fct(monthly_returns.xts[,1], monthly_returns.xts[,2], 0.2)   # Orange / Danone
 
 # =============================================================================
-# 11. Relation entre poids dans le portefeuille et risque
+# 11. Relation entre poids dans le portefeuille et risque (Orange / Danone)
 # =============================================================================
-weights.vec <- seq(0, 1, by=0.1)
-sd_return.df <- data.frame(weight_col=numeric(), sd_col=numeric())
+r_orange <- as.numeric(monthly_returns.xts[,1])
+r_danone <- as.numeric(monthly_returns.xts[,2])
 
-for (weight in weights.vec) {
-  resul.df <- data.frame(weight_col=weight,
-                         sd_col=portfolio_sd.fct(ORA_adj.xts, BN_adj.xts, weight))
-  sd_return.df <- rbind(sd_return.df, resul.df)
-}
+weights.vec <- seq(0, 1, by = 0.01)
+frontiere.df <- do.call(rbind, lapply(weights.vec, function(w) {
+  r_p <- w * r_orange + (1 - w) * r_danone          # rendement mensuel du portefeuille
+  data.frame(
+    poids_orange       = w,
+    rendement_annuel   = 100 * ((1 + mean(r_p))^12 - 1),
+    volatilite_annuel  = 100 * sd(r_p) * sqrt(12)
+  )
+}))
+frontiere.df$sharpe <- (frontiere.df$rendement_annuel - risk_free_rate) / frontiere.df$volatilite_annuel
 
-# Tracé de l’écart-type en fonction du poids
-plot(sd_return.df$weight_col, sd_return.df$sd_col, type="l",
+# Portefeuille de variance minimale
+min_var.df <- frontiere.df[which.min(frontiere.df$volatilite_annuel), ]
+min_var.df
+
+# Tracé de l'écart-type en fonction du poids (graphique d'origine, désormais sur rendements)
+plot(frontiere.df$poids_orange, frontiere.df$volatilite_annuel, type="l",
      col="blue", lwd=2,
      xlab="Poids Orange dans le portefeuille",
-     ylab="Écart-type du portefeuille",
+     ylab="Volatilité annuelle du portefeuille (%)",
      main="Risque vs poids dans le portefeuille")
+
+# =============================================================================
+# 12. Figure pour le portfolio : frontière rendement/risque
+# =============================================================================
+# Points des trois actifs seuls, avec leur ratio de Sharpe
+points.df <- data.frame(
+  nom        = resume_actifs.df$actif,
+  volatilite = resume_actifs.df$volatilite_annuel_pct,
+  rendement  = resume_actifs.df$rendement_annuel_pct,
+  etiquette  = sprintf("%s\nSharpe %s", resume_actifs.df$actif,
+                       format(round(resume_actifs.df$sharpe, 2), decimal.mark = ","))
+)
+min_var_label <- sprintf("Variance minimale\n%s %% Orange · vol. %s %%",
+                         round(100 * min_var.df$poids_orange),
+                         format(round(min_var.df$volatilite_annuel, 1), decimal.mark = ","))
+
+pct <- label_number(accuracy = 1, decimal.mark = ",", suffix = " %")
+
+fig <- ggplot(frontiere.df, aes(x = volatilite_annuel, y = rendement_annuel)) +
+  geom_path(colour = "#1d6fa5", linewidth = 1.2) +
+  geom_point(data = points.df, aes(x = volatilite, y = rendement),
+             colour = "#134b70", size = 3) +
+  geom_text(data = points.df, aes(x = volatilite, y = rendement, label = etiquette),
+            hjust = -0.12, vjust = 0.5, size = 3.4, lineheight = 0.9, colour = "#1f2933") +
+  geom_point(data = min_var.df, aes(x = volatilite_annuel, y = rendement_annuel),
+             shape = 21, fill = "white", colour = "#e4572e", size = 3.5, stroke = 1.4) +
+  geom_text(data = min_var.df, aes(x = volatilite_annuel, y = rendement_annuel),
+            label = min_var_label, hjust = 1.08, vjust = 0.5, size = 3.4,
+            lineheight = 0.9, colour = "#e4572e") +
+  geom_hline(yintercept = 0, colour = "grey70", linewidth = 0.4) +
+  scale_x_continuous(labels = pct, expand = expansion(mult = c(0.25, 0.3))) +
+  scale_y_continuous(labels = pct, expand = expansion(mult = 0.15)) +
+  labs(
+    title    = "Portefeuille Orange–Danone : rendement et risque",
+    subtitle = sprintf("Rendements mensuels, %s – %s · courbe : de 100 %% Danone à 100 %% Orange · Sharpe avec taux sans risque de %s %%",
+                       format(start_date, "%m/%Y"), format(end_date, "%m/%Y"), risk_free_rate),
+    x        = "Volatilité annuelle",
+    y        = "Rendement annuel",
+    caption  = "Source : Yahoo Finance (cours ajustés) · CAC 40 : ETF Amundi C40.PA"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title         = element_text(face = "bold", size = 15, colour = "#1f2933"),
+    plot.subtitle      = element_text(size = 9, colour = "grey40"),
+    plot.caption       = element_text(size = 8, colour = "grey50"),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major   = element_line(colour = "grey92", linewidth = 0.3),
+    axis.text          = element_text(colour = "grey30"),
+    plot.background    = element_rect(fill = "white", colour = NA),
+    plot.margin        = margin(15, 20, 15, 15)
+  )
+
+print(fig)
+ggsave("figures/rendements.jpg", fig, width = 8, height = 5, dpi = 200, bg = "white")
+
+# =============================================================================
+# 13. Tableau récapitulatif
+# =============================================================================
+resume_affiche.df <- resume_actifs.df
+resume_affiche.df[, -1] <- round(resume_affiche.df[, -1], 2)
+print(resume_affiche.df, row.names = FALSE)
+cat(sprintf("\nPortefeuille de variance minimale Orange/Danone : %s %% Orange, volatilité %s %%, rendement %s %%, Sharpe %s\n",
+            round(100 * min_var.df$poids_orange),
+            round(min_var.df$volatilite_annuel, 1),
+            round(min_var.df$rendement_annuel, 1),
+            round(min_var.df$sharpe, 2)))
+
+write.csv(resume_affiche.df, "resultats/resume_actifs.csv", row.names = FALSE)
+write.csv(round(frontiere.df, 4), "resultats/frontiere_orange_danone.csv", row.names = FALSE)
