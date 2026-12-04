@@ -66,8 +66,6 @@ Données 2023 : 1 043 lignes, 500 commandes, 4 régions
 - **Pages** : suivi des ventes et analyse des annulations
 - **Chiffres clés** : CA de **2,40 M€**, panier moyen ≈ 4 800 €, **24,6 %** de commandes annulées
 
-<p align="center"><img src="figures/powerbi.jpg" width="85%" alt="Page Suivi des ventes (aperçu reconstruit à partir du fichier .pbix)"></p>
-
 ### 🗺️ Accès aux centres de santé en Centre-Val de Loire (R Shiny)
 👉 **[Ouvrir l'application en ligne](https://01a2426a-7ed6-c5a3-65d3-1118cbc3dedd.share.connect.posit.cloud/)** (Posit Connect Cloud ; quelques secondes de chargement si elle est en veille)
 
