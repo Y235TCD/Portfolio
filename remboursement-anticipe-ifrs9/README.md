@@ -8,7 +8,7 @@ quand il peut refinancer à un meilleur taux. Ce projet répond à deux question
 1. **Quels facteurs de risque de crédit pèsent sur la probabilité de remboursement anticipé (RA) à un an ?**
 2. **Comment intégrer le RA dans les pertes de crédit attendues (ECL) IFRS 9, et qu'est-ce que cela change ?**
 
-📄 **Rapport complet (30 pages) : [`docs/remboursement-anticipe-ecl-ifrs9.pdf`](docs/remboursement-anticipe-ecl-ifrs9.pdf)**
+📄 **Rapport complet (31 pages) : [`docs/remboursement-anticipe-ecl-ifrs9.pdf`](docs/remboursement-anticipe-ecl-ifrs9.pdf)**
 
 ## Résultats clés
 
@@ -20,7 +20,7 @@ Portefeuille de 326 590 prêts actifs à fin mars 2026 (78,7 Md$ d'encours), sur
 | **Le RA divise l'ECL à vie par plus de deux** | ECL à vie centrale : 424,0 M$ sans RA, 186,8 M$ avec le modèle de RA (−56 %). |
 | **Un RA constant ne suffit pas** | Avec un taux de RA historique constant (CPR de 12,3 %), l'ECL à vie est surestimée de 20 % (224,2 M$) et ne réagit pas aux taux. |
 | **L'ECL dépend fortement des taux** | Choc de −200 pb : ECL à vie de 84,1 M$, durée de vie de 6,2 à 3,0 ans. Choc de +200 pb : 274,1 M$, durée de vie de 9,7 ans. |
-| **ECL IFRS 9 retenue** | 52,2 M$, soit 6,6 pb de l'encours, pondérée sur trois scénarios macroéconomiques. |
+| **ECL IFRS 9 retenue** | 52,2 M$, soit 6,6 pb de l'encours, pondérée sur trois scénarios macroéconomiques : 48,9 M$ d'ECL à 12 mois pour les 323 800 prêts en stage 1 (99,2 % de l'encours) et 3,3 M$ d'ECL à vie pour les 2 790 prêts en stage 2. |
 | **Le défaut a une date** | Le défaut culmine vers 29 mois d'âge ; au franchissement des 90 jours, le solde est figé 3 mensualités plus tôt (mode observé). Prendre l'EAD au dernier paiement, intérêts impayés compris, augmente l'ECL retenue de 6,1 %. |
 
 <p align="center">
@@ -29,6 +29,10 @@ Portefeuille de 326 590 prêts actifs à fin mars 2026 (78,7 Md$ d'encours), sur
 
 <p align="center">
   <img src="outputs/figures/ecl_pont.png" width="85%" alt="Pont de l'ECL à vie sans RA à l'ECL retenue">
+</p>
+
+<p align="center">
+  <img src="outputs/figures/ecl_stages.png" width="85%" alt="Composition de l'ECL retenue par stage">
 </p>
 
 ## Méthode

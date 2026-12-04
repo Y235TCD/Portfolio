@@ -15,8 +15,13 @@ Sorties  : outputs/ecl/
              ecl_par_segment.csv        ECL et effet du RA par classe d'incitation et par génération
              controle_monte_carlo.csv   ECL pondérée sur 3 scénarios contre moyenne des 1 000 trajectoires (V12)
              resume_ecl.json
-           outputs/figures/ecl_pont.png, ecl_effet_ra.png, ecl_monte_carlo.png
+           outputs/figures/ecl_pont.png, ecl_stages.png, ecl_effet_ra.png, ecl_monte_carlo.png
 
+Modifications 04/12/2026 : lisibilité du staging. L'ECL retenue = ECL à 12 mois des prêts en stage 1 + ECL à vie des
+prêts en stage 2 ; la part de chaque stage est sortie partout (colonnes ecl_retenue_stage1/2 et ecl_vie_stage1/2 de
+ecl_synthese.csv, colonnes stage1/stage2 de pont_ecl.csv, clés retenue_stage1/2 de resume_ecl.json). Le pont montre
+l'ECL à vie avec RA puis l'ECL retenue en barres empilées par stage ; l'étape « staging » devient « stage 1 : horizon
+ramené à 12 mois » (les prêts en stage 2 gardent leur ECL à vie) ; le graphique par scénario empile aussi les stages.
 Modifications 29/11/2026 : figure Monte-Carlo (virgule décimale, nombres de prêts et de trajectoires lus dans les
 sorties) ; ajout du tableau d'annexe staging_sensibilite.csv (seuils lus dans config/ifrs9.yaml, staging.sensibilite).
 """
@@ -57,6 +62,11 @@ def _m(x: float, d: int = 1) -> str:
     return f"{x / 1e6:,.{d}f}".replace(",", " ").replace(".", ",") + " M$"
 
 
+def _n(x: int) -> str:
+    """Entier avec espace fine insécable pour les milliers."""
+    return f"{int(x):,}".replace(",", "\u202f")
+
+
 def _bp(x: float) -> str:
     return f"{10000 * x:.1f}".replace(".", ",") + " pb"
 
@@ -81,8 +91,17 @@ def figures(pont, syn, seg, mc, resume):
     fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.6), gridspec_kw={"width_ratios": [1.5, 1]})
     ax = axes[0]
     niveaux = pont["niveau"].to_numpy()
+    VIOLET = "#6250d6"
     for i, row in pont.iterrows():
-        if row["type"] == "total":
+        if row["type"] == "total" and pd.notna(row.get("stage1")):
+            ax.bar(i, row["stage1"], color=BLEU, width=0.65, label="prêts en stage 1" if i == pont.index[-1] else None)
+            ax.bar(i, row["stage2"], bottom=row["stage1"], color=VIOLET, width=0.65,
+                   label="prêts en stage 2 (toujours à vie)" if i == pont.index[-1] else None)
+            ax.annotate(f"stage 1 : {_m(row['stage1'])}\nstage 2 : {_m(row['stage2'])}", (i, row["niveau"]), xytext=(0, 4),
+                        textcoords="offset points", ha="center", va="bottom", fontsize=7.8, color=INK_2)
+            ax.annotate(_m(row["niveau"]), (i, row["niveau"]), xytext=(0, 30), textcoords="offset points", ha="center",
+                        va="bottom", fontsize=9, fontweight="bold")
+        elif row["type"] == "total":
             ax.bar(i, row["niveau"], color=INK_2 if i == 0 else BLEU, width=0.65)
             ax.annotate(_m(row["niveau"]), (i, row["niveau"]), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=9)
         else:
@@ -94,12 +113,15 @@ def figures(pont, syn, seg, mc, resume):
     ax.set_ylabel("ECL (dollars)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _m(v, 0)))
     ax.set_title("Pont : de l'ECL à vie sans remboursement anticipé à l'ECL retenue", loc="left")
+    ax.legend(fontsize=8.5, loc="upper right")
 
     ax = axes[1]
     d = syn[syn["scenario"].isin(ORDRE)].set_index("scenario").loc[ORDRE]
     x = np.arange(3)
     ax.bar(x - 0.2, d["ecl_vie"], width=0.38, color=[COUL[s] for s in ORDRE], alpha=0.45, label="à vie, tous les prêts")
-    ax.bar(x + 0.2, d["ecl_retenue"], width=0.38, color=[COUL[s] for s in ORDRE], label="retenue (12 mois en stage 1)")
+    ax.bar(x + 0.2, d["ecl_retenue_stage1"], width=0.38, color=[COUL[s] for s in ORDRE], label="retenue : stage 1 (12 mois)")
+    ax.bar(x + 0.2, d["ecl_retenue_stage2"], bottom=d["ecl_retenue_stage1"], width=0.38, color="white",
+           edgecolor=[COUL[s] for s in ORDRE], hatch="////", lw=0.8, label="retenue : stage 2 (à vie)")
     for xi, (_, rw) in zip(x, d.iterrows()):
         ax.annotate(f"poids {_fr(100 * rw['poids'], 0)} %", (xi, 0), xytext=(0, -28), textcoords="offset points", ha="center",
                     fontsize=8.5, color=MUTED, annotation_clip=False)
@@ -111,12 +133,59 @@ def figures(pont, syn, seg, mc, resume):
     ax.set_title("ECL par scénario IFRS 9", loc="left")
     fig.tight_layout()
     lecture(fig, f"sur {r['prets']:,} prêts actifs ({_m(r['encours'], 0)} d'encours), l'ECL retenue vaut {_m(r['ecl_retenue'])}, ".replace(",", " ", 1)
-                 + f"soit {_bp(r['couverture'])} de l'encours, dont {_m(r['ajustement_chomage'])} d'ajustement d'expert au chômage. "
+                 + f"soit {_bp(r['couverture'])} de l'encours : {_m(r['retenue_stage1'])} pour les prêts en stage 1 (ECL à 12 mois, "
+                 f"{_fr(100 * (1 - r['part_stage2_encours']), 1)} % de l'encours) et {_m(r['retenue_stage2'])} pour les prêts en "
+                 f"stage 2 (ECL à vie). Elle comprend {_m(r['ajustement_chomage'])} d'ajustement d'expert au chômage. "
                  f"Sans remboursement anticipé, l'ECL à vie centrale serait de {_m(r['pont']['sans_ra'])} : le RA la réduit de "
-                 f"{_fr(100 * r['effet_ra_relatif'], 0)} %, car les prêts remboursés ne sont plus exposés au défaut. "
-                 f"{_fr(100 * r['part_stage2_encours'], 1)} % de l'encours est en stage 2. L'adverse porte l'ECL à vie à "
+                 f"{_fr(100 * r['effet_ra_relatif'], 0)} %, car les prêts remboursés ne sont plus exposés au défaut. L'adverse porte l'ECL à vie à "
                  f"{_m(r['ecl_vie_par_scenario']['adverse'])}, contre {_m(r['ecl_vie_par_scenario']['central'])} au central.", largeur=190)
     savefig(fig, "ecl_pont")
+    plt.close(fig)
+
+    # ── 1b. Ce que contient l'ECL retenue : stage 1 (12 mois) et stage 2 (à vie) ───────────────────────────────
+    stg = r["stages"]
+    VIOLET = "#6250d6"
+    fig, axes = plt.subplots(1, 2, figsize=(14.5, 3.6), gridspec_kw={"width_ratios": [1.5, 1]})
+    ax = axes[0]
+    lignes = [("part de l'encours", [stg["1"]["encours"], stg["2"]["encours"]]),
+              ("part de l'ECL retenue", [stg["1"]["ecl"], stg["2"]["ecl"]])]
+    for j, (lab, v) in enumerate(lignes):
+        tot_ = sum(v)
+        g = 0.0
+        for k, (val, coul) in enumerate(zip(v, [BLEU, VIOLET])):
+            ax.barh(j, val / tot_, left=g, color=coul, height=0.55,
+                    label=(["stage 1 : ECL à 12 mois", "stage 2 : ECL à vie"][k] if j == 0 else None))
+            txt = f"{_fr(100 * val / tot_, 1)} %"
+            if val / tot_ > 0.12:
+                ax.text(g + val / tot_ / 2, j, txt, ha="center", va="center", color="white", fontsize=9.5, fontweight="bold")
+            else:
+                ax.annotate(txt, (g + val / tot_, j), xytext=(4, 0), textcoords="offset points", ha="left", va="center",
+                            fontsize=9.5, color=VIOLET, fontweight="bold")
+            g += val / tot_
+    ax.set_yticks([0, 1], [l_ for l_, _ in lignes])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.08)
+    ax.xaxis.set_major_formatter(mticker.PercentFormatter(xmax=1, decimals=0))
+    ax.legend(fontsize=8.5, loc="lower right", ncol=2, bbox_to_anchor=(1.0, 1.0))
+    ax.set_title("Les deux stages sont dans l'ECL retenue", loc="left")
+    ax = axes[1]
+    cv = [1e4 * stg["1"]["ecl"] / stg["1"]["encours"], 1e4 * stg["2"]["ecl"] / stg["2"]["encours"]]
+    bars = ax.bar(["stage 1\n(12 mois)", "stage 2\n(à vie)"], cv, color=[BLEU, VIOLET], width=0.55)
+    for b, v, k in zip(bars, cv, ["1", "2"]):
+        ax.annotate(f"{_fr(v, 1)} pb\n{_n(stg[k]['prets'])} prêts", (b.get_x() + b.get_width() / 2, v),
+                    xytext=(0, 4), textcoords="offset points", ha="center", fontsize=9)
+    ax.set_ylim(0, max(cv) * 1.35)
+    ax.set_ylabel("ECL retenue / encours (pb)")
+    ax.set_title("Couverture par stage", loc="left")
+    fig.tight_layout()
+    lecture(fig, f"l'ECL retenue de {_m(r['ecl_retenue'])} additionne les deux stages : {_m(r['retenue_stage1'])} d'ECL à "
+                 f"12 mois pour les {_n(stg['1']['prets'])} prêts en stage 1 "
+                 f"({_fr(100 * stg['1']['encours'] / (stg['1']['encours'] + stg['2']['encours']), 1)} % de l'encours) et "
+                 f"{_m(r['retenue_stage2'])} d'ECL à vie pour les {_n(stg['2']['prets'])} prêts en stage 2. "
+                 f"Le stage 2 pèse peu dans l'encours mais beaucoup plus dans l'ECL : sa couverture est {_fr(cv[1] / cv[0], 0)} "
+                 f"fois celle du stage 1, parce que sa perte est comptée sur toute la vie du prêt et que ces prêts sont déjà en retard.",
+            largeur=190)
+    savefig(fig, "ecl_stages")
     plt.close(fig)
 
     # ── 2. Effet du RA selon l'incitation ─────────────────────────────────────────────────────────────────────
@@ -242,18 +311,32 @@ def main() -> int:
     syn.loc["pondéré"] = pond[["ecl12", "ecl_vie", "ecl_retenue", "ecl_retenue_modele", "ecl_vie_sans_ra", "ecl_vie_brute"]].sum()
     syn.loc["pondéré", "poids"] = 1.0
     syn["couverture_retenue"] = syn["ecl_retenue"] / enc
+    # part de chaque stage dans l'ECL retenue et dans l'ECL à vie (stage 1 : 12 mois ; stage 2 : à vie)
+    for k in (1, 2):
+        m_ = res["stage"] == k
+        syn[f"ecl_retenue_stage{k}"] = res[m_].groupby("scenario")["ecl_retenue"].sum()
+        syn[f"ecl_vie_stage{k}"] = res[m_].groupby("scenario")["ecl_vie"].sum()
+        syn.loc["pondéré", f"ecl_retenue_stage{k}"] = float(pond.loc[st == k, "ecl_retenue"].sum())
+        syn.loc["pondéré", f"ecl_vie_stage{k}"] = float(pond.loc[st == k, "ecl_vie"].sum())
+    syn = syn.fillna({c_: 0.0 for c_ in syn.columns if "_stage" in c_})
     syn = syn.reset_index().rename(columns={"index": "scenario"})
     syn.to_csv(SORTIES / "ecl_synthese.csv", index=False)
 
     # 4. Pont
     c = res[res["scenario"] == "central"]
-    etapes = [("ECL à vie centrale\nsans RA", float(c["ecl_vie_sans_ra"].sum()), "total"),
-              ("effet du RA\n(risques concurrents)", float(c["ecl_vie"].sum()), "variation"),
-              ("staging\n(12 mois en stage 1)", float(c["ecl_retenue"].sum()), "variation"),
-              ("pondération\ndes 3 scénarios", float(pond["ecl_retenue"].sum()), "variation"),
-              ("ECL retenue", float(pond["ecl_retenue"].sum()), "total")]
-    pont = pd.DataFrame(etapes, columns=["etape", "niveau", "type"])
+    s1c, s2c = c["stage"] == 1, c["stage"] == 2
+    etapes = [("ECL à vie centrale\nsans RA", float(c["ecl_vie_sans_ra"].sum()), "total", np.nan, np.nan),
+              ("effet du RA\n(risques concurrents)", float(c["ecl_vie"].sum()), "variation", np.nan, np.nan),
+              ("ECL à vie centrale\navec RA", float(c["ecl_vie"].sum()), "total",
+               float(c.loc[s1c, "ecl_vie"].sum()), float(c.loc[s2c, "ecl_vie"].sum())),
+              ("stage 1 : horizon\nramené à 12 mois", float(c["ecl_retenue"].sum()), "variation", np.nan, np.nan),
+              ("pondération\ndes 3 scénarios", float(pond["ecl_retenue"].sum()), "variation", np.nan, np.nan),
+              ("ECL retenue", float(pond["ecl_retenue"].sum()), "total",
+               float(pond.loc[st == 1, "ecl_retenue"].sum()), float(pond.loc[st == 2, "ecl_retenue"].sum()))]
+    pont = pd.DataFrame(etapes, columns=["etape", "niveau", "type", "stage1", "stage2"])
     pont["variation"] = pont["niveau"].diff().fillna(pont["niveau"])
+    pont.loc[pont["type"] == "total", "variation"] = 0.0
+    pont.loc[0, "variation"] = pont.loc[0, "niveau"]
     pont.to_csv(SORTIES / "pont_ecl.csv", index=False)
 
     # 5. Staging
@@ -310,7 +393,14 @@ def main() -> int:
         "ecl_retenue_par_scenario": {s: float(res[res["scenario"] == s]["ecl_retenue"].sum()) for s in ORDRE},
         "poids": w,
         "pont": {"sans_ra": float(c["ecl_vie_sans_ra"].sum()), "avec_ra": float(c["ecl_vie"].sum()),
-                 "staging": float(c["ecl_retenue"].sum()), "pondere": float(pond["ecl_retenue"].sum())},
+                 "staging": float(c["ecl_retenue"].sum()), "pondere": float(pond["ecl_retenue"].sum()),
+                 "vie_stage1": float(c.loc[s1c, "ecl_vie"].sum()), "vie_stage2": float(c.loc[s2c, "ecl_vie"].sum()),
+                 "retenue_stage1_central": float(c.loc[s1c, "ecl_retenue"].sum())},
+        "retenue_stage1": float(pond.loc[st == 1, "ecl_retenue"].sum()),
+        "stages": {str(k): {"prets": int((st == k).sum()), "encours": float(pond.loc[st == k, "upb_final"].sum()),
+                            "ecl": float(pond.loc[st == k, "ecl_retenue"].sum()),
+                            "ecl_vie": float(pond.loc[st == k, "ecl_vie"].sum())} for k in (1, 2)},
+        "retenue_stage2": float(pond.loc[st == 2, "ecl_retenue"].sum()),
         "effet_ra_relatif": float(1 - c["ecl_vie"].sum() / c["ecl_vie_sans_ra"].sum()),
         "effet_assurance_relatif": float(1 - c["ecl_vie"].sum() / c["ecl_vie_brute"].sum()),
         "part_stage2_prets": float((st == 2).mean()), "part_stage2_encours": float(pond.loc[st == 2, "upb_final"].sum() / enc),

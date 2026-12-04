@@ -64,7 +64,10 @@ Les trois scénarios du BVAR (section~\ref{sec:scenarios}) sont pondérés \Poid
 
 \subsection{Résultats : un pont de \ECLvieSansRA à \ECLretenue}
 
-Le portefeuille compte \NbPretsActifs prêts actifs à l'arrêté, pour un encours de \Encours.
+Le portefeuille compte \NbPretsActifs prêts actifs à l'arrêté, pour un encours de \Encours. L'ECL retenue
+additionne les deux stages : pour les \PretsStageUn prêts en stage~1 (\PartEncStageUn de l'encours), l'ECL à 12 mois,
+soit \RetStageUn ; pour les \PretsStageDeux prêts en stage~2, l'ECL à vie, soit \RetStageDeux. Aucun prêt n'est
+exclu : tous les chiffres « retenus » de ce rapport (tableaux et figures) comprennent les deux stages.
 
 \begin{table}[H]
   \centering
@@ -75,8 +78,11 @@ Le portefeuille compte \NbPretsActifs prêts actifs à l'arrêté, pour un encou
     & Favorable & Central & Adverse & Pondéré \\
     \midrule
     Poids & \PoidsFav & \PoidsCen & \PoidsAdv & \\
-    ECL à vie & \ECLvieFav & \ECLvieCen & \ECLvieAdv & \ECLviePond \\
-    ECL retenue (12 mois en stage 1) & \ECLretFav & \ECLretCen & \ECLretAdv & \ECLretenue \\
+    ECL à vie (tous les prêts) & \ECLvieFav & \ECLvieCen & \ECLvieAdv & \ECLviePond \\
+    \midrule
+    ECL retenue & \ECLretFav & \ECLretCen & \ECLretAdv & \ECLretenue \\
+    \quad dont stage~1 (ECL à 12 mois) & \ECLretSunFav & \ECLretSunCen & \ECLretSunAdv & \ECLretSunPond \\
+    \quad dont stage~2 (ECL à vie) & \ECLretSdeuxFav & \ECLretSdeuxCen & \ECLretSdeuxAdv & \ECLretSdeuxPond \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -94,14 +100,28 @@ Le pont de la figure~\ref{fig:pont} se lit de gauche à droite :
   défaut jusqu'à son échéance.
   \item Le RA la réduit de \EffetRA, à \ECLvieCen. C'est le premier résultat du projet : ignorer le
   remboursement anticipé fait plus que doubler l'ECL à vie.
-  \item Le staging ramène la provision à l'horizon de 12 mois pour les prêts en stage~1, soit la quasi-totalité
-  du portefeuille.
+  \item Cette ECL à vie se partage entre les prêts en stage~1 (\VieStageUnCen) et les prêts en stage~2
+  (\VieStageDeuxCen), d'où la fine bande violette en haut de la barre.
+  \item Le staging ne touche que les prêts en stage~1 : leur provision est ramenée à l'horizon de 12 mois, de
+  \VieStageUnCen à \RetStageUnCen. Les prêts en stage~2 gardent leur ECL à vie et passent tels quels dans l'ECL
+  retenue.
   \item La pondération des trois scénarios change peu l'ECL retenue, car elle porte sur 12 mois. Elle compte
   davantage sur l'ECL à vie (\ECLviePond pondérée contre \ECLvieCen au central) : les pertes sont convexes en la
   sévérité du scénario, et l'adverse pèse plus que le favorable ne retire.
 \end{itemize}
 L'assurance hypothécaire réduit l'ECL à vie de \EffetMI : sans elle, la LGD des prêts à forte LTV serait bien plus
 élevée.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ecl_stages.png}
+  \caption{Composition de l'ECL retenue pondérée : stage~1 (ECL à 12 mois) et stage~2 (ECL à vie).}
+  \label{fig:stages}
+\end{figure}
+
+La figure~\ref{fig:stages} montre ce que contient l'ECL retenue. Le stage~2 ne représente qu'une petite part de
+l'encours mais \PartECLStageDeux de l'ECL retenue : sa couverture est \RatioCouvStages fois celle du stage~1, parce
+que sa perte est comptée sur toute la durée de vie restante et que ces prêts sont déjà en retard.
 
 \subsection{L'effet du RA dépend de la position face aux taux}
 

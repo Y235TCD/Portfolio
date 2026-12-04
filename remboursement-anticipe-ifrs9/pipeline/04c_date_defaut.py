@@ -1,4 +1,7 @@
 # Créé le 04/12/2026 : étude du moment du défaut (âge du prêt) et du solde au défaut (EAD du moteur ECL).
+# Modification 04/12/2026 (fusion) : la figure superpose l'effet de l'âge dans le modèle de défaut livré (splines,
+#   autres variables fixées), mis à l'échelle du taux observé hors reports ; colonne profil_modele ajoutée à
+#   defaut_par_age.csv.
 """Étape 4c du pipeline : quand le défaut se matérialise, et avec quel solde.
 
     python pipeline/04c_date_defaut.py
@@ -85,6 +88,16 @@ def echeances_impayees(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return rep, stats
 
 
+def profil_modele(coefs: pd.Series, ages: np.ndarray, age_max: float) -> np.ndarray:
+    """Contribution de l'âge au log-odds du défaut dans le modèle livré (splines linéaires), autres variables fixées."""
+    a = np.minimum(np.asarray(ages, dtype=float), age_max)
+    f = coefs.get("age", 0.0) * a
+    for nom, b in coefs.items():
+        if nom.startswith("age_>"):
+            f = f + b * np.maximum(0.0, a - float(nom[5:]))
+    return f
+
+
 def figure(t: pd.DataFrame, rep: pd.DataFrame, r: dict, noeuds: list[int]) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -100,6 +113,9 @@ def figure(t: pd.DataFrame, rep: pd.DataFrame, r: dict, noeuds: list[int]) -> No
     ax.plot(t["anciennete"], 100 * lisse(t["h_def"]), color=GRIS, lw=1.4, ls="--", label="toute la base")
     ax.plot(t["anciennete"], 100 * lisse(t["h_def_hors_reports"]), color=ORANGE, lw=2.2,
             label="hors mois de report d'échéances (COVID)")
+    if "profil_modele" in t:
+        ax.plot(t["anciennete"], 100 * t["profil_modele"], color="#0b0b0b", lw=1.3, ls=(0, (5, 3)),
+                label="effet de l'âge dans le modèle (autres variables fixées)")
     for k in noeuds:
         ax.axvline(k, color="#52514e", lw=0.9, ls=(0, (2, 3)), zorder=0)
     ax.text(noeuds[-1] + 1.5, 0.004, "nœuds de l'âge dans la PD (6, 12, 24, 48, 84 mois)", fontsize=8.5, color="#52514e",
@@ -142,6 +158,11 @@ def main() -> int:
     SORTIES.mkdir(parents=True, exist_ok=True)
 
     t = table_par_age(df, cfg_d["debut"], cfg_d["fin"])
+    coefs = pd.read_csv(SORTIES / "defaut_livre_coefficients.csv", index_col=0)["coef"]
+    f = profil_modele(coefs, t["anciennete"].to_numpy(), cfg_m["age_max"])
+    poids_ = t["n_risk_hors_reports"].to_numpy(dtype=float)
+    h_ = t["h_def_hors_reports"].fillna(0).to_numpy()
+    t["profil_modele"] = np.exp(f) * np.average(h_, weights=poids_) / np.average(np.exp(f), weights=poids_)
     t.to_csv(SORTIES / "defaut_par_age.csv", index=False)
     rep, st = echeances_impayees(df)
     rep.to_csv(SORTIES / "defaut_echeances_impayees.csv", index=False)

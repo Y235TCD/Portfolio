@@ -1,4 +1,6 @@
 # Créé le 29/11/2026 (Phase 8) : chiffres du rapport lus dans les sorties du pipeline.
+# Modification 04/12/2026 (lisibilité du staging) : ECL retenue décomposée par stage (stage 1 à 12 mois, stage 2 à
+#   vie), par scénario et au total (ecl_synthese.csv, resume_ecl.json : stages).
 # Modifications 29/11/2026 : chiffres de la section 4 (coefficients RA et défaut, rapports de cotes, verrouillage,
 #   validation hors reports, erreurs-types, 2020–2021) ; nb() garde le signe en mode texte.
 #   Sections 1, 2, 3, 5 et 7 : historique des taux, position du portefeuille, événements, scénarios, backtest, grille.
@@ -240,6 +242,22 @@ def main() -> int:
     add("PartStageDeuxEnc", pct(r5["part_stage2_encours"], 2), "resume_ecl.json : part_stage2_encours")
     syn = pd.read_csv(OUT / "ecl" / "ecl_synthese.csv").set_index("scenario")
     add("ECLviePond", md(syn.loc["pondéré", "ecl_vie"]), "ecl_synthese.csv : pondéré, ecl_vie")
+    for s, n in [("favorable", "Fav"), ("central", "Cen"), ("adverse", "Adv"), ("pondéré", "Pond")]:
+        add(f"ECLretSun{n}", md(syn.loc[s, "ecl_retenue_stage1"]), f"ecl_synthese.csv : {s}, ecl_retenue_stage1")
+        add(f"ECLretSdeux{n}", md(syn.loc[s, "ecl_retenue_stage2"]), f"ecl_synthese.csv : {s}, ecl_retenue_stage2")
+    sg5 = r5["stages"]
+    enc5 = sg5["1"]["encours"] + sg5["2"]["encours"]
+    add("PretsStageUn", nb(sg5["1"]["prets"]), "resume_ecl.json : stages.1.prets")
+    add("PretsStageDeux", nb(sg5["2"]["prets"]), "resume_ecl.json : stages.2.prets")
+    add("PartEncStageUn", pct(sg5["1"]["encours"] / enc5, 1), "resume_ecl.json : stages, part de l'encours en stage 1")
+    add("PartECLStageDeux", pct(sg5["2"]["ecl"] / r5["ecl_retenue"], 1), "resume_ecl.json : stages.2.ecl / ecl_retenue")
+    add("RetStageUn", md(r5["retenue_stage1"]), "resume_ecl.json : retenue_stage1")
+    add("RetStageDeux", md(r5["retenue_stage2"]), "resume_ecl.json : retenue_stage2")
+    add("VieStageUnCen", md(r5["pont"]["vie_stage1"]), "resume_ecl.json : pont.vie_stage1 (central)")
+    add("VieStageDeuxCen", md(r5["pont"]["vie_stage2"]), "resume_ecl.json : pont.vie_stage2 (central)")
+    add("RetStageUnCen", md(r5["pont"]["retenue_stage1_central"]), "resume_ecl.json : pont.retenue_stage1_central")
+    cv1, cv2 = sg5["1"]["ecl"] / sg5["1"]["encours"], sg5["2"]["ecl"] / sg5["2"]["encours"]
+    add("RatioCouvStages", nb(cv2 / cv1, 0), "resume_ecl.json : stages, couverture stage 2 / stage 1")
     stg = pd.read_csv(OUT / "ecl" / "staging.csv")
     for st, n in [(1, "Un"), (2, "Deux")]:
         g = stg[stg["stage"] == st]

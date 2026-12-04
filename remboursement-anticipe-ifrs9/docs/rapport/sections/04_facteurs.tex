@@ -162,13 +162,16 @@ en incidence cumulée).
   \centering
   \includegraphics[width=\textwidth]{defaut_date.png}
   \caption{À gauche : taux de défaut mensuel selon l'âge du prêt (table de survie, risques concurrents), avec et
-  sans les mois de report d'échéances. À droite : nombre de mensualités impayées au franchissement des 90 jours,
+  sans les mois de report d'échéances, et effet de l'âge dans le modèle de défaut (tirets). À droite : nombre de mensualités impayées au franchissement des 90 jours,
   lu dans l'écart entre le solde déclaré et l'échéancier contractuel.}
   \label{fig:date_defaut}
 \end{figure}
 
 C'est cette forme que l'âge restitue dans le modèle de défaut : une spline linéaire à charnières à 6, 12, 24, 48
-et 84 mois, plafonnée à 150 mois, qui laisse la pente changer là où la courbe change. Sur toute la base, la courbe
+et 84 mois, plafonnée à 150 mois, qui laisse la pente changer là où la courbe change. Les tirets de la figure
+montrent cet effet de l'âge dans le modèle livré, les autres variables étant fixées : il suit la montée jusqu'à
+24 mois et la lente décrue. Au-delà de cinq ans, il reste au-dessus de la courbe observée, parce que la baisse de
+la LTV courante avec l'âge, présente dans le modèle, explique une partie de cette décrue. Sur toute la base, la courbe
 est plus haute et plus plate : les reports d'échéances de 2020 ont frappé tous les âges à la fois, ce qui justifie
 encore de les exclure de l'estimation.
 
