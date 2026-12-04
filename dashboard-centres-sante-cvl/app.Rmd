@@ -1,0 +1,248 @@
+---
+title: "Les centres de santé en Centre-Val de Loire"
+author: "Youssouf"
+date: "`r Sys.Date()`"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: fill
+runtime: shiny
+---
+
+```{r setup, include = FALSE}
+# Modifications pour la mise en ligne (Posit Connect Cloud) :
+# - chemin des données relatif au dossier de l'application ("data/") au lieu du chemin du Mac
+#
+# Version complète inspirée de Fiche4_Shiny.Rmd, adaptée aux données de la Fiche 3 :
+# - chemin Mac + fichiers rpls_app.rds / bpe_app.rds (déjà en 4326)
+# - distance : DIST_KM (au lieu de DIST_EQUIP_KM)
+# - noms des départements : BPE (DEP, NOM_DEP) au lieu de DEP_LIBELLE (absente du RPLS)
+# - étiquette des équipements : QP (CSZ / HZ / QP) au lieu de QP_LIB (absente)
+# - correction : le recadrage de la carte n'utilise plus logements() (retardé par debounce)
+
+library(pacman)
+p_load(tidyverse, sf, leaflet, shiny, flexdashboard, htmltools)
+
+# --- 1. Données : lues UNE fois au démarrage ---------------------------------
+chemin <- "data/"                                         # données livrées avec l'application
+RPLS <- readRDS(paste0(chemin, "rpls_app.rds"))           # parcelles (4326) : DIST_KM, NB_EQUIP_3KM…
+BPE  <- readRDS(paste0(chemin, "bpe_app.rds"))            # centres de santé (4326) : NOM_DEP, QP…
+
+# --- 2. Constantes -----------------------------------------------------------
+EQUIP_NAME <- "Centre de santé"
+SOURCE     <- "Sources : RPLS 2025 (SDES), BPE 2025 (INSEE)"
+TOUS       <- "Tous les départements"                     # écrit une seule fois (évite les fautes de frappe)
+
+VARS_COULEUR <- c("Distance au centre de santé (km)" = "DIST_KM",   # libellé affiché = nom de colonne
+                  "Année de construction"            = "CONSTRUCT",
+                  "Centres de santé à moins de 3 km" = "NB_EQUIP_3KM")
+
+# --- 3. Préparations (ne dépendent pas de l'utilisateur) ---------------------
+corresp_dep <- BPE |>                                     # code ↔ nom de département
+  st_drop_geometry() |>
+  distinct(DEP, NOM_DEP) |>
+  arrange(NOM_DEP)
+
+BPE <- BPE |>                                             # libellé lisible du quartier prioritaire
+  mutate(QP_LIB = case_when(QP == "QP"  ~ "En quartier prioritaire",
+                            QP == "HZ"  ~ "Hors quartier prioritaire",
+                            QP == "CSZ" ~ "Commune sans quartier prioritaire"))
+
+# --- 4. Bornes des curseurs, calculées sur les données -----------------------
+annee_min <- max(1900, min(RPLS$CONSTRUCT, na.rm = TRUE))  # 1900 au plus tôt (bâtiments très anciens)
+annee_max <- max(RPLS$CONSTRUCT, na.rm = TRUE)
+dist_sup  <- ceiling(max(RPLS$DIST_KM, na.rm = TRUE))
+
+bb_region <- st_bbox(RPLS)                                # emprise de la région → cadrage de la carte
+```
+
+Column {.sidebar data-width=300}
+-----------------------------------------------------------------------
+
+### Filtres
+
+```{r widgets}
+# --- Filtres sur les données -------------------------------------------------
+selectInput("DEP", label = "Département",                         # → input$DEP
+            choices  = c(TOUS, corresp_dep$NOM_DEP),
+            selected = TOUS)
+
+checkboxGroupInput("TYPECONST", label = "Type de logement",        # → input$TYPECONST
+                   choices  = c("Individuel" = "I", "Collectif" = "C", "Mixte" = "MIXTE"),
+                   selected = c("I", "C", "MIXTE"))
+
+sliderInput("annee_construct", label = "Année de construction",    # → input$annee_construct[1] et [2]
+            min = annee_min, max = annee_max,
+            value = c(annee_min, annee_max), step = 1, sep = "")
+
+sliderInput("dist_min", label = "Éloignement minimal au centre de santé (km)",   # → input$dist_min
+            min = 0, max = dist_sup, value = 0, step = 0.5)
+
+hr()
+
+# --- Contrôle ajouté n°1 : le graphique --------------------------------------
+radioButtons("type_graph", label = "Type de graphique",            # → input$type_graph
+             choices  = c("Courbe de densité" = "densite", "Histogramme" = "histo"),
+             selected = "densite")
+
+conditionalPanel(                                                  # visible seulement si histogramme
+  condition = "input.type_graph == 'histo'",                       # JavaScript : input.x (point)
+  sliderInput("nb_classes", "Nombre de classes", min = 5, max = 60, value = 25, step = 5)
+)
+
+hr()
+
+# --- Contrôle ajouté n°2 : la carte ------------------------------------------
+radioButtons("var_couleur", label = "Colorer les logements selon",  # → input$var_couleur = nom de colonne
+             choices = VARS_COULEUR, selected = "DIST_KM")
+
+checkboxInput("cluster", "Regrouper les points (clusters)", value = TRUE)   # → input$cluster (TRUE/FALSE)
+```
+
+```{r aide}
+helpText(HTML(
+  "Seuls les logements situés <strong>au-delà</strong> de la distance choisie sont affichés.<br><br>
+   <strong>Taille</strong> des cercles : nombre de logements de la parcelle ;
+   <strong>couleur</strong> : variable choisie ci-dessus."))
+```
+
+```{r reactifs}
+# --- Expressions réactives : filtres partagés par toutes les sorties ---------
+code_dep <- reactive({                                   # un code, ou tous
+  if (input$DEP == TOUS) corresp_dep$DEP
+  else corresp_dep$DEP[corresp_dep$NOM_DEP == input$DEP]
+})
+
+logements_bruts <- reactive({
+  req(input$TYPECONST)                                   # pause si aucune case cochée
+  RPLS |>
+    filter(DEP_CODE %in% code_dep(),
+           TYPECONST_CODE %in% input$TYPECONST,
+           CONSTRUCT >= input$annee_construct[1],
+           CONSTRUCT <= input$annee_construct[2],
+           DIST_KM   >= input$dist_min)                  # garde les logements ÉLOIGNÉS
+})
+
+logements <- debounce(logements_bruts, 500)              # recalcule 500 ms après le dernier mouvement
+
+equipements <- reactive({
+  BPE |> filter(DEP %in% code_dep())
+})
+```
+
+Column {data-width=400}
+-----------------------------------------------------------------------
+
+### Distance entre les logements sociaux et les centres de santé {data-height=550}
+
+```{r graphique}
+renderPlot({
+  d <- logements()
+  validate(need(nrow(d) > 1,                             # message lisible au lieu d'une erreur
+                "Aucun logement ne correspond à ces critères. Réduisez l'éloignement minimal."))
+
+  mediane <- median(d$DIST_KM, na.rm = TRUE)
+  g <- ggplot(d, aes(x = DIST_KM))
+
+  if (input$type_graph == "densite") {                   # contrôle n°1
+    g <- g + geom_density(fill = "#46337E", alpha = 0.85) + labs(y = "Densité")
+  } else {
+    g <- g + geom_histogram(bins = input$nb_classes, fill = "#46337E", colour = "white", alpha = 0.85) +
+      labs(y = "Nombre de parcelles")
+  }
+
+  g +
+    geom_vline(xintercept = mediane, linetype = "dashed", colour = "#E74C3C") +   # ligne de la médiane
+    labs(title    = "Distance au centre de santé le plus proche",
+         subtitle = sprintf("Médiane : %.2f km (trait rouge)", mediane),
+         x        = "Distance (km)",
+         caption  = SOURCE) +
+    theme_minimal(base_size = 13)
+})
+```
+
+### Parcelles affichées {data-height=160}
+
+```{r valuebox-1}
+renderValueBox({                                         # un valueBox = un titre ### à lui seul
+  valueBox(format(nrow(logements()), big.mark = " "),
+           caption = "Parcelles affichées", icon = "fa-building", color = "primary")
+})
+```
+
+### Distance médiane {data-height=160}
+
+```{r valuebox-2}
+renderValueBox({
+  d <- logements()
+  med <- if (nrow(d) > 0) round(median(d$DIST_KM, na.rm = TRUE), 2) else NA
+  valueBox(ifelse(is.na(med), "-", paste(med, "km")),
+           caption = "Distance médiane", icon = "fa-road", color = "info")
+})
+```
+
+Column {data-width=500}
+-----------------------------------------------------------------------
+
+### Carte : logements sociaux et centres de santé
+
+```{r carte}
+leafletOutput("map", width = "100%", height = "100%")   # emplacement de la carte
+
+# 1. Fond : construit UNE seule fois
+output$map <- renderLeaflet({
+  leaflet(options = leafletOptions(preferCanvas = TRUE)) |>   # fluide avec beaucoup de points
+    addProviderTiles(providers$OpenStreetMap.France) |>
+    fitBounds(bb_region[["xmin"]], bb_region[["ymin"]],
+              bb_region[["xmax"]], bb_region[["ymax"]])
+})
+
+# 2. Recadrage : seulement quand le département change
+observeEvent(input$DEP, {
+  d <- RPLS |> filter(DEP_CODE %in% code_dep())         # base directe (logements() est retardé par debounce)
+  req(nrow(d) > 0)
+  bb <- st_bbox(d)
+  leafletProxy("map") |> fitBounds(bb[["xmin"]], bb[["ymin"]], bb[["xmax"]], bb[["ymax"]])
+})
+
+# 3. Couches : à chaque changement de filtre ou d'option
+observe({
+  d <- logements()
+  e <- equipements()
+
+  carte <- leafletProxy("map") |>
+    clearMarkers() |> clearMarkerClusters() |> clearControls()   # effacer avant de redessiner
+
+  if (nrow(d) == 0) return(invisible(NULL))
+
+  var    <- input$var_couleur                            # contrôle n°2 : colonne choisie
+  valeur <- d[[var]]                                     # [[ ]] = colonne dont le NOM est dans var
+  titre  <- names(VARS_COULEUR)[VARS_COULEUR == var]
+  pal    <- colorNumeric(if (var == "CONSTRUCT") "viridis" else "inferno",
+                         domain = valeur, reverse = (var == "CONSTRUCT"))
+
+  rayon <- 3 + 9 * sqrt(d$NB_HOUSING) / sqrt(max(d$NB_HOUSING, na.rm = TRUE))   # surface ∝ nb de logements
+
+  labels_ls <- sprintf(
+    paste0("Commune : <strong>%s</strong><br/>%s logement(s)<br/>Construit en %s",
+           "<br/>À %.2f km du centre de santé le plus proche<br/>%d centre(s) à moins de 3 km"),
+    d$DEPCOM, d$NB_HOUSING, d$CONSTRUCT, d$DIST_KM, as.integer(d$NB_EQUIP_3KM)) |>
+    lapply(HTML)
+  labels_eq <- sprintf("<strong>%s</strong><br/>%s<br/>%s", e$LIBCOM, EQUIP_NAME, e$QP_LIB) |>
+    lapply(HTML)
+
+  carte |>
+    addCircleMarkers(data = d, radius = rayon,
+                     fillColor = pal(valeur), fillOpacity = 0.8, stroke = FALSE,
+                     clusterOptions = if (input$cluster) markerClusterOptions() else NULL,
+                     label = labels_ls) |>
+    addCircleMarkers(data = e, radius = 7,
+                     color = "#C0392B", weight = 2, fillColor = "#E74C3C", fillOpacity = 0.9,
+                     label = labels_eq) |>
+    addLegend("bottomright", pal = pal, values = valeur, title = titre, opacity = 1,
+              labFormat = labelFormat(big.mark = "")) |>
+    addLegend("topright", colors = c("#E74C3C", "#440154"),
+              labels = c(EQUIP_NAME, "Logement social"), title = "Type", opacity = 1) |>
+    addControl(SOURCE, position = "bottomleft")          # remise à chaque fois (clearControls l'efface)
+})
+```
