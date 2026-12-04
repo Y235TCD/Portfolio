@@ -48,7 +48,9 @@
 
 ### 💹 Backtesting Capgemini
 Comparaison de trois stratégies (filtres, moyennes mobiles, RSI) sur 1 286 jours (2020-2024)
-- **Résultat** : RSI 30 j / 20 % = **+1 218 €**, contre +64 € pour les moyennes mobiles
+- **Résultat** : RSI 30 j / 20 % = **+1 219 €**, contre +64 € pour les moyennes mobiles
+
+<p align="center"><img src="figures/capgemini.jpg" width="85%" alt="Gain net après frais par stratégie et par réglage"></p>
 
 ### 📈 Rendements boursiers et portefeuille Orange–Danone
 S&P 500, CAC 40, Orange et Danone, 12/2020 – 11/2025 (quantmod, ggplot2)
@@ -63,6 +65,8 @@ Données 2023 : 1 043 lignes, 500 commandes, 4 régions
 - **Modèle** : schéma en étoile construit sous Power Query, 8 mesures DAX
 - **Pages** : suivi des ventes et analyse des annulations
 - **Chiffres clés** : CA de **2,40 M€**, panier moyen ≈ 4 800 €, **24,6 %** de commandes annulées
+
+<p align="center"><img src="figures/powerbi.jpg" width="85%" alt="Page Suivi des ventes (aperçu reconstruit à partir du fichier .pbix)"></p>
 
 ### 🗺️ Accès aux centres de santé en Centre-Val de Loire (R Shiny)
 👉 **[Ouvrir l'application en ligne](https://01a2426a-7ed6-c5a3-65d3-1118cbc3dedd.share.connect.posit.cloud/)** (Posit Connect Cloud ; quelques secondes de chargement si elle est en veille)
