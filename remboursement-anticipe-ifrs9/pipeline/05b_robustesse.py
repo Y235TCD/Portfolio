@@ -1,4 +1,6 @@
 # Créé le 29/11/2026 (Phase 8) : point de comparaison naïf et sensibilités des hypothèses d'expert.
+# Modification 04/12/2026 : deux variantes d'EAD ajoutées aux sensibilités (ancienne convention : solde en début du
+#   mois du défaut ; solde au dernier paiement sans les intérêts courus), pour isoler l'effet de la date du défaut.
 """Étape 5b du pipeline : ce que le modèle de RA apporte, et ce que pèsent les hypothèses d'expert.
 
     python pipeline/05b_robustesse.py
@@ -8,7 +10,8 @@
    identique pour tous les prêts et tous les mois, égal au taux historique du portefeuille (remboursements anticipés
    / mois d'exposition, toutes générations), soit l'équivalent d'un CPR constant. Projeté aussi sous ±200 pb.
 2. Sensibilités : LGD (frais et décote, valeurs basses et hautes de config/ifrs9.yaml, lgd.sensibilite, prises
-   ensemble) et ajustement au chômage (multiplicateurs de config/ifrs9.yaml, ajustement_chomage.sensibilite).
+   ensemble), ajustement au chômage (multiplicateurs de config/ifrs9.yaml, ajustement_chomage.sensibilite) et
+   convention d'EAD (config/ifrs9.yaml, section ead).
 
 Les stages sont ceux de S5 (staging unique) ; l'ECL retenue applique ces stages, l'ECL pondérée les poids de S5.
 
@@ -186,6 +189,9 @@ def main() -> int:
     variantes = [("LGD basse (frais et décote bas)", dict(lgd_params={"frais": sens["frais"][0], "decote": sens["decote"][0]})),
                  ("LGD haute (frais et décote hauts)", dict(lgd_params={"frais": sens["frais"][1], "decote": sens["decote"][1]}))]
     variantes += [(f"ajustement chômage × {_fr(m, 2)} par point", dict(multiplicateur=m)) for m in cfg["ajustement_chomage"]["sensibilite"]]
+    variantes += [("EAD en début du mois du défaut (ancienne convention)",
+                   dict(ead_params={"echeances_impayees": 1, "interets_courus": False})),
+                  ("EAD au dernier paiement, sans intérêts courus", dict(ead_params={"interets_courus": False}))]
     lignes = []
     for nom, opt in variantes:
         r = projeter(m3, ORDRE, **opt)

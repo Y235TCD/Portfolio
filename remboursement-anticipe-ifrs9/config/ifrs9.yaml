@@ -15,6 +15,19 @@ lgd:
   fin_assurance_ltv: 78.0        # l'assurance hypothécaire (MI) s'arrête à 78 % de LTV amortie (HPA 1998)
   plancher_avec_assurance: 0.05  # frais restants après indemnisation
 
+# EAD au défaut (04/12/2026, accord de Youss). Le défaut est daté au mois où le retard franchit 90 jours (dictionnaire
+# des données : mois du seuil, pas de la liquidation). L'emprunteur a alors cessé de payer : le solde est figé au
+# dernier paiement, `echeances_impayees` mensualités plus tôt, et les intérêts de ces mensualités sont dus.
+#   EAD(k) = solde après (k − m) mensualités × (1 + m × taux mensuel du contrat), m = echeances_impayees
+# Mesure (pipeline/04c_date_defaut.py) : sur les défauts à 90 jours, le solde déclaré correspond exactement à
+# l'échéancier contractuel décalé de 3 mensualités pour la moitié des prêts reconstitués (mode à 3, moyenne ≈ 2,6).
+# Avant le 04/12/2026 : EAD = solde contractuel en début de mois k (equivalent à m = 1, sans intérêts).
+# Le délai de recouvrement de la LGD (19 mois) part déjà du retard de 90 jours (An et Cordell, WP 20-37, p. 10) :
+# pas de changement. Les frais de la LGD (10 %) excluent les coûts de portage, donc pas de double compte des intérêts.
+ead:
+  echeances_impayees: 3
+  interets_courus: true
+
 staging:
   seuil_relatif: 1.5   # Stage 2 si PD 12 mois actuelle (pondérée, sans RA) > 1,5 × PD 12 mois à l'octroi
   retard_stage2: 1     # code de retard Freddie Mac (1 = 30 jours) à partir duquel le prêt passe en stage 2 d'office

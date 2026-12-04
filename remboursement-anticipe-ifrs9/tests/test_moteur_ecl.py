@@ -107,3 +107,19 @@ def test_options_ra_constant_et_lgd():
     assert np.allclose(cst["ecl_vie_sans_ra"], base["ecl_vie_sans_ra"])      # sans RA : inchangé
     haute = Mo.projeter(e, m, cra, cd, arr, horizon_max=120, lgd_params={"decote": 0.40, "frais": 0.20})
     assert haute["ecl_vie"].sum() > base["ecl_vie"].sum()
+
+
+def test_ead_au_dernier_paiement():
+    """04/12/2026 : EAD figée au dernier paiement (+ intérêts courus) ; m = 1 sans intérêts = ancienne convention."""
+    arr = pd.Period("2026-03", "M")
+    m = _marche()
+    e = Mo.etat_arrete(_prets(), m, arr)
+    cra, cd = _coefs()
+    kw = dict(horizon_max=120, ajustement=False)
+    ancienne = Mo.projeter(e, m, cra, cd, arr, ead_params={"echeances_impayees": 1, "interets_courus": False}, **kw)
+    capital = Mo.projeter(e, m, cra, cd, arr, ead_params={"echeances_impayees": 3, "interets_courus": False}, **kw)
+    complete = Mo.projeter(e, m, cra, cd, arr, ead_params={"echeances_impayees": 3, "interets_courus": True}, **kw)
+    assert (capital["ecl_vie"] > ancienne["ecl_vie"]).all()             # solde plus ancien, donc plus élevé
+    assert (complete["ecl_vie"] > capital["ecl_vie"]).all()             # intérêts impayés en plus
+    assert np.allclose(complete["pd12_sans_ra"], ancienne["pd12_sans_ra"])   # la PD ne bouge pas
+    assert np.allclose(complete["pp12"], ancienne["pp12"])

@@ -6,8 +6,9 @@ chaque mois futur k = 1..durée restante :
     h_RA,s(k)  hasard de RA, modèle livré (verrouillage), incitation = taux du contrat − PMMS de même durée en k − 2
     h_D,s(k)   hasard de défaut, modèle livré (V8, mois de report exclus), × ajustement d'expert au chômage
     S_s(k)     survie = Π_{u≤k} (1 − h_RA,s(u) − h_D,s(u))
-    EAD(k)     solde en début de mois k : encours OBSERVÉ à l'arrêté (remboursements partiels inclus), ré-amorti
-               sur la durée restante au taux du contrat
+    EAD(k)     solde au dernier paiement avant le défaut (k − m mensualités payées après l'arrêté, m = mensualités
+               impayées au franchissement des 90 jours) + intérêts courus impayés (m mois au taux du contrat) ;
+               encours OBSERVÉ à l'arrêté (remboursements partiels inclus), ré-amorti sur la durée restante
     LGD_s(k)   LGD structurelle V7 sur la LTV de marché (EAD / valeur du bien indexée FHFA), nette de l'assurance
     DF(k)      (1 + TIE)^(−k/12), TIE = taux du contrat, identique dans tous les scénarios
 
@@ -19,6 +20,14 @@ théorique et l'indice décalé, burnout, saison, chômage décalé. Paramètres
 Modification 29/11/2026 : ajout de sensibilite_staging() (annexe : seuils relatifs et absolus de dégradation).
 Modification 29/11/2026 (Phase 8) : projeter() accepte lgd_params (sensibilités de la LGD) et h_ra_constant
 (point de comparaison « RA constant ») ; sans ces arguments, le calcul est inchangé.
+Modification 04/12/2026 (date du défaut) :
+  - EAD(k) = solde au DERNIER PAIEMENT : le défaut est daté au franchissement des 90 jours, le solde est figé
+    `echeances_impayees` mensualités plus tôt (3 par défaut, mesuré dans la base par pipeline/04c_date_defaut.py),
+    plus les intérêts contractuels courus et impayés sur ces mensualités (`interets_courus`) ; config/ifrs9.yaml,
+    section ead. Avec echeances_impayees = 1 et interets_courus = false, on retrouve l'ancienne EAD (solde en début
+    de mois k) ;
+  - la LTV amortie de la règle de fin d'assurance (78 %) reste calculée sur l'échéancier contractuel ;
+  - projeter() accepte ead_params (sensibilité à la convention d'EAD).
 """
 from __future__ import annotations
 
@@ -36,6 +45,10 @@ from ..models.defaut import design_def_pour
 from ..models.ra import design_ra_pour
 from .ajustements import facteur_chomage
 from .lgd import lgd_nette_mi, lgd_structurelle
+
+_EAD = charger_config("ifrs9").get("ead", {})
+EAD_ECHEANCES_IMPAYEES = int(_EAD.get("echeances_impayees", 1))   # 1 = ancienne convention (solde en début de mois k)
+EAD_INTERETS_COURUS = bool(_EAD.get("interets_courus", False))
 
 ORIG_LAG = charger_config("donnees")["decalages"]["octroi"]
 STATIQUES = ["orig_rate", "orig_term", "orig_upb", "fico", "ltv", "dti", "dti_missing", "purpose", "occupancy",
@@ -148,13 +161,16 @@ def _hasard(coefs: pd.Series, X: pd.DataFrame) -> np.ndarray:
 def projeter(etat: pd.DataFrame, marche: Marche, coefs_ra: pd.Series, coefs_def: pd.Series, arrete: pd.Period,
              trajectoires=None, horizon_max: int = 480, ajustement: bool = True, taille_lot: int = 4000,
              multiplicateur: float | None = None, lgd_params: dict | None = None,
-             h_ra_constant: float | None = None) -> pd.DataFrame:
+             h_ra_constant: float | None = None, ead_params: dict | None = None) -> pd.DataFrame:
     """ECL par prêt et par trajectoire. Colonnes : loan_id, traj, ecl12, ecl_vie, ecl12_modele, ecl_vie_modele
     (sans ajustement chômage), ecl_vie_brute (sans assurance), ecl_vie_sans_ra, pd12_sans_ra, pp12, vie_attendue.
 
     lgd_params    : paramètres de lgd_structurelle à remplacer (frais, decote, delai_mois, plancher) ; sensibilités.
     h_ra_constant : hasard mensuel de RA identique pour tous les prêts et tous les mois (point de comparaison naïf,
-                    « CPR constant ») à la place du modèle de RA."""
+                    « CPR constant ») à la place du modèle de RA.
+    ead_params    : convention d'EAD à remplacer (echeances_impayees, interets_courus) ; sensibilités."""
+    ep = {"echeances_impayees": EAD_ECHEANCES_IMPAYEES, "interets_courus": EAD_INTERETS_COURUS, **(ead_params or {})}
+    m_imp = int(ep["echeances_impayees"])
     t0 = _idx(arrete)
     trajectoires = range(marche.n_traj) if trajectoires is None else trajectoires
     sorties = []
@@ -164,10 +180,17 @@ def projeter(etat: pd.DataFrame, marche: Marche, coefs_ra: pd.Series, coefs_def:
         h = np.minimum(e["restant"].to_numpy(), horizon_max)
         n = e["restant"].to_numpy()[rows]
         r = e["orig_rate"].to_numpy()[rows] / 1200
-        ead = e["upb_final"].to_numpy()[rows] * np.where(
-            r > 0, ((1 + r) ** n - (1 + r) ** (k - 1)) / ((1 + r) ** n - 1), 1 - (k - 1) / n)
+        upb0 = e["upb_final"].to_numpy()[rows]
+
+        def solde(j):    # solde après j mensualités payées depuis l'arrêté
+            return upb0 * np.where(r > 0, ((1 + r) ** n - (1 + r) ** j) / ((1 + r) ** n - 1), 1 - j / n)
+
+        solde_debut = solde(k - 1)                                   # solde contractuel en début de mois k
+        ead = solde(np.maximum(k - m_imp, 0))                        # solde figé au dernier paiement
+        if ep["interets_courus"]:
+            ead = ead * (1 + m_imp * r)                              # intérêts des mensualités impayées
         df = (1 + e["orig_rate"].to_numpy()[rows] / 100) ** (-k / 12)
-        ltv_amortie = e["ltv"].to_numpy()[rows] * ead / e["orig_upb"].to_numpy()[rows]
+        ltv_amortie = e["ltv"].to_numpy()[rows] * solde_debut / e["orig_upb"].to_numpy()[rows]
         g = np.repeat(np.arange(len(e)), h)
         debut_g = np.cumsum(h) - h
         for s in trajectoires:

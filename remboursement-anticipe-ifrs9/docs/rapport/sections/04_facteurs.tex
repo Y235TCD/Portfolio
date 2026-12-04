@@ -147,6 +147,31 @@ donnerait au chômage un effet artificiel ; ils sont exclus de l'estimation du m
 de la PD au chômage est ajoutée à part, comme un ajustement d'expert tiré de la littérature
 \citep{foote2010, elul2010, gerardi2018} (section~\ref{sec:ecl}).
 
+\subsection{Le moment du défaut dans la vie du prêt}
+
+Le défaut ne survient pas au même rythme tout au long de la vie du prêt (figure~\ref{fig:date_defaut}, à
+gauche). Hors des mois de report d'échéances, le taux de défaut mensuel est faible la première année
+(\HdefAnUn par mois en moyenne), monte jusqu'à un pic vers \AgePicDef mois (\HdefPic par mois), puis décroît
+lentement (\HdefAnHuitDix par mois entre 8 et 10 ans). Un prêt de trois à cinq ans fait défaut
+\RapportAnTroisUn fois plus souvent qu'un prêt de moins d'un an : il faut le temps qu'un accident de vie ou une
+baisse des prix fragilise l'emprunteur, puis l'amortissement et la hausse des prix éloignent ce risque. Seuls
+\PartDefAvantDouze des défauts observés à dix ans surviennent la première année (\CIFdefDouze sur \CIFdefCentVingt
+en incidence cumulée).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{defaut_date.png}
+  \caption{À gauche : taux de défaut mensuel selon l'âge du prêt (table de survie, risques concurrents), avec et
+  sans les mois de report d'échéances. À droite : nombre de mensualités impayées au franchissement des 90 jours,
+  lu dans l'écart entre le solde déclaré et l'échéancier contractuel.}
+  \label{fig:date_defaut}
+\end{figure}
+
+C'est cette forme que l'âge restitue dans le modèle de défaut : une spline linéaire à charnières à 6, 12, 24, 48
+et 84 mois, plafonnée à 150 mois, qui laisse la pente changer là où la courbe change. Sur toute la base, la courbe
+est plus haute et plus plate : les reports d'échéances de 2020 ont frappé tous les âges à la fois, ce qui justifie
+encore de les exclure de l'estimation.
+
 \subsection{Validation hors période}
 
 \begin{figure}[H]

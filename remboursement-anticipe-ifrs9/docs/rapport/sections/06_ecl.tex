@@ -28,8 +28,21 @@ calé sur la littérature (une hausse d'un point de chômage augmente les défau
 serait de \ECLretModele au lieu de \ECLretenue.
 
 L'EAD part de l'encours \emph{observé} à l'arrêté (remboursements partiels compris),
-ré-amorti sur la durée restante au taux du contrat. L'actualisation se fait au taux d'intérêt effectif du contrat,
-le même dans tous les scénarios.
+ré-amorti sur la durée restante au taux du contrat. Elle tient compte de la date du défaut : un prêt « fait défaut »
+au mois $k$ quand son retard franchit 90 jours, donc après plusieurs mensualités impayées. Son capital a cessé de
+s'amortir au dernier paiement, et les intérêts de ces mensualités restent dus. Avec $m = \EADecheances$ mensualités
+impayées,
+\begin{equation}
+  \mathrm{EAD}(k) = \mathrm{Solde}(k - m) \times \Big(1 + m\,\frac{\mathrm{TIE}}{12}\Big),
+\end{equation}
+où $\mathrm{Solde}(j)$ est le solde contractuel après $j$ mensualités payées depuis l'arrêté. La valeur de $m$ est
+mesurée dans les données (figure~\ref{fig:date_defaut}, à droite) : pour \PartReconst des défauts, le solde déclaré
+au défaut se retrouve exactement dans l'échéancier contractuel, et le décalage vaut \EchImpMode mensualités pour
+\PartEchImpMode d'entre eux (\EchImpMoy en moyenne). Par rapport à une EAD prise en début du mois du défaut, ce
+choix augmente l'ECL retenue de \HausseEADretenue et l'ECL à vie de \HausseEADvie : surtout par les intérêts
+impayés, car deux mois d'amortissement de plus pèsent peu sur le solde. La PD, le RA et les stages ne changent pas.
+L'actualisation se fait au taux d'intérêt effectif du contrat, le même dans tous les scénarios, du mois du
+défaut à la date d'arrêté.
 
 Reste la perte en cas de défaut. L'extrait ne contient pas de données de recouvrement. La LGD est donc
 structurelle : le prêteur récupère la valeur du bien vendue en saisie, nette d'une décote, après un délai, et
@@ -40,7 +53,9 @@ supporte des frais :
 \end{equation}
 où $\mathrm{LTV}_s(k)$ est l'EAD rapportée à la valeur du bien indexée par le scénario, et $r$ le taux du
 contrat. Les frais (\LGDfrais), la décote de vente forcée (\LGDdecote) et le délai de \LGDdelai mois sont calés sur
-les études des pertes des prêts Freddie Mac et Fannie Mae. La LGD est ensuite nette de l'assurance hypothécaire
+les études des pertes des prêts Freddie Mac et Fannie Mae \citep{an2020}. Ce délai court du retard de 90 jours à la
+vente du bien : il part donc de la même date que le défaut du moteur, sans double compte. Les frais de ces études
+excluent les coûts de portage, ce qui laisse les intérêts impayés à l'EAD. La LGD est ensuite nette de l'assurance hypothécaire
 privée, qui couvre la part prévue au contrat jusqu'à ce que la LTV amortie atteigne \LGDfinMI. La LGD dépend
 donc des scénarios par les prix immobiliers, ce qui est cohérent avec le reste du modèle.
 

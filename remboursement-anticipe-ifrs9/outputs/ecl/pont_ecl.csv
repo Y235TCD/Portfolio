@@ -1,10 +1,10 @@
 etape,niveau,type,variation
 "ECL à vie centrale
-sans RA",409638685.24415594,total,409638685.24415594
+sans RA",424003747.4137724,total,424003747.4137724
 "effet du RA
-(risques concurrents)",179632178.19329324,variation,-230006507.0508627
+(risques concurrents)",186847983.4032255,variation,-237155764.0105469
 "staging
-(12 mois en stage 1)",49135643.74245604,variation,-130496534.4508372
+(12 mois en stage 1)",52136132.56609466,variation,-134711850.83713084
 "pondération
-des 3 scénarios",49130043.634602696,variation,-5600.107853345573
-ECL retenue,49130043.634602696,total,0.0
+des 3 scénarios",52150070.67383374,variation,13938.107739083469
+ECL retenue,52150070.67383374,total,0.0

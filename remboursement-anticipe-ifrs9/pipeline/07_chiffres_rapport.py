@@ -5,6 +5,8 @@
 #   04/12/2026 : retrait de calibration_modele_livre_2023_2025.csv (fichier non produit par le pipeline).
 #   Robustesse (S5b) : comparaison au RA constant et sensibilités LGD / chômage (macros et tableau d'annexe).
 #   Section 6 : paramètres LGD, ajustement chômage et staging (config/ifrs9.yaml), segments, staging, Monte-Carlo.
+#   04/12/2026 (date du défaut) : chiffres de S4c (moment du défaut, mensualités impayées au défaut), convention d'EAD
+#   (config/ifrs9.yaml, ead) et effet de l'EAD lu dans les sensibilités de S5b.
 """Étape 7 du pipeline : écrit docs/rapport/chiffres.tex, une macro LaTeX par chiffre cité dans le rapport.
 
     python pipeline/07_chiffres_rapport.py
@@ -334,10 +336,39 @@ def main() -> int:
     t.append("\\bottomrule\n\\end{tabular}\n")
     (SORTIE.parent / "tableaux").mkdir(exist_ok=True)
     (SORTIE.parent / "tableaux" / "sensibilites_hypotheses.tex").write_text("".join(t), encoding="utf-8")
-    for nom, var in [("SensLGDbas", "LGD basse"), ("SensLGDhaut", "LGD haute"), ("SensChomBas", "× 1,10"), ("SensChomHaut", "× 1,20")]:
+    for nom, var in [("SensLGDbas", "LGD basse"), ("SensLGDhaut", "LGD haute"), ("SensChomBas", "× 1,10"), ("SensChomHaut", "× 1,20"),
+                     ("SensEADancienne", "ancienne convention"), ("SensEADsansInt", "sans intérêts courus")]:
         x = sh[sh["variante"].str.contains(var, regex=False)].iloc[0]
         add(nom, pct(x["ecart_retenue"], 0), f"sensibilites_hypotheses.csv : {x['variante']}, ecart_retenue")
         add(nom + "Abs", pct(abs(x["ecart_retenue"]), 0), f"valeur absolue de {nom}")
+    for nom, var in [("SensEADancienneVie", "ancienne convention"), ("SensEADsansIntVie", "sans intérêts courus")]:
+        x = sh[sh["variante"].str.contains(var, regex=False)].iloc[0]
+        add(nom, pct(x["ecart_vie"], 1), f"sensibilites_hypotheses.csv : {x['variante']}, ecart_vie")
+    x = sh[sh["variante"].str.contains("ancienne convention", regex=False)].iloc[0]
+    add("ECLretAncienneEAD", md(x["ecl_retenue"]), "sensibilites_hypotheses.csv : ancienne convention, ecl_retenue")
+    add("HausseEADretenue", pct(1 / (1 + x["ecart_retenue"]) - 1, 1), "1 / (1 + écart de l'ancienne convention) − 1, ECL retenue")
+    add("HausseEADvie", pct(1 / (1 + x["ecart_vie"]) - 1, 1), "1 / (1 + écart de l'ancienne convention) − 1, ECL à vie")
+    add("EADecheances", nb(ci["ead"]["echeances_impayees"]), "config/ifrs9.yaml : ead.echeances_impayees")
+
+    # Moment du défaut et solde au défaut (S4c)
+    rd = json.loads((OUT / "modeles" / "resume_date_defaut.json").read_text(encoding="utf-8"))
+    add("AgePicDef", nb(rd["age_pic_hors_reports"]), "resume_date_defaut.json : age_pic_hors_reports")
+    add("HdefPic", pct(rd["h_pic_hors_reports"], 3), "resume_date_defaut.json : h_pic_hors_reports")
+    add("HdefAnUn", pct(rd["h_moyen_an1_hors_reports"], 3), "resume_date_defaut.json : h_moyen_an1_hors_reports")
+    add("HdefAnTroisCinq", pct(rd["h_moyen_an3_5_hors_reports"], 3), "resume_date_defaut.json : h_moyen_an3_5_hors_reports")
+    add("HdefAnHuitDix", pct(rd["h_moyen_an8_10_hors_reports"], 3), "resume_date_defaut.json : h_moyen_an8_10_hors_reports")
+    add("RapportAnTroisUn", nb(rd["rapport_an3_5_an1"], 1), "resume_date_defaut.json : rapport_an3_5_an1")
+    add("CIFdefDouze", pct(rd["cif_def_12"], 1), "resume_date_defaut.json : cif_def_12")
+    add("CIFdefCentVingt", pct(rd["cif_def_120"], 1), "resume_date_defaut.json : cif_def_120")
+    add("PartDefAvantDouze", pct(rd["part_cif_120_avant_12"], 0), "resume_date_defaut.json : part_cif_120_avant_12")
+    add("PartDefNonante", pct(rd["part_statut_90j"], 0), "resume_date_defaut.json : part_statut_90j")
+    add("PartReconst", pct(rd["part_reconstitues"], 0), "resume_date_defaut.json : part_reconstitues")
+    add("EchImpMode", nb(rd["mode"]), "resume_date_defaut.json : mode")
+    add("EchImpMoy", nb(rd["moyenne"], 1), "resume_date_defaut.json : moyenne")
+    rep = pd.read_csv(OUT / "modeles" / "defaut_echeances_impayees.csv").set_index("echeances_impayees")["part"]
+    add("PartEchImpMode", pct(rep.loc[rd["mode"]], 0), "defaut_echeances_impayees.csv : part au mode")
+    add("PartEchImpDeuxQuatre", pct(rd["part_2_a_4"], 0), "resume_date_defaut.json : part_2_a_4")
+
     cfgl = ci["lgd"]["sensibilite"]
     add("LGDfraisBas", pct(cfgl["frais"][0], 0), "config/ifrs9.yaml : lgd.sensibilite.frais[0]")
     add("LGDfraisHaut", pct(cfgl["frais"][1], 0), "config/ifrs9.yaml : lgd.sensibilite.frais[1]")

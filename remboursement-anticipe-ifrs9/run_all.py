@@ -5,6 +5,7 @@
 #   - étapes de pipeline (scripts de pipeline/) exécutées après les tests et avant les notebooks ; option --sans-pipeline.
 #   - 29/11/2026 : étapes S4 (modèles), S4b (facteurs du RA), S5 (ECL), S5b (robustesse), S6 (couche 2, décomposition V9) et S7 (chiffres du rapport) ajoutées.
 #   - 04/12/2026 : les notebooks absents du dépôt sont ignorés (la version publiée ne contient pas les anciens notebooks).
+#   - 04/12/2026 : étape S4c (moment du défaut et solde au défaut) ; S6 passe avant S5b, qui lit ses sorties.
 """Relance toute la chaîne en une commande, dans l'ordre de l'histoire.
 
     python run_all.py                    # tests, étapes de pipeline/, puis les 14 notebooks du parcours principal
@@ -41,9 +42,10 @@ PIPELINE = [
     ("S3", "03_etude_taux.py", "étude des régimes de taux (cycles, Markov, position du portefeuille)"),
     ("S4", "04_modeles.py", "modèles RA et défaut, validation 2010–2019 → 2020–2025, modèle livré"),
     ("S4b", "04b_facteurs_ra.py", "Facteurs de risque de crédit du RA lus en PP12 sur des prêts types"),
+    ("S4c", "04c_date_defaut.py", "Moment du défaut (âge du prêt) et solde au défaut (EAD du moteur)"),
     ("S5", "05_ecl.py", "ECL IFRS 9 avec RA : 3 scénarios pondérés, staging, pont, contrôle Monte-Carlo"),
-    ("S5b", "05b_robustesse.py", "Comparaison à un RA constant (CPR historique), sensibilités LGD et chômage"),
     ("S6", "06_sensibilites.py", "Couche 2 (chocs de taux ±200 pb) et décomposition V9 taux × macro"),
+    ("S5b", "05b_robustesse.py", "Comparaison à un RA constant (CPR historique), sensibilités LGD, chômage et EAD"),
     ("S7", "07_chiffres_rapport.py", "Chiffres et tableaux du rapport LaTeX, lus dans les sorties"),
 ]
 

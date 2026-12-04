@@ -1,0 +1,32 @@
+{
+  "age_pic_hors_reports": 29,
+  "h_pic_hors_reports": 0.000538615341045884,
+  "h_moyen_an1_hors_reports": 0.00026649273201639955,
+  "h_moyen_an3_5_hors_reports": 0.00044663213489412476,
+  "h_moyen_an8_10_hors_reports": 0.0003202917268099977,
+  "cif_def_12": 0.00505017236270759,
+  "cif_def_36": 0.02012701169726812,
+  "cif_def_60": 0.030251747704465863,
+  "cif_def_120": 0.04438301260548126,
+  "part_cif_120_avant_12": 0.11378615524814326,
+  "noeuds_age": [
+    6,
+    12,
+    24,
+    48,
+    84
+  ],
+  "age_max_modele": 150,
+  "fenetre_reports": [
+    "2020-05",
+    "2021-03"
+  ],
+  "defauts_90j": 26895,
+  "defauts_total": 27112,
+  "part_statut_90j": 0.9919961640601948,
+  "part_reconstitues": 0.7556423126975275,
+  "mode": 3,
+  "moyenne": 2.656005510997392,
+  "part_2_a_4": 0.8006199872066132,
+  "rapport_an3_5_an1": 1.6759636614278837
+}

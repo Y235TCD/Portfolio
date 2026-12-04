@@ -24,7 +24,10 @@ De même, la LGD est structurelle, calée sur des études publiées des pertes d
 prêts Freddie Mac et Fannie Mae. C'est l'hypothèse qui pèse le plus : avec des frais et une décote hauts
 (\LGDfraisHaut et \LGDdecoteHaut), l'ECL retenue augmenterait de \SensLGDhaut ; avec des valeurs basses
 (\LGDfraisBas et \LGDdecoteBas), elle baisserait de \SensLGDbasAbs. La réponse est asymétrique, parce que les valeurs basses butent vite sur
-le plancher de LGD (annexe).
+le plancher de LGD (annexe). L'EAD suppose le même nombre de mensualités impayées au défaut pour tous les
+prêts (\EADecheances, la valeur la plus fréquente) ; le solde d'un quart des défauts ne se retrouve pas exactement dans
+l'échéancier (remboursements partiels, modifications de prêt). L'enjeu reste faible : revenir à une EAD en début du
+mois du défaut changerait l'ECL retenue de \SensEADancienne (annexe).
 
 Ces résultats ouvrent enfin vers le risque de taux du portefeuille bancaire (IRRBB). Le même modèle de RA est celui qu'un modèle
 interne de risque de taux demanderait. L'approche standard de Bâle multiplie le taux de RA par \MultBaleBaisse en

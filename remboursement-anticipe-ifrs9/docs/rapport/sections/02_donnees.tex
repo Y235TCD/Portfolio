@@ -22,7 +22,8 @@ Les données ne sont pas redistribuées avec le code : elles s'obtiennent auprè
 Chaque prêt connaît au plus une issue :
 \begin{itemize}
   \item remboursement anticipé (\PartEvRA des prêts) : remboursement intégral avant l'échéance ;
-  \item défaut (\PartEvDef) : 90 jours de retard ou plus ;
+  \item défaut (\PartEvDef) : 90 jours de retard ou plus. Le défaut est daté au mois où le retard franchit
+  90 jours (\PartDefNonante des défauts ont alors le statut 90--119 jours), et non à la vente du bien ;
   \item censure (\PartEvActif encore actifs à la fin de l'observation, et quelques cas techniques).
 \end{itemize}
 Les deux issues d'intérêt sont concurrentes : elles s'excluent l'une l'autre. Pour l'estimation, chaque prêt est
