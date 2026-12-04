@@ -1,0 +1,35 @@
+# --- Données : la base de prêts n'est jamais versionnée (à obtenir auprès de Freddie Mac) ---
+data/raw/*
+!data/raw/LISEZMOI.md
+data/interim/
+data/processed/
+
+# --- Sorties lourdes ou prêt par prêt, régénérées par le pipeline ---
+outputs/ecl/ecl_par_pret.csv.gz
+outputs/taux/incitation_arrete.csv
+outputs/scenarios/trajectoires_mc.npz
+outputs/journal/
+
+# --- LaTeX : fichiers de compilation ---
+docs/rapport/*.aux
+docs/rapport/*.log
+docs/rapport/*.out
+docs/rapport/*.toc
+docs/rapport/*.bbl
+docs/rapport/*.blg
+docs/rapport/*.fls
+docs/rapport/*.fdb_latexmk
+docs/rapport/*.synctex.gz
+docs/rapport/*.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- Système ---
+.DS_Store

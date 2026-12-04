@@ -1,0 +1,34 @@
+# Données : fichiers, date d'arrêté, décalages des covariables de marché.
+# Toute modification est datée dans JOURNAL.md.
+
+fichier_prets:
+  brut: freddie_mac_echantillon.csv          # déposé dans data/raw/ (prioritaire s'il existe)
+  compresse: freddie_mac_echantillon.csv.gz  # sinon la version compressée
+
+# Dernier mois observé dans la base (date de censure), AAAAMM.
+# Surcharge possible par la variable d'environnement ECL_END_OBS.
+date_arrete: 202603
+
+# Décalages en mois entre la donnée de marché et le mois de risque.
+decalages:
+  incitation: 2   # demande de refinancement, instruction, signature (≈ 45 à 60 jours)
+  prix_immo: 3    # l'indice de t−2 est publié vers la fin de t
+  chomage: 2
+  octroi: 3       # fixation du taux avant le 1er paiement (annexe A1 : corrélation maximale)
+
+# Taux de marché de même durée que le contrat (incitation) : PMMS15 + w(T) · (PMMS30 − PMMS15), w interpolé
+# linéairement entre les nœuds ci-dessous (borné en dehors). Ajout 29/11/2026, accord de Youss.
+# Calage du nœud 20 ans : poids implicite du 30 ans dans la tarification à l'octroi, à profil égal (régression sur
+# FICO, LTV, DTI, montant, objet, année) = 0,66 sur la base complète (0,74 brut) ; l'interpolation linéaire sur la
+# durée donnerait 0,33. Contrôle recalculé à chaque exécution de l'étude des taux (outputs/taux/controle_pmms20.csv),
+# alerte si l'écart au nœud dépasse `tolerance_controle`.
+pmms_de_meme_duree:
+  noeuds_mois: [180, 240, 360]
+  poids_30_ans: [0.0, 0.66, 1.0]
+  tolerance_controle: 0.10
+  durees_controle: [180, 240, 300, 360]   # 300 mois : point hors calage, vérifie l'interpolation entre nœuds
+
+# Reports d'échéances liés au COVID (CARES Act) : « défauts » neutralisés par une indicatrice.
+covid:
+  debut: "2020-05"
+  fin: "2021-03"

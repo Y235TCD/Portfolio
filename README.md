@@ -12,6 +12,7 @@
 
 | Projet | Domaine | Outils | Fichiers |
 |---|---|---|---|
+| Remboursement anticipé et pertes attendues IFRS 9 | Risque de crédit | Python | [Rapport](./remboursement-anticipe-ifrs9/docs/remboursement-anticipe-ecl-ifrs9.pdf) · [Code](./remboursement-anticipe-ifrs9) |
 | Détection de fraude bancaire | Machine learning | Python | [Notebook](./Projet%20kaggle%202.ipynb) |
 | Chocs pétroliers et risque souverain (Nigeria) | Économétrie | R | [Mémoire](./Memoire.pdf) · [Script](./projet.R) |
 | Backtesting de stratégies sur Capgemini | Trading | Excel | [Fichier](./Analyse%20capgemini.xlsx) |
@@ -20,6 +21,12 @@
 | Accès aux centres de santé (Nouvelle-Aquitaine) | Géodata / dataviz | R Shiny | [App](./Dashboard%20centres%20de%20sante.Rmd) |
 
 ---
+
+### 🏦 Remboursement anticipé et pertes attendues IFRS 9
+805 591 crédits immobiliers à taux fixe de Freddie Mac (2010-2026) ; portefeuille de 326 590 prêts actifs (78,7 Md$)
+- **Méthode** : logits en temps discret pour le remboursement anticipé et le défaut (risques concurrents), validation hors période (2010-2019 → 2020-2025), trois scénarios macroéconomiques tirés d'un BVAR, moteur ECL IFRS 9 avec staging, chocs de taux de ±200 pb
+- **Résultats** : le remboursement anticipé réduit l'ECL à vie de **56 %** ; un taux de remboursement constant la surestime de **20 %** et ne réagit pas aux taux. À 1 point d'incitation, un prêt type est remboursé dans l'année avec une probabilité de **53 %**, contre **20 %** avec une LTV de 110 % : les facteurs de crédit freinent le refinancement
+- Pipeline reproductible en une commande, 102 tests, rapport de 28 pages · *sujet inspiré du DRiM Game 2026*
 
 ### 🔍 Détection de fraude bancaire
 284 807 transactions par carte, dont **0,17 % de fraudes** (1 sur 600).

@@ -1,0 +1,50 @@
+\section{Taux et incitation au refinancement}
+\label{sec:taux}
+
+\subsection{Des cycles de taux longs et asymétriques}
+
+Depuis 1971, le PMMS à 30 ans a connu \NbPhases phases complètes de hausse et de baisse. Les hausses sont plus
+courtes que les baisses : \HausseMedAmp~points en \HausseMedDuree mois pour la hausse médiane, contre
+\BaisseMedAmp~points en \BaisseMedDuree mois pour la baisse médiane. La hausse de 2021--2023 sort du lot par son
+amplitude et sa vitesse.
+
+La volatilité change aussi de régime. Un modèle de Markov à deux régimes sur les variations mensuelles du PMMS
+distingue un régime calme et un régime agité : la part des mois agités passe de \AgiteQuinze sur 2015--2019 à
+\AgiteVingt sur 2020--2024. Ce constat compte pour les scénarios : un modèle estimé sur une période calme
+sous-estimerait l'amplitude des mouvements possibles (section~\ref{sec:scenarios}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{taux_synthese.png}
+  \caption{Historique du PMMS 30 ans, éventail du générateur de scénarios, scénarios IFRS~9 et chocs de $\pm$200~pb.}
+  \label{fig:taux_synthese}
+\end{figure}
+
+\subsection{Une incitation de même durée}
+
+L'incitation compare le taux du contrat au taux de marché \emph{de même durée} : le PMMS à 15 ans pour un prêt à
+15 ans, à 30 ans pour un prêt à 30 ans. Le PMMS n'existe pas pour les durées intermédiaires (20 et 25 ans) : on
+l'interpole entre les deux, avec un poids du 30 ans de \PoidsVingtRetenu à 20 ans. Ce poids n'est pas posé à la
+main : c'est celui qui reproduit la tarification observée à l'octroi des prêts à 20 ans (\PoidsVingtImpl à profil
+égal), contrôlé à chaque exécution du pipeline. Une interpolation linéaire selon la durée (un tiers) sous-évaluerait
+le taux de référence de ces prêts.
+
+\subsection{Un portefeuille coupé en deux}
+
+À la date d'arrêté, l'encours se répartit très inégalement selon l'incitation (figure~\ref{fig:incitation}). Les
+générations 2020--2021 (\PartGenVingt de l'encours) ont une incitation médiane de \IncMedVingt~points : elles sont
+profondément verrouillées. Les générations récentes, émises à des taux élevés, sont au contraire proches de la
+monnaie (incitation médiane de \IncMedRecent~point).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{taux_incitation_arrete.png}
+  \caption{Distribution de l'incitation des prêts actifs à la date d'arrêté.}
+  \label{fig:incitation}
+\end{figure}
+
+Cette coupure rend la sensibilité du portefeuille aux taux très asymétrique. Avec un PMMS plus bas d'un point,
+la part de l'encours dans la monnaie passerait de \MonnaieArrete à \MonnaieMoinsUn ; de deux points, à
+\MonnaieMoinsDeux. Avec un PMMS plus haut d'un point, elle tomberait à \MonnaiePlusUn. Une baisse des taux
+déclencherait donc beaucoup de remboursements, une hausse en supprimerait peu de plus : c'est la convexité négative
+que mesurent les sensibilités de la section~\ref{sec:sensibilites}.

@@ -1,0 +1,178 @@
+\section{Les facteurs du remboursement anticipé et du défaut}
+\label{sec:facteurs}
+
+Cette section répond à la première question : quels facteurs de risque de crédit pèsent sur la probabilité qu'un
+prêt soit remboursé par anticipation dans l'année ? On présente d'abord les deux modèles, puis on lit leurs
+résultats sur des prêts types, et on termine par leur validation hors période.
+
+\subsection{Deux logits en temps discret}
+
+Chaque prêt est suivi mois par mois, de son premier paiement jusqu'à son issue : remboursement anticipé,
+défaut (90 jours de retard ou plus) ou fin d'observation. Les deux issues sont \emph{concurrentes} : un prêt
+remboursé ne peut plus faire défaut, et inversement. On modélise donc deux hasards mensuels, chacun par un
+logit estimé sur le panel prêt $\times$ mois :
+\begin{equation}
+  h_{RA}(t) = \Lambda\!\Big(\beta_0 + f(\text{âge}_t) + g(\text{inc}_{t-2}) + \gamma^\top x_t
+  + \text{inc}^+_{t-2}\,\delta^\top z_t\Big), \qquad \Lambda(u) = \frac{1}{1+e^{-u}},
+  \label{eq:logit_ra}
+\end{equation}
+et un modèle de même forme pour le défaut $h_D(t)$, sans terme d'incitation. La probabilité de remboursement
+anticipé à un an d'un prêt vivant est l'incidence cumulée
+\begin{equation}
+  \mathrm{PP12} = \sum_{k=1}^{12} S(k-1)\, h_{RA}(k), \qquad S(k) = \prod_{u \le k}\big(1 - h_{RA}(u) - h_D(u)\big).
+\end{equation}
+
+Pour le remboursement anticipé, le cœur du modèle est l'\emph{incitation} au refinancement,
+$\text{inc}_t = r_{\text{contrat}} - \text{PMMS}_t$, où le PMMS est le taux de marché de même durée que le prêt
+(15 ou 30 ans, 20 ans interpolé, section~\ref{sec:taux}), décalé de deux mois. Elle entre par une spline
+linéaire~$g$ :
+\begin{itemize}
+  \item dans la monnaie ($\text{inc} > 0$) : charnières à 0,5, 1, 1,5 et 2~points, plafond à 3~points ;
+  \item hors de la monnaie ($\text{inc} < 0$) : un terme de \emph{verrouillage}
+  $\max(0, -\text{inc})$, plafonné à 4~points. Un emprunteur qui a un taux très inférieur au marché perd à
+  déménager : sa mobilité baisse. Ce terme remplace le plancher de l'incitation de la première version du modèle.
+\end{itemize}
+Les variables $x_t$ décrivent le prêt et l'emprunteur : FICO, LTV \emph{courante} (encours rapporté à la valeur du
+bien indexée par l'indice FHFA), montant, durée, objet, occupation, canal, part du capital restant, \emph{burnout}
+(mois déjà passés dans la monnaie sans rembourser) et saison. Les interactions $\text{inc}^+ \times z_t$ laissent la
+réaction à l'incitation dépendre du profil : FICO, LTV courante, durée, montant, burnout et capital restant.
+
+Le modèle de défaut a la même architecture, avec les variables de crédit à l'octroi (FICO, DTI, nombre
+d'emprunteurs, primo-accédant, investissement, retrait de liquidités, HARP), la LTV courante et le chômage décalé
+de deux mois. Le taux y entre seulement par deux variables d'octroi : le PMMS de même durée à l'octroi et le
+\emph{spread} (taux du contrat moins ce PMMS), qui mesure la prime de risque payée par l'emprunteur. Le prêt
+étant à taux fixe, la mensualité ne dépend pas des taux courants : aucun taux courant n'entre dans la PD.
+
+Les deux modèles sont estimés sur \NbPretsEchantillon prêts tirés au hasard, dont 30~\% sont
+mis de côté pour le test. Les mois sans événement sont sous-échantillonnés (10~\% pour le RA, 5~\% pour le défaut)
+et la constante est corrigée en conséquence. Les erreurs-types sont groupées par prêt et par mois calendaire, car
+tous les prêts d'un même mois subissent le même choc de taux : elles sont \RatioETra fois plus larges que les
+erreurs-types groupées par prêt seul pour le RA, et \RatioETdef fois pour le défaut. Le modèle \emph{validé}
+est estimé sur 2010--2019 et testé sur 2020--2025 ; le modèle \emph{livré}, utilisé pour l'ECL, est ré-estimé sur
+2010--2026 avec la même spécification.
+
+\subsection{Les facteurs de risque de crédit du remboursement anticipé}
+
+Les coefficients d'un logit à splines et interactions ne se lisent pas directement. La
+figure~\ref{fig:facteurs_ra} les traduit en probabilité de RA à 12 mois pour un prêt de référence proche du prêt
+médian du portefeuille (FICO 760, LTV courante 70~\%, 250~k\$, crédit à 30 ans, trois ans d'ancienneté, sans
+burnout), en ne changeant qu'un facteur à la fois.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{modeles_facteurs_ra.png}
+  \caption{Probabilité de RA à 12 mois d'un prêt type selon l'incitation, un facteur changé à la fois
+  (modèle livré ; burnout figé sur l'année ; défaut concurrent ignoré).}
+  \label{fig:facteurs_ra}
+\end{figure}
+
+L'incitation domine, et le crédit module sa force. Hors de la monnaie, la probabilité de RA reste faible et
+proche d'un profil à l'autre : le remboursement vient surtout des ventes du bien. Dans la monnaie, elle grimpe
+vite (pente de \CoefIncPlus en log-odds mensuels par point d'incitation), et c'est là que les facteurs de crédit
+font la différence. À un point d'incitation, le prêt de référence a \PPref de chances d'être remboursé dans
+l'année. Toutes choses égales par ailleurs, cette probabilité tombe à :
+\begin{itemize}
+  \item \PPltvCentDix avec une LTV courante de 110~\%. Sans fonds propres dans son bien, l'emprunteur ne
+  peut pas refinancer : un nouveau prêteur exigerait un apport. C'est le frein le plus fort, à la fois sur le
+  niveau du RA (coefficient \CoefLtvSup au-delà de 100~\%) et sur la réaction à l'incitation (\CoefIncLtvHaut
+  au-delà de 90~\%).
+  \item \PPficoSixCents avec un FICO de 600. Un emprunteur au crédit dégradé obtient moins facilement un
+  nouveau prêt, ou à un taux moins favorable : il réagit moins à l'incitation (interaction \CoefIncFicoBas sous
+  680).
+  \item \PPmontantCent pour un prêt de 100~k\$. Le gain d'un refinancement est proportionnel au montant,
+  alors que les frais sont en partie fixes : les petits prêts réagissent moins (interaction avec le log du
+  montant : \CoefIncMontant).
+  \item \PPburnoutTrenteSix après 36 mois passés dans la monnaie sans rembourser. Le burnout capte une
+  hétérogénéité que l'on n'observe pas : les emprunteurs les plus réactifs sont déjà partis, ceux qui restent
+  réagissent moins (\CoefIncBurnout).
+\end{itemize}
+
+En somme, les facteurs de risque de crédit pèsent sur le remboursement anticipé surtout
+\emph{à travers la capacité à refinancer} : une LTV élevée, un FICO faible, un petit montant ou un long passé dans
+la monnaie sans rembourser réduisent la réaction à la baisse des taux. Ce sont, pour l'essentiel, les mêmes
+facteurs qui augmentent le risque de défaut (section suivante). Cette symétrie a une conséquence directe pour
+l'ECL : quand les taux baissent, les meilleurs emprunteurs partent en premier, et le portefeuille qui reste est
+plus risqué en moyenne. Un modèle qui ignore le RA, ou qui le suppose identique pour tous, rate cet effet de
+sélection.
+
+Reste le cas des prêts verrouillés. Sur la période d'estimation 2010--2019, l'incitation ne descend presque jamais
+sous \IncEstQun~point (1\textsuperscript{er} centile) : le comportement des prêts très hors de la monnaie n'y est
+pas observable. La période 2023--2025, où beaucoup de prêts ont un taux inférieur de plus de 2~points au marché,
+sert de test : leur PP12 observée est de \VerrouObs, contre \VerrouPred prédite avec le verrouillage et
+\VerrouPlancher avec l'ancien plancher. Le verrouillage sous-estime encore un peu le RA de ces prêts, mais il prend le bon sens
+de l'effet, quand le plancher le surestime. Dans le modèle livré, qui voit ces années, la pente du verrou est de \CoefVerrou par point et la
+charnière à 2~points n'est pas significative ($p = \PValNoeudVerrou$).
+
+\subsection{Les facteurs du défaut}
+
+Le modèle de défaut retrouve les déterminants classiques (tableau~\ref{tab:coef_defaut}). Le FICO est le premier
+d'entre eux : à profil égal, un emprunteur sous 620 a une cote de défaut mensuelle \ORdefFicoSix fois plus élevée
+qu'un emprunteur au-dessus de 760. La LTV courante joue ensuite (\ORdefLtvSup fois au-delà de 100~\%), comme le
+taux d'endettement. Un second emprunteur réduit nettement le risque (rapport de cotes \ORdefCoEmp). Le spread à
+l'octroi (\CoefDefSpread par point) et le PMMS à l'octroi (\CoefDefPmms) apportent une information propre :
+le premier mesure le risque que le prêteur a perçu, le second le niveau des mensualités de la génération.
+
+\begin{table}[H]
+  \centering
+  \caption{Principaux coefficients des modèles livrés (log-odds mensuels ; références : FICO $\geq$ 720 pour le RA,
+  $\geq$ 760 pour le défaut ; LTV courante 60--80~\% ; « --- » : variable absente du modèle).}
+  \label{tab:coef_defaut}
+  \begin{tabular}{lcc}
+    \toprule
+    Variable & Remboursement anticipé & Défaut \\
+    \midrule
+    FICO $<$ 620 & \CoefRAFicoSix & \CoefDefFicoSix \\
+    FICO 620--679 & \CoefRAFicoSixDeux & \CoefDefFicoSixDeux \\
+    LTV courante 90--100~\% & \CoefLtvNeuf & --- \\
+    LTV courante $>$ 100~\% & \CoefLtvSup & \CoefDefLtvSup \\
+    Incitation $>0$ (pente de départ) & \CoefIncPlus & --- \\
+    \quad $\times$ FICO $<$ 680 & \CoefIncFicoBas & --- \\
+    \quad $\times$ LTV courante $>$ 90~\% & \CoefIncLtvHaut & --- \\
+    \quad $\times$ log du montant & \CoefIncMontant & --- \\
+    \quad $\times$ log du burnout & \CoefIncBurnout & --- \\
+    Verrouillage (par point hors de la monnaie) & \CoefVerrou & --- \\
+    Log de la part du capital restant & \CoefLogSolde & --- \\
+    DTI 43--50~\% (réf. $\leq$ 30~\%) & --- & \CoefDefDti \\
+    Spread à l'octroi & --- & \CoefDefSpread \\
+    PMMS à l'octroi & --- & \CoefDefPmms \\
+    Chômage ($t-2$) & --- & \CoefDefChomage \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le chômage, en revanche, n'est pas identifié. Hors de 2020, le chômage a peu varié entre 2010 et 2026 : le modèle
+ne trouve pas d'effet (\CoefDefChomage, non significatif). En 2020, les reports d'échéances du CARES Act ont été
+enregistrés comme des retards de 90 jours, ce qui crée de faux défauts concentrés sur ces mois. Les garder
+donnerait au chômage un effet artificiel ; ils sont exclus de l'estimation du modèle livré, et la sensibilité
+de la PD au chômage est ajoutée à part, comme un ajustement d'expert tiré de la littérature
+\citep{foote2010, elul2010, gerardi2018} (section~\ref{sec:ecl}).
+
+\subsection{Validation hors période}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{modeles_validation.png}
+  \caption{Validation hors période : estimation 2010--2019, test 2020--2025 sur des prêts jamais vus.}
+  \label{fig:validation}
+\end{figure}
+
+La figure~\ref{fig:validation} compare, année par année, les probabilités prédites aux taux observés sur des
+prêts jamais vus à l'estimation.
+
+\begin{itemize}
+  \item Remboursement anticipé. Sur la période d'estimation, la PP12 prédite (\PPestPred) colle à
+  l'observé (\PPestObs) ; l'AUC est de \AUCraEst, ce qui est attendu pour un événement dont le moteur principal,
+  le taux de marché, est commun à tous les prêts d'un même mois. En test, l'AUC monte à \AUCraTest, sans doute parce que 2020--2021
+  et 2022--2025 opposent nettement prêts dans et hors de la monnaie. Le niveau est en revanche sous-estimé :
+  \PPtestPred prédit contre \PPtestObs observé, et encore \PPtestHorsPred contre \PPtestHorsObs hors 2020--2021.
+  Un modèle qui sous-estime le RA prête aux prêts une vie trop longue : l'ECL à vie qui en découle est
+  \emph{prudente}.
+  \item Défaut. L'AUC est de \AUCpdEst en estimation et de \AUCpdTestHors en test hors 2020--2021 ; la
+  PD prédite (\PDtestHorsPred) est proche de l'observée (\PDtestHorsObs). Le test complet est dominé par les faux
+  défauts des reports d'échéances de 2020 (taux observé \PDtestObs).
+\end{itemize}
+
+La vague de refinancement de 2020--2021 a été plus forte que ce que prévoit le modèle à
+incitation donnée : le rapport observé / prédit vaut \RatioRAvingt dans le domaine d'incitation estimé, contre
+\RatioRAonze sur 2011--2019. Ces années sont gardées dans le modèle de RA livré : elles contiennent l'information sur les fortes
+incitations dont les sensibilités de taux ont besoin (section~\ref{sec:sensibilites}). Le détail est en annexe.

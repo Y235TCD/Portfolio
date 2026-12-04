@@ -1,0 +1,229 @@
+% Généré par pipeline/07_chiffres_rapport.py : ne pas modifier à la main.
+\newcommand{\NbPrets}{805\,591\xspace}   % base de prêts après nettoyage (load_loans)
+\newcommand{\PartEvRA}{55{,}8\,\%\xspace}   % load_loans : part des prêts remboursés par anticipation
+\newcommand{\PartEvDef}{3{,}4\,\%\xspace}   % load_loans : part des prêts en défaut
+\newcommand{\PartEvActif}{40{,}5\,\%\xspace}   % load_loans : part des prêts encore actifs
+\newcommand{\PartQuinzeAns}{18\,\%\xspace}   % load_loans : durée ≤ 15 ans
+\newcommand{\PartVingtAns}{5\,\%\xspace}   % load_loans : durée 15–25 ans
+\newcommand{\PMMSbas}{2{,}68\,\%\xspace}   % cycles_pmms.csv : fin de la baisse 2018-11 → 2020-12
+\newcommand{\PMMSdebutBaisse}{4{,}87\,\%\xspace}   % cycles_pmms.csv : début de la baisse 2018-11
+\newcommand{\PMMShaut}{7{,}62\,\%\xspace}   % cycles_pmms.csv : fin de la hausse 2020-12 → 2023-10
+\newcommand{\DureeHausse}{34\xspace}   % cycles_pmms.csv : durée de la hausse 2020-12 → 2023-10 (mois)
+\newcommand{\NbPhases}{25\xspace}   % resume_taux.json : cycles.phases_completes
+\newcommand{\HausseMedAmp}{2{,}0\xspace}   % resume_taux.json : cycles.hausse_mediane.amplitude
+\newcommand{\HausseMedDuree}{15\xspace}   % resume_taux.json : cycles.hausse_mediane.duree_mois
+\newcommand{\BaisseMedAmp}{2{,}7\xspace}   % resume_taux.json : cycles.baisse_mediane.amplitude (valeur absolue)
+\newcommand{\BaisseMedDuree}{28\xspace}   % resume_taux.json : cycles.baisse_mediane.duree_mois
+\newcommand{\AgiteVingt}{68\,\%\xspace}   % resume_taux.json : markov.part_mois_regime_agite.2020–2024
+\newcommand{\AgiteQuinze}{18\,\%\xspace}   % resume_taux.json : markov.part_mois_regime_agite.2015–2019
+\newcommand{\MonnaieDecVingt}{87\,\%\xspace}   % resume_taux.json : portefeuille.2020-12.dans_la_monnaie
+\newcommand{\VerrouOctVingtTrois}{72\,\%\xspace}   % resume_taux.json : portefeuille.2023-10.verrouille
+\newcommand{\MonnaieOctVingtTrois}{0{,}7\,\%\xspace}   % resume_taux.json : portefeuille.2023-10.dans_la_monnaie
+\newcommand{\PMMSarrete}{6{,}10\,\%\xspace}   % resume_taux.json : arrete.pmms30_reference
+\newcommand{\MonnaieArrete}{27\,\%\xspace}   % resume_taux.json : arrete.dans_la_monnaie
+\newcommand{\VerrouArrete}{31\,\%\xspace}   % resume_taux.json : arrete.verrouille
+\newcommand{\MonnaieMoinsUn}{54\,\%\xspace}   % resume_taux.json : arrete.dans_la_monnaie_si_pmms_moins_1pt
+\newcommand{\MonnaieMoinsDeux}{63\,\%\xspace}   % resume_taux.json : arrete.dans_la_monnaie_si_pmms_moins_2pt
+\newcommand{\MonnaiePlusUn}{2\,\%\xspace}   % resume_taux.json : arrete.dans_la_monnaie_si_pmms_plus_1pt
+\newcommand{\PartGenVingt}{20\,\%\xspace}   % resume_taux.json : arrete.par_generation.2020–2021.part_encours
+\newcommand{\IncMedVingt}{$-$3{,}0\xspace}   % resume_taux.json : arrete.par_generation.2020–2021.incitation_mediane
+\newcommand{\IncMedRecent}{0{,}4\xspace}   % resume_taux.json : arrete.par_generation.2022–2026.incitation_mediane
+\newcommand{\PoidsVingtImpl}{0{,}66\xspace}   % resume_taux.json : controle_pmms20.240.poids_implicite_profil_egal
+\newcommand{\PoidsVingtRetenu}{0{,}66\xspace}   % resume_taux.json : controle_pmms20.240.poids_retenu
+\newcommand{\FenetreDebut}{1991-09\xspace}   % scenarios/resume.json : fenetre[0]
+\newcommand{\FenetreFin}{2026-03\xspace}   % scenarios/resume.json : fenetre[1]
+\newcommand{\NbRetards}{13\xspace}   % scenarios/resume.json : bvar.retards
+\newcommand{\NbTirages}{10\,000\xspace}   % scenarios/resume.json : tirages
+\newcommand{\NbTrajMC}{1\,000\xspace}   % scenarios/resume.json : trajectoires_mc
+\newcommand{\PercFav}{4{,}4\xspace}   % scenarios/resume.json : quadrature.percentiles_noeuds (Fav)
+\newcommand{\PercCen}{52{,}2\xspace}   % scenarios/resume.json : quadrature.percentiles_noeuds (Cen)
+\newcommand{\PercAdv}{96{,}8\xspace}   % scenarios/resume.json : quadrature.percentiles_noeuds (Adv)
+\newcommand{\AncrePMMS}{5{,}83\,\%\xspace}   % scenarios/resume.json : quadrature.ancrages.pmms30
+\newcommand{\AncreChomage}{5{,}65\,\%\xspace}   % scenarios/resume.json : quadrature.ancrages.chomage
+\newcommand{\DepartPMMS}{6{,}18\,\%\xspace}   % scenarios/resume.json : depart.pmms30
+\newcommand{\DepartChomage}{4{,}3\,\%\xspace}   % scenarios/resume.json : depart.chomage
+\newcommand{\ChomTrenteSixFav}{3{,}4\,\%\xspace}   % scenarios.csv : favorable, chômage à 36 mois
+\newcommand{\PrixTrenteSixFav}{25\,\%\xspace}   % scenarios.csv : favorable, variation des prix FHFA sur 36 mois
+\newcommand{\PMMSmoyFav}{5{,}87\,\%\xspace}   % scenarios.csv : favorable, PMMS 30 ans moyen
+\newcommand{\ChomTrenteSixCen}{5{,}6\,\%\xspace}   % scenarios.csv : central, chômage à 36 mois
+\newcommand{\PrixTrenteSixCen}{8\,\%\xspace}   % scenarios.csv : central, variation des prix FHFA sur 36 mois
+\newcommand{\PMMSmoyCen}{5{,}83\,\%\xspace}   % scenarios.csv : central, PMMS 30 ans moyen
+\newcommand{\ChomTrenteSixAdv}{7{,}8\,\%\xspace}   % scenarios.csv : adverse, chômage à 36 mois
+\newcommand{\PrixTrenteSixAdv}{$-$8\,\%\xspace}   % scenarios.csv : adverse, variation des prix FHFA sur 36 mois
+\newcommand{\PMMSmoyAdv}{5{,}78\,\%\xspace}   % scenarios.csv : adverse, PMMS 30 ans moyen
+\newcommand{\CouvPMMSDouze}{93\,\%\xspace}   % synthese_backtest.csv : principal, pmms30, h=12, couverture_90
+\newcommand{\CouvPMMSTrenteSix}{79\,\%\xspace}   % synthese_backtest.csv : principal, pmms30, h=36, couverture_90
+\newcommand{\CouvChomDouze}{86\,\%\xspace}   % synthese_backtest.csv : principal, chomage, h=12, couverture_90
+\newcommand{\CouvChomTrenteSix}{100\,\%\xspace}   % synthese_backtest.csv : principal, chomage, h=36, couverture_90
+\newcommand{\CouvPrixDouze}{79\,\%\xspace}   % synthese_backtest.csv : principal, log_hpi, h=12, couverture_90
+\newcommand{\CouvPrixTrenteSix}{79\,\%\xspace}   % synthese_backtest.csv : principal, log_hpi, h=36, couverture_90
+\newcommand{\NbOrigines}{14\xspace}   % resume_validation.json : origines_glissantes
+\newcommand{\NbPretsEchantillon}{200\,000\xspace}   % resume_modeles.json : prets
+\newcommand{\AUCraEst}{0{,}64\xspace}   % resume_modeles.json : validation.pp12.estimation.auc
+\newcommand{\AUCraTest}{0{,}75\xspace}   % resume_modeles.json : validation.pp12.test.auc
+\newcommand{\PPtestObs}{14{,}7\,\%\xspace}   % validation.pp12.test.observe
+\newcommand{\PPtestPred}{11{,}6\,\%\xspace}   % validation.pp12.test.predit
+\newcommand{\AUCpdEst}{0{,}82\xspace}   % validation.pd12.estimation.auc
+\newcommand{\AUCpdTest}{0{,}69\xspace}   % validation.pd12.test.auc
+\newcommand{\PPref}{53\,\%\xspace}   % facteurs_ra_lecture.csv : référence, incitation 1 pt
+\newcommand{\PPltvCentDix}{20\,\%\xspace}   % facteurs_ra_lecture.csv : LTV 110 %, 1 pt
+\newcommand{\PPficoSixCents}{40\,\%\xspace}   % facteurs_ra_lecture.csv : FICO 600, 1 pt
+\newcommand{\PPmontantCent}{37\,\%\xspace}   % facteurs_ra_lecture.csv : 100 k$, 1 pt
+\newcommand{\PPburnoutTrenteSix}{27\,\%\xspace}   % facteurs_ra_lecture.csv : burnout 36
+\newcommand{\CoefIncPlus}{1{,}84\xspace}   % ra_livre_coefficients.csv : inc+
+\newcommand{\CoefIncFicoBas}{$-$0{,}26\xspace}   % ra_livre_coefficients.csv : inc+_x_fico<680
+\newcommand{\CoefIncLtvHaut}{$-$0{,}30\xspace}   % ra_livre_coefficients.csv : inc+_x_ltvc>90
+\newcommand{\CoefIncMontant}{0{,}43\xspace}   % ra_livre_coefficients.csv : inc+_x_log_montant
+\newcommand{\CoefIncBurnout}{$-$0{,}27\xspace}   % ra_livre_coefficients.csv : inc+_x_log_burnout
+\newcommand{\CoefIncSolde}{0{,}25\xspace}   % ra_livre_coefficients.csv : inc+_x_log_solde
+\newcommand{\CoefLtvSup}{$-$0{,}91\xspace}   % ra_livre_coefficients.csv : ltvc_cl_ltvc>100
+\newcommand{\CoefLtvNeuf}{$-$0{,}45\xspace}   % ra_livre_coefficients.csv : ltvc_cl_ltvc90-100
+\newcommand{\CoefLogSolde}{$-$1{,}08\xspace}   % ra_livre_coefficients.csv : log_solde_restant
+\newcommand{\CoefVerrou}{$-$0{,}23\xspace}   % ra_livre_coefficients.csv : verrou
+\newcommand{\CoefInvest}{$-$0{,}28\xspace}   % ra_livre_coefficients.csv : investissement
+\newcommand{\CoefRAFicoSix}{$-$0{,}13\xspace}   % ra_livre_coefficients.csv : fico_cl_fico<620
+\newcommand{\CoefRAFicoSixDeux}{0{,}00\xspace}   % ra_livre_coefficients.csv : fico_cl_fico620-679
+\newcommand{\ORltvSupRA}{0{,}40\xspace}   % exp(coef ltvc>100), modèle de RA livré
+\newcommand{\CoefDefFicoSix}{2{,}04\xspace}   % defaut_livre_coefficients.csv : fico_fico<620
+\newcommand{\CoefDefFicoSixDeux}{2{,}00\xspace}   % defaut_livre_coefficients.csv : fico_fico620-679
+\newcommand{\CoefDefLtvSup}{1{,}08\xspace}   % defaut_livre_coefficients.csv : ltvc_ltvc>100
+\newcommand{\CoefDefDti}{0{,}61\xspace}   % defaut_livre_coefficients.csv : dti_dti43-50
+\newcommand{\CoefDefSpread}{0{,}47\xspace}   % defaut_livre_coefficients.csv : spread_octroi
+\newcommand{\CoefDefPmms}{0{,}26\xspace}   % defaut_livre_coefficients.csv : pmms_octroi
+\newcommand{\CoefDefChomage}{$-$0{,}03\xspace}   % defaut_livre_coefficients.csv : chomage
+\newcommand{\CoefDefCoEmp}{$-$0{,}79\xspace}   % defaut_livre_coefficients.csv : plusieurs_emprunteurs
+\newcommand{\ORdefFicoSix}{7{,}7\xspace}   % exp(coef fico_fico<620), modèle de défaut livré
+\newcommand{\ORdefLtvSup}{2{,}9\xspace}   % exp(coef ltvc_ltvc>100), modèle de défaut livré
+\newcommand{\ORdefCoEmp}{0{,}5\xspace}   % exp(coef plusieurs_emprunteurs), modèle de défaut livré
+\newcommand{\PValNoeudVerrou}{0{,}40\xspace}   % resume_modeles.json : verrou_livre.p_noeud
+\newcommand{\VerrouObs}{6{,}2\,\%\xspace}   % verrouillage.observe_sous_moins2 (2023–2025, incitation < −2)
+\newcommand{\VerrouPred}{4{,}2\,\%\xspace}   % verrouillage.verrouillage_sous_moins2
+\newcommand{\VerrouPlancher}{7{,}7\,\%\xspace}   % verrouillage.plancher_sous_moins2
+\newcommand{\IncEstQun}{$-$1{,}1\xspace}   % incitation_estimation_q01_q99[0]
+\newcommand{\IncEstQnn}{1{,}8\xspace}   % incitation_estimation_q01_q99[1]
+\newcommand{\PPtestHorsObs}{8{,}0\,\%\xspace}   % validation.pp12.test hors reports COVID.observe
+\newcommand{\PPtestHorsPred}{6{,}1\,\%\xspace}   % validation.pp12.test hors reports COVID.predit
+\newcommand{\PPestObs}{11{,}4\,\%\xspace}   % validation.pp12.estimation.observe
+\newcommand{\PPestPred}{11{,}3\,\%\xspace}   % validation.pp12.estimation.predit
+\newcommand{\PDtestHorsObs}{0{,}59\,\%\xspace}   % validation.pd12.test hors reports COVID.observe
+\newcommand{\PDtestHorsPred}{0{,}52\,\%\xspace}   % validation.pd12.test hors reports COVID.predit
+\newcommand{\AUCpdTestHors}{0{,}76\xspace}   % validation.pd12.test hors reports COVID.auc
+\newcommand{\PDtestObs}{1{,}22\,\%\xspace}   % validation.pd12.test.observe
+\newcommand{\RatioETra}{1{,}28\xspace}   % erreurs_types_ratio_mediane.ra
+\newcommand{\RatioETdef}{1{,}03\xspace}   % erreurs_types_ratio_mediane.defaut
+\newcommand{\RatioRAvingt}{1{,}23\xspace}   % annexe_2020_2021_ra_par_incitation.csv : 2020–2021, observé / prédit pondéré, dans le domaine
+\newcommand{\RatioRAonze}{1{,}01\xspace}   % annexe_2020_2021_ra_par_incitation.csv : 2011–2019, observé / prédit pondéré
+\newcommand{\Arrete}{2026-03\xspace}   % resume_ecl.json : arrete
+\newcommand{\NbPretsActifs}{326\,590\xspace}   % resume_ecl.json : prets
+\newcommand{\Encours}{78{,}7\,Md\$\xspace}   % resume_ecl.json : encours
+\newcommand{\ECLretenue}{49{,}1\,M\$\xspace}   % resume_ecl.json : ecl_retenue
+\newcommand{\Couverture}{6{,}2\,pb\xspace}   % resume_ecl.json : couverture
+\newcommand{\AjustChomage}{1{,}6\,M\$\xspace}   % resume_ecl.json : ajustement_chomage
+\newcommand{\EffetRA}{56\,\%\xspace}   % resume_ecl.json : effet_ra_relatif
+\newcommand{\EffetMI}{40\,\%\xspace}   % resume_ecl.json : effet_assurance_relatif
+\newcommand{\PartStageDeux}{0{,}85\,\%\xspace}   % resume_ecl.json : part_stage2_prets
+\newcommand{\PDdouze}{0{,}77\,\%\xspace}   % resume_ecl.json : pd12_ponderee_moyenne
+\newcommand{\PPdouze}{13{,}5\,\%\xspace}   % resume_ecl.json : pp12_ponderee_moyenne
+\newcommand{\VieAttendue}{6{,}2\,ans\xspace}   % resume_ecl.json : vie_attendue_centrale_ans
+\newcommand{\ECLvieFav}{162{,}5\,M\$\xspace}   % resume_ecl.json : ecl_vie_par_scenario.favorable
+\newcommand{\ECLretFav}{47{,}2\,M\$\xspace}   % resume_ecl.json : ecl_retenue_par_scenario.favorable
+\newcommand{\PoidsFav}{18\,\%\xspace}   % resume_ecl.json : poids.favorable
+\newcommand{\ECLvieCen}{179{,}6\,M\$\xspace}   % resume_ecl.json : ecl_vie_par_scenario.central
+\newcommand{\ECLretCen}{49{,}1\,M\$\xspace}   % resume_ecl.json : ecl_retenue_par_scenario.central
+\newcommand{\PoidsCen}{68\,\%\xspace}   % resume_ecl.json : poids.central
+\newcommand{\ECLvieAdv}{227{,}6\,M\$\xspace}   % resume_ecl.json : ecl_vie_par_scenario.adverse
+\newcommand{\ECLretAdv}{51{,}6\,M\$\xspace}   % resume_ecl.json : ecl_retenue_par_scenario.adverse
+\newcommand{\PoidsAdv}{14\,\%\xspace}   % resume_ecl.json : poids.adverse
+\newcommand{\ECLvieSansRA}{409{,}6\,M\$\xspace}   % resume_ecl.json : pont.sans_ra
+\newcommand{\EcartMC}{3{,}2\,\%\xspace}   % resume_ecl.json : monte_carlo
+\newcommand{\LGDfrais}{10\,\%\xspace}   % config/ifrs9.yaml : lgd.frais
+\newcommand{\LGDdecote}{23\,\%\xspace}   % config/ifrs9.yaml : lgd.decote
+\newcommand{\LGDdelai}{19\xspace}   % config/ifrs9.yaml : lgd.delai_mois
+\newcommand{\LGDplancher}{10\,\%\xspace}   % config/ifrs9.yaml : lgd.plancher
+\newcommand{\LGDfinMI}{78\,\%\xspace}   % config/ifrs9.yaml : lgd.fin_assurance_ltv
+\newcommand{\AjMult}{1{,}15\xspace}   % config/ifrs9.yaml : ajustement_chomage.multiplicateur_par_point
+\newcommand{\AjMultBas}{1{,}10\xspace}   % config/ifrs9.yaml : ajustement_chomage.sensibilite[0]
+\newcommand{\AjMultHaut}{1{,}20\xspace}   % config/ifrs9.yaml : ajustement_chomage.sensibilite[1]
+\newcommand{\AjRef}{4{,}3\,\%\xspace}   % config/ifrs9.yaml : ajustement_chomage.chomage_reference
+\newcommand{\SeuilStaging}{1{,}5\xspace}   % config/ifrs9.yaml : staging.seuil_relatif
+\newcommand{\ECLretModele}{47{,}5\,M\$\xspace}   % resume_ecl.json : ecl_retenue_modele
+\newcommand{\PartStageDeuxEnc}{0{,}82\,\%\xspace}   % resume_ecl.json : part_stage2_encours
+\newcommand{\ECLviePond}{183{,}4\,M\$\xspace}   % ecl_synthese.csv : pondéré, ecl_vie
+\newcommand{\CouvStageUn}{5{,}9\,pb\xspace}   % staging.csv : stage 1, ecl / encours
+\newcommand{\CouvStageDeux}{48{,}7\,pb\xspace}   % staging.csv : stage 2, ecl / encours
+\newcommand{\RedRAverrou}{36\,\%\xspace}   % ecl_par_segment.csv : verrouillé, reduction_ra
+\newcommand{\RedRAmonnaie}{67\,\%\xspace}   % ecl_par_segment.csv : dans la monnaie, reduction_ra
+\newcommand{\VieVerrou}{9{,}2\,ans\xspace}   % ecl_par_segment.csv : verrouillé, vie_attendue
+\newcommand{\VieMonnaie}{2{,}9\,ans\xspace}   % ecl_par_segment.csv : dans la monnaie, vie_attendue
+\newcommand{\PartVerrou}{31\,\%\xspace}   % ecl_par_segment.csv : verrouillé, part_encours
+\newcommand{\PartMonnaie}{27\,\%\xspace}   % ecl_par_segment.csv : dans la monnaie, part_encours
+\newcommand{\RedRArecent}{60\,\%\xspace}   % ecl_par_segment.csv : génération 2022–2026, reduction_ra
+\newcommand{\PartRecent}{67\,\%\xspace}   % ecl_par_segment.csv : génération 2022–2026, part_encours
+\newcommand{\StageUnDixPart}{9{,}0\,\%\xspace}   % staging_sensibilite.csv : relatif 1,10, part_prets_s2
+\newcommand{\StageUnDixECL}{62{,}4\,M\$\xspace}   % staging_sensibilite.csv : relatif 1,10, ecl_retenue
+\newcommand{\RatioPDmax}{1{,}13\xspace}   % ecl_par_pret.csv.gz : max(pd12 pondérée / pd12 octroi)
+\newcommand{\RatioPDmed}{0{,}94\xspace}   % ecl_par_pret.csv.gz : médiane du ratio
+\newcommand{\MCpCinq}{0{,}41\,M\$\xspace}   % resume_ecl.json : monte_carlo.p05 (1 000 prêts)
+\newcommand{\MCpNonante}{0{,}84\,M\$\xspace}   % resume_ecl.json : monte_carlo.p95 (1 000 prêts)
+\newcommand{\ECLvieBaisse}{81{,}1\,M\$\xspace}   % couche2.csv : ecl_vie, -200 pb
+\newcommand{\VarECLvieBaisse}{$-$55\,\%\xspace}   % couche2.csv : variation_ecl_vie, -200 pb
+\newcommand{\VarECLretBaisse}{$-$33\,\%\xspace}   % couche2.csv : variation_ecl_retenue, -200 pb
+\newcommand{\PPdouzeBaisse}{51{,}7\,\%\xspace}   % couche2.csv : pp12, -200 pb
+\newcommand{\VieBaisse}{3{,}0\,ans\xspace}   % couche2.csv : vie_attendue, -200 pb
+\newcommand{\ECLvieHausse}{264{,}1\,M\$\xspace}   % couche2.csv : ecl_vie, +200 pb
+\newcommand{\VarECLvieHausse}{47\,\%\xspace}   % couche2.csv : variation_ecl_vie, +200 pb
+\newcommand{\VarECLretHausse}{7\,\%\xspace}   % couche2.csv : variation_ecl_retenue, +200 pb
+\newcommand{\PPdouzeHausse}{7{,}1\,\%\xspace}   % couche2.csv : pp12, +200 pb
+\newcommand{\VieHausse}{9{,}7\,ans\xspace}   % couche2.csv : vie_attendue, +200 pb
+\newcommand{\DecAdvTotal}{47{,}9\,M\$\xspace}   % decomposition.csv : adverse, ecl_vie, ecart_total
+\newcommand{\DecAdvMacro}{61{,}0\,M\$\xspace}   % decomposition.csv : adverse, ecl_vie, effet_macro
+\newcommand{\DecAdvTaux}{$-$9{,}4\,M\$\xspace}   % decomposition.csv : adverse, ecl_vie, effet_taux
+\newcommand{\DecAdvInter}{$-$3{,}6\,M\$\xspace}   % decomposition.csv : adverse, ecl_vie, interaction
+\newcommand{\MultBaisse}{3{,}82\xspace}   % irrbb_annexe.csv : portefeuille, −200 pb
+\newcommand{\MultHausse}{0{,}53\xspace}   % irrbb_annexe.csv : portefeuille, +200 pb
+\newcommand{\HorsDomaine}{51\,\%\xspace}   % resume_sensibilites.json : part_encours_hors_domaine.-200
+\newcommand{\EcartGrilleBaisse}{20{,}8\,M\$\xspace}   % grille.csv : adverse − favorable, -200 pb
+\newcommand{\EcartGrilleCen}{82{,}4\,M\$\xspace}   % grille.csv : adverse − favorable, +0 pb
+\newcommand{\EcartGrilleHausse}{125{,}5\,M\$\xspace}   % grille.csv : adverse − favorable, +200 pb
+\newcommand{\GrilleMin}{74{,}3\,M\$\xspace}   % grille.csv : minimum
+\newcommand{\GrilleMax}{359{,}4\,M\$\xspace}   % grille.csv : maximum
+\newcommand{\DecFavTotal}{$-$17{,}1\,M\$\xspace}   % decomposition.csv : favorable, ecl_vie, ecart_total
+\newcommand{\DecFavMacro}{$-$21{,}4\,M\$\xspace}   % decomposition.csv : favorable, ecl_vie, effet_macro
+\newcommand{\DecFavTaux}{4{,}5\,M\$\xspace}   % decomposition.csv : favorable, ecl_vie, effet_taux
+\newcommand{\DecFavInter}{$-$0{,}2\,M\$\xspace}   % decomposition.csv : favorable, ecl_vie, interaction
+\newcommand{\DecAdvShapMacro}{59{,}1\,M\$\xspace}   % decomposition.csv : adverse, shapley_macro
+\newcommand{\DecAdvShapTaux}{$-$11{,}2\,M\$\xspace}   % decomposition.csv : adverse, shapley_taux
+\newcommand{\VarECLvieBaisseLong}{$-$59\,\%\xspace}   % couche2.csv : variation_ecl_vie, -225 pb
+\newcommand{\VarECLvieHausseLong}{49\,\%\xspace}   % couche2.csv : variation_ecl_vie, +225 pb
+\newcommand{\ECLretBaisse}{33{,}1\,M\$\xspace}   % couche2.csv : ecl_retenue, −200 pb
+\newcommand{\ECLretHausse}{52{,}7\,M\$\xspace}   % couche2.csv : ecl_retenue, +200 pb
+\newcommand{\VarIncVerrouBaisse}{$-$18\,\%\xspace}   % couche2_par_incitation.csv : verrouillé (< −2), -200 pb, variation_ecl_vie
+\newcommand{\VarIncVerrouHausse}{12\,\%\xspace}   % couche2_par_incitation.csv : verrouillé (< −2), +200 pb, variation_ecl_vie
+\newcommand{\VarIncProcheBaisse}{$-$80\,\%\xspace}   % couche2_par_incitation.csv : 0 à 0,5, -200 pb, variation_ecl_vie
+\newcommand{\VarIncProcheHausse}{57\,\%\xspace}   % couche2_par_incitation.csv : 0 à 0,5, +200 pb, variation_ecl_vie
+\newcommand{\VarIncMonnaieBaisse}{$-$65\,\%\xspace}   % couche2_par_incitation.csv : dans la monnaie (> 0,5), -200 pb, variation_ecl_vie
+\newcommand{\VarIncMonnaieHausse}{86\,\%\xspace}   % couche2_par_incitation.csv : dans la monnaie (> 0,5), +200 pb, variation_ecl_vie
+\newcommand{\MultBaleBaisse}{1{,}2\xspace}   % irrbb_annexe.csv : multiplicateur_bale, −200 pb
+\newcommand{\MultBaleHausse}{0{,}8\xspace}   % irrbb_annexe.csv : multiplicateur_bale, +200 pb
+\newcommand{\PlafondInc}{3\xspace}   % config/modeles.yaml : ra.plafond_incitation
+\newcommand{\CPRhist}{12{,}3\,\%\xspace}   % resume_robustesse.json : cpr_historique
+\newcommand{\ECLvieNaif}{215{,}3\,M\$\xspace}   % comparaison_naif.csv : RA constant, central, ecl_vie
+\newcommand{\ECLretNaif}{51{,}7\,M\$\xspace}   % comparaison_naif.csv : RA constant, pondéré, ecl_retenue
+\newcommand{\ECLviePondNaif}{221{,}8\,M\$\xspace}   % comparaison_naif.csv : RA constant, pondéré, ecl_vie
+\newcommand{\VieNaif}{6{,}8\,ans\xspace}   % comparaison_naif.csv : RA constant, central, vie_ans
+\newcommand{\PPnaif}{12{,}3\,\%\xspace}   % comparaison_naif.csv : RA constant, central, pp12
+\newcommand{\ECLvieNaifBaisse}{215{,}3\,M\$\xspace}   % comparaison_naif.csv : RA constant, −200 pb
+\newcommand{\ECLvieNaifHausse}{215{,}3\,M\$\xspace}   % comparaison_naif.csv : RA constant, +200 pb
+\newcommand{\EcartNaifModele}{20\,\%\xspace}   % comparaison_naif.csv : RA constant / modèle − 1, central, ecl_vie
+\newcommand{\SensLGDbas}{$-$12\,\%\xspace}   % sensibilites_hypotheses.csv : LGD basse (frais et décote bas), ecart_retenue
+\newcommand{\SensLGDbasAbs}{12\,\%\xspace}   % valeur absolue de SensLGDbas
+\newcommand{\SensLGDhaut}{63\,\%\xspace}   % sensibilites_hypotheses.csv : LGD haute (frais et décote hauts), ecart_retenue
+\newcommand{\SensLGDhautAbs}{63\,\%\xspace}   % valeur absolue de SensLGDhaut
+\newcommand{\SensChomBas}{$-$1\,\%\xspace}   % sensibilites_hypotheses.csv : ajustement chômage × 1,10 par point, ecart_retenue
+\newcommand{\SensChomBasAbs}{1\,\%\xspace}   % valeur absolue de SensChomBas
+\newcommand{\SensChomHaut}{1\,\%\xspace}   % sensibilites_hypotheses.csv : ajustement chômage × 1,20 par point, ecart_retenue
+\newcommand{\SensChomHautAbs}{1\,\%\xspace}   % valeur absolue de SensChomHaut
+\newcommand{\LGDfraisBas}{5\,\%\xspace}   % config/ifrs9.yaml : lgd.sensibilite.frais[0]
+\newcommand{\LGDfraisHaut}{15\,\%\xspace}   % config/ifrs9.yaml : lgd.sensibilite.frais[1]
+\newcommand{\LGDdecoteBas}{15\,\%\xspace}   % config/ifrs9.yaml : lgd.sensibilite.decote[0]
+\newcommand{\LGDdecoteHaut}{30\,\%\xspace}   % config/ifrs9.yaml : lgd.sensibilite.decote[1]

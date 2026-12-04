@@ -1,0 +1,57 @@
+# Moteur ECL IFRS 9 : hypothèses d'expert (pas de données de recouvrement).
+# Toute modification est datée dans JOURNAL.md.
+
+# V7 (29/11/2026, accord de Youss) : LGD structurelle, pas de données de perte dans l'extrait.
+#   LGD = min(1, max(plancher, 1 + frais − (1 − decote) / LTV courante × (1 + taux du contrat)^(−delai/12)))
+# Calage sur les études des données Freddie Mac / Fannie Mae (Philadelphia Fed, WP 20-37) : frais de saisie et de
+# liquidation ≈ 10 % du solde en moyenne ; 19 mois en moyenne du défaut grave à la liquidation ; sévérité < 20 % avant
+# 2004 (LTV de défaut ≈ 85 %) et 40 à 48 % au pic de la crise (LTV ≈ 110 %), retrouvée avec une décote de 23 %.
+lgd:
+  frais: 0.10                    # frais de saisie et de liquidation, en part de l'EAD
+  decote: 0.23                   # décote de vente forcée, en part de la valeur de marché du bien
+  delai_mois: 19                 # délai de recouvrement, actualisé au taux du contrat (IFRS 9)
+  plancher: 0.10                 # les frais ne descendent pas en dessous
+  sensibilite: {frais: [0.05, 0.15], decote: [0.15, 0.30]}   # annexe
+  fin_assurance_ltv: 78.0        # l'assurance hypothécaire (MI) s'arrête à 78 % de LTV amortie (HPA 1998)
+  plancher_avec_assurance: 0.05  # frais restants après indemnisation
+
+staging:
+  seuil_relatif: 1.5   # Stage 2 si PD 12 mois actuelle (pondérée, sans RA) > 1,5 × PD 12 mois à l'octroi
+  retard_stage2: 1     # code de retard Freddie Mac (1 = 30 jours) à partir duquel le prêt passe en stage 2 d'office
+  # Annexe (29/11/2026) : sensibilité de la règle de dégradation, sans changer la règle retenue (relative × 1,5).
+  # Absolu : PD 12 mois pondérée − PD 12 mois à l'octroi, en points de %. Le filet « retard » s'applique toujours.
+  # Pas de critère « période probatoire » : la base ne contient que le statut de retard du dernier mois.
+  sensibilite:
+    relatifs: [1.05, 1.10, 1.25, 1.5, 2.0, 3.0]
+    absolus_pt: [0.2, 0.5, 1.0]
+
+# Moteur ECL (Phase 6, 29/11/2026)
+moteur:
+  horizon_max: 480     # mois ; au-delà de l'horizon des scénarios (360), dernière valeur maintenue
+  taille_lot: 4000     # prêts par lot
+  monte_carlo: {prets: 1000, graine: 5}   # contrôle V12 : ECL pondérée (3 scénarios) contre moyenne des 1 000 trajectoires
+
+# Ajustement d'expert de la PD au chômage (option C, validé par Youss le 29/11/2026).
+#   h_D ajusté(k) = h_D(k) × exp(beta × (chômage du scénario en k − decalage − chômage de référence)), symétrique.
+# Sources :
+#   - Foote, Gerardi, Goette, Willen (2010), « Reducing Foreclosures: No Easy Answers », NBER Macroeconomics Annual
+#     2009 (doi:10.1086/648289) : +1 pt de taux de chômage → probabilité d'un retard de 90 jours +10 à 20 %, à prix
+#     immobiliers donnés (même définition du défaut que notre base, pas de double compte avec la LTV courante).
+#   - Elul, Souleles, Chomsisengphet, Glennon, Hunt (2010), « What Triggers Mortgage Default? », FRB Philadelphia
+#     WP 10-13 : chocs de chômage locaux associés à plus de défauts, en interaction avec la LTV.
+#   - Gerardi, Herkenhoff, Ohanian, Willen (2015), « Can't Pay or Won't Pay? », FRB Boston WP 15-13 : effet individuel
+#     du chômage beaucoup plus fort (≈ ×3) ; un taux agrégé l'atténue, d'où l'usage d'une élasticité agrégée ici.
+# Limites assumées :
+#   - Hypothèse d'expert, non estimée sur notre base : hors mois de report, le chômage a un effet nul dans nos données
+#     (−0,03, erreur-type 0,026), car 2010–2026 n'offre qu'une baisse lente du chômage, confondue avec la remontée des
+#     prix et l'amélioration des générations ; aucune récession hors Covid. Absence de cycle, pas absence de lien.
+#   - Élasticités estimées sur la crise de 2008 (prêts plus risqués, chocs de prix extrêmes) : transposition prudente.
+#   - Effet supposé log-linéaire et symétrique ; le chômage de référence suppose le modèle calé sur le niveau actuel
+#     (années 2024–2025 vertes au test de Jeffreys).
+#   - Montré à part dans l'ECL (« ECL du modèle » puis « ajustement chômage »), sensibilité 10–20 % en annexe.
+ajustement_chomage:
+  actif: true
+  multiplicateur_par_point: 1.15       # beta = ln(1,15) ≈ 0,14 par point de chômage
+  sensibilite: [1.10, 1.20]
+  chomage_reference: 4.3               # taux de chômage à la date d'arrêté (2026-03), en %
+  decalage_mois: 2                     # même décalage que les covariables de chômage (choix figé)

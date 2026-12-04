@@ -1,0 +1,66 @@
+\section{Sensibilités de taux et décomposition}
+\label{sec:sensibilites}
+
+Les trois scénarios IFRS~9 ont des taux presque identiques (section~\ref{sec:scenarios}). Pour mesurer le canal des
+taux, on ajoute une seconde couche, non pondérée : des chocs de taux à macroéconomie constante.
+
+\subsection{Chocs de taux à macro constante}
+
+Le PMMS à 15 et 30 ans est déplacé en parallèle de $\pm$200~pb, de façon instantanée et permanente, ce qui
+correspond au choc réglementaire de référence pour le dollar \citep{bcbs_d368}. Le chômage et les prix restent ceux
+du scénario central, et les stages restent ceux de la section~\ref{sec:ecl}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{sensi_couche2.png}
+  \caption{ECL à vie sous les chocs de $\pm$200~pb (macro du scénario central), au total et par classe d'incitation.}
+  \label{fig:couche2}
+\end{figure}
+
+\begin{itemize}
+  \item Une baisse de 200~pb fait passer l'ECL à vie de \ECLvieCen à \ECLvieBaisse (\VarECLvieBaisse) : la
+  PP12 du portefeuille monte à \PPdouzeBaisse et la durée de vie attendue tombe de \VieAttendue à \VieBaisse.
+  L'ECL retenue baisse à \ECLretBaisse (\VarECLretBaisse).
+  \item Une hausse de 200~pb porte l'ECL à vie à \ECLvieHausse (\VarECLvieHausse) et la durée de vie à
+  \VieHausse. L'ECL retenue ne monte que de \VarECLretHausse, à \ECLretHausse.
+  \item La variante à 225~pb (recalibrage du choc long) donne \VarECLvieBaisseLong et \VarECLvieHausseLong.
+\end{itemize}
+
+Deux contrôles confirment le mécanisme. Sans RA, l'ECL à vie est \emph{strictement identique} sous les trois chocs,
+et la PD à 12 mois aussi : le modèle de défaut ne contient pas de taux courant, conformément au caractère fixe des
+prêts. Tout l'effet des taux passe donc par la durée de vie, c'est-à-dire par le remboursement anticipé.
+
+L'effet dépend de la position face aux taux. Une baisse de 200~pb réduit l'ECL à vie de \VarIncVerrouBaisse pour les
+prêts verrouillés, qui restent hors de la monnaie, mais de \VarIncProcheBaisse pour ceux qui étaient juste à la
+limite (incitation entre 0 et 0,5~point). Une hausse allonge surtout la vie des prêts dans la monnaie
+(\VarIncMonnaieHausse), qui perdent leur intérêt à refinancer.
+
+Deux réserves. Sous la baisse de 200~pb, \HorsDomaine de l'encours dépasse l'incitation observée pendant la période
+d'estimation : le modèle extrapole, et la hausse du RA est une borne haute. Et la macroéconomie ne réagit pas au
+choc de taux, par construction : la couche~2 isole un canal, elle ne décrit pas un scénario complet.
+
+\subsection{Décomposition de l'écart entre scénarios}
+
+Pour chaque scénario, l'écart d'ECL au central se décompose en un effet des taux (taux du scénario, macro
+centrale), un effet de la macro (taux centraux, macro du scénario) et une interaction, qui mesure ce que les deux
+canaux produisent ensemble au-delà de leur somme.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{sensi_decomposition.png}
+  \caption{Écart d'ECL à vie au scénario central : effet des taux, effet de la macro, interaction.}
+  \label{fig:decomposition}
+\end{figure}
+
+Dans le scénario adverse, l'ECL à vie augmente de \DecAdvTotal : \DecAdvMacro viennent de la macro, \DecAdvTaux
+des taux et \DecAdvInter de l'interaction. L'effet des taux est \emph{négatif} : dans l'adverse, le BVAR fait
+légèrement baisser les taux, ce qui accélère le RA et retire des prêts de l'exposition au moment où le crédit se
+dégrade. Le remboursement anticipé joue ainsi le rôle d'une couverture naturelle partielle. Dans le favorable,
+l'écart de \DecFavTotal vient presque entièrement de la macro (\DecFavMacro). La répartition de Shapley, qui
+partage l'interaction à parts égales, donne pour l'adverse \DecAdvShapMacro pour la macro et \DecAdvShapTaux pour
+les taux.
+
+Les deux canaux s'amplifient d'ailleurs : la grille complète taux $\times$ macro (annexe) va de \GrilleMin à
+\GrilleMax. L'écart entre macro adverse et favorable y vaut \EcartGrilleBaisse avec des taux plus bas de 200~pb,
+\EcartGrilleCen aux taux centraux et \EcartGrilleHausse avec des taux plus hauts de 200~pb : une hausse des taux
+allonge la vie des prêts et les expose plus longtemps au choc de crédit.

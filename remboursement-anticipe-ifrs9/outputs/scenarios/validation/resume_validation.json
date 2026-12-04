@@ -1,0 +1,39 @@
+{
+  "reponses": {
+    "bon signe, non significatif": 3,
+    "conforme": 8,
+    "nul (bande contenant 0)": 4
+  },
+  "stabilite_ecart_type": {
+    "poids_favorable": 0.0128,
+    "poids_central": 0.0074,
+    "poids_adverse": 0.0089,
+    "adverse_chomage_h36": 0.0733,
+    "central_chomage_h36": 0.0494,
+    "adverse_pmms30_h12": 0.0292,
+    "central_pmms30_h12": 0.0512,
+    "adverse_prix_3ans_pct": 0.4198,
+    "central_prix_3ans_pct": 0.3151,
+    "central_pmms15_h36": 0.0707
+  },
+  "origines_glissantes": 14,
+  "retards_var_diff": {
+    "2009-12": 3,
+    "2010-12": 3,
+    "2011-12": 3,
+    "2012-12": 3,
+    "2013-12": 3,
+    "2014-12": 3,
+    "2015-12": 3,
+    "2016-12": 3,
+    "2017-12": 3,
+    "2018-12": 3,
+    "2019-12": 3,
+    "2020-12": 2,
+    "2021-12": 2,
+    "2022-12": 2
+  },
+  "ecart_negatif_bvar4": 0.01646428571428572,
+  "ecart_negatif_principal": 3.571428571428572e-05,
+  "duree_s": 29.0
+}

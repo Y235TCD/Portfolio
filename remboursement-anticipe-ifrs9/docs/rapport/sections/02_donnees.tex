@@ -1,0 +1,44 @@
+\section{Données}
+\label{sec:donnees}
+
+\subsection{Le portefeuille de prêts}
+
+Les prêts proviennent du \emph{Standard Dataset} de Freddie Mac \citep{freddie_sflld}, qui décrit des crédits
+immobiliers résidentiels acquis par Freddie Mac. L'échantillon utilisé compte \NbPrets prêts après nettoyage,
+émis de 2010 à 2026. Chaque prêt est décrit par ses caractéristiques à l'octroi (taux, montant, durée, FICO, LTV,
+taux d'endettement, objet, occupation, canal, assurance hypothécaire), par son issue et sa date, et par son encours
+et son statut de retard au dernier mois observé.
+
+Le Standard Dataset ne contient que des prêts \textbf{à taux fixe et amortissables} : les prêts à taux variable
+sont dans un autre fichier. Ce point est vérifié dans les données et il structure tout le projet : une hausse des
+taux ne change pas la mensualité, elle n'agit sur le risque qu'à travers le comportement de remboursement. Les
+prêts à 30 ans dominent ; \PartQuinzeAns sont à 15 ans ou moins et \PartVingtAns ont une durée intermédiaire, de
+20 ou 25 ans.
+
+Les données ne sont pas redistribuées avec le code : elles s'obtiennent auprès de Freddie Mac, après inscription.
+
+\subsection{Cibles : remboursement anticipé et défaut}
+
+Chaque prêt connaît au plus une issue :
+\begin{itemize}
+  \item remboursement anticipé (\PartEvRA des prêts) : remboursement intégral avant l'échéance ;
+  \item défaut (\PartEvDef) : 90 jours de retard ou plus ;
+  \item censure (\PartEvActif encore actifs à la fin de l'observation, et quelques cas techniques).
+\end{itemize}
+Les deux issues d'intérêt sont concurrentes : elles s'excluent l'une l'autre. Pour l'estimation, chaque prêt est
+déplié en un panel prêt $\times$ mois, de son premier paiement à son issue. Les variables qui décrivent l'issue
+servent \emph{uniquement} à construire la cible ; elles ne sont jamais utilisées comme variables explicatives.
+
+\subsection{Séries de marché}
+
+Trois familles de séries publiques complètent les données de prêts, toutes en moyenne mensuelle :
+\begin{itemize}
+  \item taux : le PMMS de Freddie Mac à 30 et 15 ans (séries MORTGAGE30US et MORTGAGE15US de FRED) ;
+  \item prix immobiliers : l'indice FHFA des prix des logements financés par des prêts conformes, achats
+  seuls, désaisonnalisé (HPIPONM226S), qui couvre le même univers que le portefeuille ;
+  \item chômage : le taux de chômage américain (UNRATE).
+\end{itemize}
+Les covariables de marché sont décalées pour respecter le délai entre la décision et son enregistrement :
+deux mois pour l'incitation (délai entre la demande de refinancement et le remboursement), trois mois pour les
+prix, deux mois pour le chômage. Le taux de marché « à l'octroi » est celui de
+trois mois avant le premier paiement, date à laquelle le taux du contrat est fixé.

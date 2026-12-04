@@ -1,0 +1,10 @@
+# Environnement conda du projet (Python 3.13). Créer : conda env create -f environment.yml
+name: ecl-prepay
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r requirements.txt
+      - -e .

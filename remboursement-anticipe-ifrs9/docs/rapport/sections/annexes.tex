@@ -1,0 +1,98 @@
+\section{2020--2021 : refinancement et reports d'échéances}
+\label{ann:covid}
+
+Les années 2020--2021 cumulent deux phénomènes exceptionnels. Côté remboursement anticipé, la vague de
+refinancement a été plus forte que ne le prévoit le modèle à incitation donnée (rapport observé / prédit de
+\RatioRAvingt, contre \RatioRAonze sur 2011--2019). Côté défaut, les reports d'échéances du CARES Act ont été
+enregistrés comme des retards de 90 jours : ils créent de faux défauts, d'un profil de crédit meilleur que les
+défauts habituels. Le modèle de RA livré garde ces années ; le modèle de défaut livré exclut les mois de report.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{modeles_annexe_2020_2021.png}
+  \caption{2020--2021 : RA observé contre prédit, défauts pendant les reports d'échéances.}
+\end{figure}
+
+\section{Verrouillage contre plancher d'incitation}
+\label{ann:verrou}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{modeles_verrouillage.png}
+  \caption{Prêts très hors de la monnaie (incitation $< -2$~points) sur 2023--2025 : PP12 observée, avec
+  verrouillage et avec plancher.}
+\end{figure}
+
+\section{Sensibilité du seuil de staging}
+\label{ann:staging}
+
+Le filet de 30 jours de retard s'applique dans toutes les règles. Seule la règle relative à \SeuilStaging est
+retenue ; les autres sont montrées pour mesurer ce qu'un seuil plus bas changerait.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Stage 2 et ECL retenue selon la règle de dégradation de la PD.}
+  \resizebox{\textwidth}{!}{\input{tableaux/staging_sensibilite}}
+\end{table}
+
+\section{Sensibilité des hypothèses d'expert}
+\label{ann:hypotheses}
+
+Les variantes de la LGD changent ensemble les frais et la décote de vente forcée ; celles de l'ajustement au chômage
+changent le multiplicateur par point de chômage. Les autres hypothèses, les scénarios et les stages sont inchangés.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{ECL selon les hypothèses de LGD et d'ajustement au chômage (pondérée sur les trois scénarios).}
+  \resizebox{\textwidth}{!}{\input{tableaux/sensibilites_hypotheses}}
+\end{table}
+
+\section{Contrôle Monte-Carlo de la pondération}
+\label{ann:mc}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{ecl_monte_carlo.png}
+  \caption{ECL à vie d'un échantillon de prêts : trois scénarios pondérés contre moyenne des trajectoires du
+  générateur (écart \EcartMC).}
+\end{figure}
+
+\section{Grille taux $\times$ macro}
+\label{ann:grille}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{sensi_grille.png}
+  \caption{ECL à vie selon le choc de taux et le scénario macroéconomique.}
+\end{figure}
+
+\section{Lien avec le risque de taux du portefeuille bancaire (IRRBB)}
+\label{ann:irrbb}
+
+Le multiplicateur du modèle rapporte la PP12 sous le choc à la PP12 sans choc ; l'approche standard de Bâle
+applique un coefficient unique \citep{bcbs_d368}. La PP12 sert ici d'approximation du taux de RA annuel (CPR) : la
+concurrence avec le défaut est négligeable à ce niveau de PD.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Multiplicateur du remboursement anticipé sous les chocs de $\pm$200~pb, par position face aux taux.}
+  \resizebox{\textwidth}{!}{\input{tableaux/irrbb}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{sensi_irrbb.png}
+  \caption{Multiplicateur du remboursement anticipé : modèle contre approche standard.}
+\end{figure}
+
+\section{Reproductibilité}
+\label{ann:repro}
+
+Tout le projet se rejoue avec \texttt{python run\_all.py} : tests automatiques, puis les étapes du pipeline dans
+l'ordre (scénarios, validation des scénarios, étude des taux, modèles, facteurs du RA, ECL, sensibilités, chiffres
+du rapport). Les hypothèses d'expert sont dans \texttt{config/}, jamais dans le code. Les figures et les chiffres de
+ce rapport sont produits par le pipeline. Le pipeline complet a été rejoué sur une seconde machine : les
+coefficients, l'ECL et les sensibilités sont identiques, aux arrondis de calcul près.

@@ -1,0 +1,56 @@
+{
+  "arrete": "2026-03",
+  "prets": 326590,
+  "encours": 78679024476.07,
+  "ecl_retenue": 49130043.634602696,
+  "ecl_retenue_modele": 47525259.16844946,
+  "ajustement_chomage": 1604784.4661532342,
+  "couverture": 0.0006244363597764924,
+  "ecl_vie_par_scenario": {
+    "favorable": 162498851.3389358,
+    "central": 179632178.19329324,
+    "adverse": 227552197.93631473
+  },
+  "ecl_retenue_par_scenario": {
+    "favorable": 47157990.02777497,
+    "central": 49135643.74245604,
+    "adverse": 51577027.949638344
+  },
+  "poids": {
+    "favorable": 0.1780447876986483,
+    "central": 0.680023095718019,
+    "adverse": 0.1419321165833323
+  },
+  "pont": {
+    "sans_ra": 409638685.24415594,
+    "avec_ra": 179632178.19329324,
+    "staging": 49135643.74245604,
+    "pondere": 49130043.634602696
+  },
+  "effet_ra_relatif": 0.5614862934973353,
+  "effet_assurance_relatif": 0.3992885813815824,
+  "part_stage2_prets": 0.008542821274380722,
+  "part_stage2_encours": 0.008164584040507242,
+  "stage2_par_motif": {
+    "retard ≥ 30 jours": 2790,
+    "—": 323800
+  },
+  "ratio_pd_max": 1.1328862787713518,
+  "pd12_ponderee_moyenne": 0.007747722286114167,
+  "pp12_ponderee_moyenne": 0.13473913828871642,
+  "vie_attendue_centrale_ans": 6.155443480816589,
+  "monte_carlo": {
+    "prets": 1000,
+    "moyenne": 608232.2827468114,
+    "ponderee": 627819.0545178298,
+    "scenarios": {
+      "favorable": 553379.0677612332,
+      "central": 615192.4422745364,
+      "adverse": 781695.7112621209
+    },
+    "p05": 413502.7931075804,
+    "p50": 588569.8122308217,
+    "p95": 844782.5459741451
+  },
+  "duree_s": 511.4
+}

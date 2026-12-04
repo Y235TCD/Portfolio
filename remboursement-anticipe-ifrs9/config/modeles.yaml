@@ -1,0 +1,87 @@
+# Modèles logit en temps discret (RA et défaut) : spécification des effets non linéaires.
+# Toute modification est datée dans JOURNAL.md.
+
+ra:
+  noeuds_age: [6, 12, 24, 36, 60]                 # mois d'ancienneté
+  noeuds_incitation: [0.0, 0.5, 1.0, 1.5, 2.0]    # points de %
+  # Nœuds négatifs, utilisés seulement si l'échantillon d'estimation descend assez bas
+  # (verrouillage des prêts très hors de la monnaie).
+  noeuds_incitation_negatifs: [-3.0, -2.0, -1.0]
+  plancher_incitation: -1.0   # variante « plancher » (challenger) : pas de pente sous le domaine observé
+  # Verrouillage (29/11/2026) : sous 0, l'incitation négative agit par une pente propre (verrou = max(0, −incitation)),
+  # modulée par la part du capital restant (perdre un taux bas coûte plus sur un gros solde). Remplace le plancher.
+  verrouillage: true
+  plafond_verrou: 4.0         # points ; au-delà, effet gelé (queue très peu peuplée, voir JOURNAL.md)
+  verrou_x_solde: false       # interaction verrou × log du capital restant : testée le 29/11, rejetée (signe instable)
+  # Changements de pente du verrou (saturation : la mobilité ne tombe pas à zéro). Un nœud k n'est utilisé que si le
+  # 1er centile de l'incitation de l'échantillon d'estimation est sous −(k + marge_noeud_verrou).
+  noeuds_verrou: [2.0]
+  marge_noeud_verrou: 0.5
+  burnout_seuil: 0.5          # incitation (pt) au-delà de laquelle un mois compte dans le burnout
+  plafond_incitation: 3.0
+  age_max: 120                # au-delà, hasard gelé (peu d'observations)
+  solde_plancher: 0.05        # part du capital restant ; 0,02 % des lignes en deçà
+
+defaut:
+  noeuds_age: [6, 12, 24, 48, 84]
+  age_max: 150
+  # V8 (29/11/2026) : taux par le PMMS de même durée à l'octroi et le spread (taux du contrat − ce PMMS)
+  bornes_spread: [-1.0, 1.5]  # points ; au-delà, effet gelé (queues peu peuplées)
+  remplissage: {fico: 760, ltv_courante: 70}   # valeurs des manquants (classe de référence)
+  # Option C (29/11/2026, accord de Youss) : le modèle livré est estimé sans les mois de report d'échéances (CARES Act,
+  # fenêtre covid de config/donnees.yaml). Avec une simple indicatrice, l'effet du chômage était appris sur 2020
+  # (0,25 contre −0,03 sans ces mois). La sensibilité au chômage est traitée par un ajustement d'expert (Phase 6).
+  exclure_mois_reports: true
+
+# Estimation et validation (29/11/2026)
+estimation:
+  prets: 200000               # prêts tirés (le panel complet dépasse la mémoire : ≈ 41 millions de lignes)
+  part_test: 0.30             # prêts réservés au test, jamais vus à l'estimation
+  graine: 1
+  taille_lot: 25000           # prêts par lot pour construire le panel
+  taux_non_evenements: {ra: 0.10, defaut: 0.05}   # sous-échantillonnage, constante corrigée
+  fin_estimation_validee: 2019   # choix figé : estimation 2010–2019, test 2020–2025
+  annees_test: [2020, 2025]
+  annees_reports_covid: [2020, 2021]   # reports d'échéances (CARES Act) comptés comme défauts : synthèse avec et sans
+  annees_cohortes: [2011, 2025]   # cohortes de prêts vivants au 1er janvier (PP12 et PD12)
+  indice_prix: HPIPONM226S    # FHFA désaisonnalisé, le même que le générateur de scénarios (LTV courante)
+
+# Profils types (29/11/2026, rapport section 4) : lecture des facteurs de risque de crédit du modèle de RA livré.
+# Choix d'illustration, pas d'estimation. Référence proche du prêt médian actif à l'arrêté (FICO 762, crédit à 30 ans,
+# montant 250 k$, LTV courante dans la classe de référence 60–80 %), 3 ans d'ancienneté, sans burnout, achat,
+# résidence principale, agence. Un seul facteur change à la fois.
+profils_ra:
+  incitations: [-3.0, 3.0, 0.1]          # grille d'incitation (points) : début, fin, pas
+  reference:
+    fico: 760
+    ltv_courante: 70
+    orig_upb: 250000
+    orig_rate: 6.5
+    orig_term: 360
+    age: 36
+    burnout: 0
+    dti_missing: 0
+    purpose: P
+    occupancy: P
+    channel: R
+  variations:
+    "FICO":
+      "760 (référence)": {}
+      "700": {fico: 700}
+      "650": {fico: 650}
+      "600": {fico: 600}
+    "LTV courante":
+      "50 %": {ltv_courante: 50}
+      "70 % (référence)": {}
+      "85 %": {ltv_courante: 85}
+      "95 %": {ltv_courante: 95}
+      "110 %": {ltv_courante: 110}
+    "Montant à l'octroi":
+      "100 k$": {orig_upb: 100000}
+      "250 k$ (référence)": {}
+      "500 k$": {orig_upb: 500000}
+    "Burnout (mois passés dans la monnaie)":
+      "0 (référence)": {}
+      "12": {burnout: 12}
+      "36": {burnout: 36}
+  incitations_lues: [-2.0, 0.0, 1.0, 2.0]   # points repris dans le tableau du rapport

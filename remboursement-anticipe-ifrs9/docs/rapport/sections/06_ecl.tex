@@ -1,0 +1,161 @@
+\section{ECL IFRS 9 avec remboursement anticipé}
+\label{sec:ecl}
+
+Cette section répond à la seconde question : comment intégrer le remboursement anticipé dans les pertes attendues
+IFRS~9 \citep{ifrs9}, et qu'est-ce que cela change ?
+
+\subsection{Le moteur : risques concurrents}
+
+Pour chaque prêt actif à la date d'arrêté (\Arrete), chaque scénario $s$ et chaque mois futur $k$ jusqu'à
+l'échéance, le moteur calcule
+\begin{align}
+  S_s(k) &= \prod_{u \le k} \bigl(1 - h_{RA,s}(u) - h_{D,s}(u)\bigr), \\
+  \mathrm{ECL}_s &= \sum_k S_s(k-1)\, h_{D,s}(k)\, \mathrm{LGD}_s(k)\, \mathrm{EAD}(k)\, (1+\mathrm{TIE})^{-k/12}, \\
+  \mathrm{ECL}_{\text{IFRS 9}} &= \sum_s w_s\, \mathrm{ECL}_s .
+\end{align}
+Le remboursement anticipé intervient \emph{uniquement} par la survie $S_s$ : un prêt remboursé n'est plus exposé
+au défaut. L'ECL à 12 mois somme les 12 premiers mois ; l'ECL à vie, toute la durée restante.
+
+À chaque mois, les variables des deux modèles livrés (section~\ref{sec:facteurs}) sont
+recalculées à partir du scénario : incitation (PMMS de même durée du scénario, décalé de deux mois), burnout, LTV
+courante (indice FHFA du scénario), chômage décalé. Le hasard de défaut est multiplié par un ajustement d'expert
+au chômage, faute d'effet identifiable dans les données :
+\begin{equation}
+  h_{D,s}^{\text{ajusté}}(k) = h_{D,s}(k) \times \AjMult^{\,U_s(k-2) - \AjRef},
+\end{equation}
+calé sur la littérature (une hausse d'un point de chômage augmente les défauts de 10 à 20~\% à prix donnés,
+\citealp{foote2010}) et symétrique autour du chômage de l'arrêté. Il est montré à part : sans lui, l'ECL retenue
+serait de \ECLretModele au lieu de \ECLretenue.
+
+L'EAD part de l'encours \emph{observé} à l'arrêté (remboursements partiels compris),
+ré-amorti sur la durée restante au taux du contrat. L'actualisation se fait au taux d'intérêt effectif du contrat,
+le même dans tous les scénarios.
+
+Reste la perte en cas de défaut. L'extrait ne contient pas de données de recouvrement. La LGD est donc
+structurelle : le prêteur récupère la valeur du bien vendue en saisie, nette d'une décote, après un délai, et
+supporte des frais :
+\begin{equation}
+  \mathrm{LGD}_s(k) = \min\!\Big(1,\; \max\!\Big(\LGDplancher,\; 1 + \LGDfrais
+  - \frac{1 - \LGDdecote}{\mathrm{LTV}_s(k)}\,(1+r)^{-\LGDdelai/12}\Big)\Big),
+\end{equation}
+où $\mathrm{LTV}_s(k)$ est l'EAD rapportée à la valeur du bien indexée par le scénario, et $r$ le taux du
+contrat. Les frais (\LGDfrais), la décote de vente forcée (\LGDdecote) et le délai de \LGDdelai mois sont calés sur
+les études des pertes des prêts Freddie Mac et Fannie Mae. La LGD est ensuite nette de l'assurance hypothécaire
+privée, qui couvre la part prévue au contrat jusqu'à ce que la LTV amortie atteigne \LGDfinMI. La LGD dépend
+donc des scénarios par les prix immobiliers, ce qui est cohérent avec le reste du modèle.
+
+Les trois scénarios du BVAR (section~\ref{sec:scenarios}) sont pondérés \PoidsFav,
+\PoidsCen et \PoidsAdv. Le staging est évalué une seule fois, avec la PD pondérée (section~\ref{sec:staging}).
+
+\subsection{Résultats : un pont de \ECLvieSansRA à \ECLretenue}
+
+Le portefeuille compte \NbPretsActifs prêts actifs à l'arrêté, pour un encours de \Encours.
+
+\begin{table}[H]
+  \centering
+  \caption{ECL par scénario (millions de dollars).}
+  \label{tab:ecl_scenarios}
+  \begin{tabular}{lcccc}
+    \toprule
+    & Favorable & Central & Adverse & Pondéré \\
+    \midrule
+    Poids & \PoidsFav & \PoidsCen & \PoidsAdv & \\
+    ECL à vie & \ECLvieFav & \ECLvieCen & \ECLvieAdv & \ECLviePond \\
+    ECL retenue (12 mois en stage 1) & \ECLretFav & \ECLretCen & \ECLretAdv & \ECLretenue \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ecl_pont.png}
+  \caption{De l'ECL à vie sans remboursement anticipé à l'ECL retenue.}
+  \label{fig:pont}
+\end{figure}
+
+Le pont de la figure~\ref{fig:pont} se lit de gauche à droite :
+\begin{itemize}
+  \item Sans RA, l'ECL à vie du scénario central serait de \ECLvieSansRA : chaque prêt resterait exposé au
+  défaut jusqu'à son échéance.
+  \item Le RA la réduit de \EffetRA, à \ECLvieCen. C'est le premier résultat du projet : ignorer le
+  remboursement anticipé fait plus que doubler l'ECL à vie.
+  \item Le staging ramène la provision à l'horizon de 12 mois pour les prêts en stage~1, soit la quasi-totalité
+  du portefeuille.
+  \item La pondération des trois scénarios change peu l'ECL retenue, car elle porte sur 12 mois. Elle compte
+  davantage sur l'ECL à vie (\ECLviePond pondérée contre \ECLvieCen au central) : les pertes sont convexes en la
+  sévérité du scénario, et l'adverse pèse plus que le favorable ne retire.
+\end{itemize}
+L'assurance hypothécaire réduit l'ECL à vie de \EffetMI : sans elle, la LGD des prêts à forte LTV serait bien plus
+élevée.
+
+\subsection{L'effet du RA dépend de la position face aux taux}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ecl_effet_ra.png}
+  \caption{Effet du RA sur l'ECL à vie et durée de vie attendue, par classe d'incitation (scénario central).}
+  \label{fig:effet_ra}
+\end{figure}
+
+L'effet du RA n'est pas uniforme (figure~\ref{fig:effet_ra}). Les prêts verrouillés (\PartVerrou de l'encours,
+taux très inférieur au marché) ont une durée de vie attendue de \VieVerrou : le RA ne réduit leur ECL à vie que de
+\RedRAverrou. Les prêts dans la monnaie (\PartMonnaie de l'encours) ont une durée de vie de \VieMonnaie, et le RA
+réduit leur ECL de \RedRAmonnaie. Les générations 2022 à 2026, émises à des taux élevés, représentent \PartRecent
+de l'encours ; le RA réduit leur ECL à vie de \RedRArecent.
+
+En somme, le remboursement anticipé s'intègre à l'ECL par la survie, comme un risque
+concurrent du défaut, avec un modèle qui dépend des taux et du profil de l'emprunteur. L'ignorer surestime l'ECL à
+vie, et l'erreur n'est pas constante : elle dépend de la position du portefeuille face aux taux, donc des taux
+eux-mêmes. C'est pourquoi la section~\ref{sec:sensibilites} mesure séparément le canal des taux.
+
+\subsection{Ce que le modèle apporte face à un RA constant}
+
+Une approche courante consiste à appliquer à tous les prêts un même taux de remboursement anticipé, par exemple le
+taux historique du portefeuille. Calculé sur toutes les générations, ce taux correspond à un CPR de \CPRhist par an.
+Avec le même moteur, les mêmes scénarios et les mêmes stages, cette hypothèse donne une ECL à vie centrale de
+\ECLvieNaif, soit \EcartNaifModele de plus qu'avec le modèle, et une ECL retenue pondérée de \ECLretNaif au lieu de
+\ECLretenue (figure~\ref{fig:naif}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{robustesse_naif.png}
+  \caption{ECL à vie sans RA, avec un RA constant et avec le modèle de RA (scénario central), et sensibilité aux
+  chocs de taux de $\pm$200~pb.}
+  \label{fig:naif}
+\end{figure}
+
+L'écart de niveau vient de ce que le taux historique ne tient pas compte de la situation actuelle du portefeuille :
+il prête aux prêts une durée de vie de \VieNaif, contre \VieAttendue avec le modèle. Mais la différence essentielle
+est ailleurs : un RA constant ne réagit pas aux taux. Sous une baisse ou une hausse de 200~pb, son ECL à vie reste à
+\ECLvieNaif, alors que celle du modèle va de \ECLvieBaisse à \ECLvieHausse. Une banque qui provisionnerait avec un RA
+constant ne verrait ni l'allongement de la vie des prêts quand les taux montent, ni le fait que les prêts les plus
+fragiles remboursent moins.
+
+\subsection{Staging}
+\label{sec:staging}
+
+Un prêt passe en stage~2 si sa PD à 12 mois pondérée (sans RA) dépasse \SeuilStaging fois sa PD à 12 mois dans
+les conditions de l'octroi, \emph{calculée aux mêmes âges} : comparer à la PD des 12 premiers mois du prêt
+confondrait la dégradation du risque avec le simple vieillissement du prêt. Un retard de 30~jours ou plus fait
+passer en stage~2 d'office.
+
+Résultat : \PartStageDeux des prêts (\PartStageDeuxEnc de l'encours) sont en stage~2, tous à cause du retard.
+Aucun prêt ne franchit le seuil de PD : le rapport entre la PD actuelle et la PD à l'octroi vaut au plus
+\RatioPDmax (médiane \RatioPDmed). Deux raisons : les prix immobiliers ont fortement monté depuis l'octroi de la
+plupart des prêts, ce qui a fait baisser leur LTV courante ; et le modèle de défaut ne contient pas de variable
+de comportement de paiement, qui seule pourrait signaler une dégradation individuelle. La couverture est de
+\CouvStageUn en stage~1 contre \CouvStageDeux en stage~2.
+
+Un seuil plus bas changerait la nature du critère : à 1,10, \StageUnDixPart des prêts passeraient en stage~2
+(ECL retenue de \StageUnDixECL), surtout des générations récentes dont les prix ont peu monté, ce qui traduit un
+mouvement commun et non une dégradation propre à chaque prêt. La règle à \SeuilStaging est conservée ; la
+sensibilité complète est en annexe. Faute d'historique de paiement dans les données, le filet de 30 jours de
+retard, prévu par la norme, porte seul la détection de la dégradation : c'est une limite assumée
+(section~\ref{sec:limites}).
+
+\subsection{Contrôle de la pondération}
+
+Les trois scénarios pondérés doivent reproduire l'ECL moyenne sur l'ensemble des trajectoires du générateur. Sur un
+échantillon de prêts, l'ECL pondérée s'écarte de \EcartMC de la moyenne sur 1\,000 trajectoires, dont la
+distribution s'étend de \MCpCinq (5\textsuperscript{e} centile) à \MCpNonante (95\textsuperscript{e} centile) :
+la quadrature à trois points capte correctement la queue de distribution (annexe).

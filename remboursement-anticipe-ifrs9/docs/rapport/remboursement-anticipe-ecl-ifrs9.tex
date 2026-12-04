@@ -1,0 +1,111 @@
+% Rapport de projet : remboursement anticipé et pertes attendues IFRS 9.
+% Créé le 29/11/2026 (Phase 8). Préambule fourni par Youss ; ajouts signalés « ajout » :
+%   - xspace (macros de chiffres générées par pipeline/07_chiffres_rapport.py) ;
+%   - style de code Python (même rendu que le style R) ;
+%   - chemin des figures (outputs/figures, produites par le pipeline) ; style de bibliographie.
+% Compilation : latexmk -pdf remboursement-anticipe-ecl-ifrs9.tex, puis copie du PDF dans docs/ (version publiée).
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{titlesec}
+\usepackage[utf8]{inputenc}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{xspace}   % ajout
+
+% ----------- Style (a coller dans le preambule) -----------
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{200,200,200}
+\definecolor{codekw}{RGB}{0,0,180}
+\definecolor{codecomment}{RGB}{110,110,110}
+\definecolor{codestring}{RGB}{163,21,21}
+
+\lstdefinestyle{Rstyle}{
+  language=R,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=2,
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  numbersep=8pt,
+  xleftmargin=15pt,
+  xrightmargin=5pt,
+}
+% ajout : même rendu pour le code Python du projet
+\lstdefinestyle{Pystyle}{style=Rstyle, language=Python}
+
+% Configuration de la page
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\onehalfspacing
+
+% Configuration des titres
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% ajout : figures produites par le pipeline, chiffres générés, bibliographie
+\graphicspath{{../../outputs/figures/rapport/}}   % versions sans la phrase « Lecture »
+\input{chiffres.tex}
+\bibliographystyle{plainnat}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+
+\begin{document}
+
+% Page 1 : titre et résumé court
+\begin{titlepage}
+  \centering
+  \vspace*{2.5cm}
+  {\LARGE\bfseries Remboursement anticipé et pertes attendues IFRS 9\par}
+  \vspace{0.6cm}
+  {\large Crédits immobiliers américains à taux fixe\\(Freddie Mac, générations 2010 à 2026)\par}
+  \vfill
+  \input{sections/00_resume}
+\end{titlepage}
+
+% Page 2 : table des matières seule (interligne simple pour tenir sur une page)
+\begingroup
+\singlespacing\small
+\tableofcontents
+\endgroup
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_donnees}
+\input{sections/03_taux}
+\input{sections/04_facteurs}
+\input{sections/05_scenarios}
+\input{sections/06_ecl}
+\input{sections/07_sensibilites}
+\input{sections/08_limites}
+
+% Page dédiée à l'utilisation de l'IA
+\clearpage
+\input{sections/09_ia}
+\clearpage
+
+\bibliography{references}
+
+\newpage
+\appendix
+\input{sections/annexes}
+
+\end{document}

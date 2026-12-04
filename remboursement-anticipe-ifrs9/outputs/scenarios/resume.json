@@ -1,0 +1,91 @@
+{
+  "fenetre": [
+    "1991-09",
+    "2026-03"
+  ],
+  "equations_estimees": 392,
+  "bvar": {
+    "variables": [
+      "pmms30",
+      "dlog_hpi",
+      "chomage"
+    ],
+    "retards": 13,
+    "hyperparametres": {
+      "lambda": 0.3,
+      "mu": 0.05,
+      "delta": 0.15,
+      "moyenne_pmms30": 1.0,
+      "moyenne_dlog_hpi": 0.5,
+      "moyenne_chomage": 1.0
+    },
+    "log_vraisemblance_marginale": 214.66753541378552,
+    "sigma_ar1": [
+      0.19859581311985805,
+      0.3134678269124383,
+      0.5567866526908101
+    ],
+    "rayon_spectral_moyenne_posterieure": 0.9996686093159259,
+    "part_tirages_rayon_superieur_a_1": 0.398,
+    "rayon_spectral_tirages_p95": 1.002204171114762
+  },
+  "ecart_15_30": {
+    "mu": 0.5737566265060241,
+    "rho": 0.9738250949065955,
+    "sigma": 0.03675581027225494,
+    "e0": 0.6225000000000005,
+    "demi_vie_mois": 26.133258027056478
+  },
+  "quadrature": {
+    "noeuds": [
+      -1.6841046096800585,
+      0.051865218805465386,
+      1.8641059360604684
+    ],
+    "poids": [
+      0.1780447876986483,
+      0.680023095718019,
+      0.1419321165833323
+    ],
+    "percentiles_noeuds": [
+      0.0444,
+      0.5222,
+      0.9675
+    ],
+    "voisins_plage_percentiles": [
+      [
+        0.0346,
+        0.0595
+      ],
+      [
+        0.511,
+        0.5359
+      ],
+      [
+        0.9523,
+        0.9772
+      ]
+    ],
+    "ancrages": {
+      "pmms30": 5.82964578313253,
+      "chomage": 5.645662650602409,
+      "croissance_log_hpi": 0.35706651298848
+    },
+    "part_trajectoires_sous_plancher": {
+      "pmms30": 0.0401,
+      "chomage": 0.0406
+    },
+    "asymetrie_severite": 0.0690435016557763,
+    "kurtosis_severite": 3.146022469869864
+  },
+  "tirages": 10000,
+  "trajectoires_mc": 1000,
+  "depart": {
+    "pmms30": 6.1775,
+    "pmms15": 5.555,
+    "chomage": 4.3,
+    "hpi": 441.16,
+    "ecart": 0.6225000000000005
+  },
+  "duree_s": 1.5
+}

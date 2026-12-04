@@ -1,0 +1,48 @@
+# Étude des taux (Phase 3) : régimes du PMMS et position du portefeuille face au marché.
+# Toute modification est datée dans JOURNAL.md.
+
+cycles:
+  debut: "1971-04"          # 1er mois du PMMS 30 ans
+  seuil_points: 1.0         # un retournement compte s'il est suivi d'un mouvement d'au moins 1 point
+
+markov:
+  debut: "1991-09"          # même fenêtre que le générateur de scénarios
+  fin: "2026-03"
+  regimes: [2, 3]           # nombre de régimes comparés (BIC)
+  graine: 11
+  ecart_type_min: 0.1       # écarte les solutions où un régime a un écart-type < 10 % de celui de la série (29/11)
+  essais: 12                # départs aléatoires à graines fixées
+
+portefeuille:
+  debut: "2010-01"
+  # Groupes de durée pour l'affichage. Le PMMS de référence de chaque prêt est interpolé entre 15 et 30 ans selon sa
+  # durée (config/donnees.yaml, pmms_de_meme_duree ; 29/11/2026).
+  groupes_duree: {"15 ans et moins": [0, 180], "16 à 20 ans": [181, 240], "21 à 30 ans": [241, 999]}
+  seuils_incitation: [0.5, 0.0, -1.0, -2.0]   # incitation = taux du contrat − PMMS de même durée (points)
+  dans_la_monnaie: 0.5      # au-delà : refinancer est intéressant
+  verrouille: -2.0          # en deçà : l'emprunteur est verrouillé par son taux
+
+# Ajout 29/11/2026 : corrélations taux / chômage / prix selon le régime (V2) et variations du PMMS (V4).
+correlations:
+  debut: "1991-09"          # fenêtre du générateur (le PMMS 15 ans commence en 1991-08)
+  horizons: [1, 12]         # variations sur 1 mois et sur 12 mois
+  decalage_max: 12          # corrélation de ΔPMMS(t) avec Δchômage(t+h), h de −12 à +12 mois
+  bloc_mois: 24             # bootstrap par blocs (les variations sur 12 mois se chevauchent)
+  tirages: 2000
+  graine: 7
+  classes_chomage: [0.0, 1.0]   # Δchômage sur 12 mois : baisse, hausse < 1 pt, hausse ≥ 1 pt
+  horizon_simulation: 36    # mois des trajectoires du BVAR utilisés (avant le retour vers l'ancrage)
+  episodes:                 # dates de début et de fin incluses
+    "2008 : grande récession": ["2007-12", "2009-06"]   # dates NBER
+    "2020 : choc Covid": ["2020-02", "2020-12"]
+    "2022–2023 : hausse des taux": ["2021-12", "2023-10"]
+
+variations:
+  horizons: [12, 36]        # 1 an et 3 ans
+  debuts: ["1971-04", "1991-09"]
+  quantiles: [0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99]
+  chocs: [-2.0, -1.0, 1.0, 2.0]   # points ; ±2 pt = choc IRRBB de référence (BCBS d368)
+  niveaux_depart: [0, 4, 6, 8, 100]   # classes du niveau du PMMS au départ (%)
+
+synthese:                   # figure taux_synthese (29/11/2026)
+  debut: "2005-01"          # début de l'historique affiché

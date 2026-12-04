@@ -1,0 +1,34 @@
+\section{Limites et pistes}
+\label{sec:limites}
+Plusieurs limites encadrent ces résultats, et la première tient au niveau du remboursement anticipé. 
+Sur la période de test, le modèle validé sous-estime le niveau du RA
+(\PPtestPred prédit contre \PPtestObs observé), et l'écart demeure hors de 2020--2021 (\PPtestHorsPred contre
+\PPtestHorsObs). Le modèle livré, ré-estimé jusqu'en 2026, intègre ces années, mais sa capacité à prévoir les
+suivantes n'est pas testée. Un RA sous-estimé allonge la durée de vie projetée : l'erreur irait dans le sens d'une
+ECL à vie prudente.
+
+Sous un choc de $-$200~pb, \HorsDomaine de l'encours
+dépasse l'incitation observée à l'estimation. L'incitation est plafonnée à \PlafondInc~points, mais les probabilités de RA
+de ces prêts restent une borne haute.
+
+Le staging, ensuite, ne repose que sur le retard : les données ne contiennent que le statut de retard du dernier mois, pas
+l'historique des paiements. Le modèle de défaut ne peut donc pas signaler une dégradation individuelle, et aucun
+prêt ne passe en stage~2 par sa PD. Les fichiers mensuels de Freddie Mac, publics, permettraient d'ajouter une
+variable d'historique de retard au modèle et une période probatoire au staging.
+
+Faute de cycle du chômage hors de 2020 dans les données, sa sensibilité
+dans la PD est tirée de la littérature (crise de 2008) et transposée. Son poids reste limité : un multiplicateur de \AjMultBas ou de \AjMultHaut par point au lieu de \AjMult déplace l'ECL retenue de \SensChomBas et
+\SensChomHaut (annexe).
+
+De même, la LGD est structurelle, calée sur des études publiées des pertes des
+prêts Freddie Mac et Fannie Mae. C'est l'hypothèse qui pèse le plus : avec des frais et une décote hauts
+(\LGDfraisHaut et \LGDdecoteHaut), l'ECL retenue augmenterait de \SensLGDhaut ; avec des valeurs basses
+(\LGDfraisBas et \LGDdecoteBas), elle baisserait de \SensLGDbasAbs. La réponse est asymétrique, parce que les valeurs basses butent vite sur
+le plancher de LGD (annexe).
+
+Ces résultats ouvrent enfin vers le risque de taux du portefeuille bancaire (IRRBB). Le même modèle de RA est celui qu'un modèle
+interne de risque de taux demanderait. L'approche standard de Bâle multiplie le taux de RA par \MultBaleBaisse en
+baisse des taux et par \MultBaleHausse en hausse \citep{bcbs_d368}. Notre modèle donne $\times$\,\MultBaisse et
+$\times$\,\MultHausse sur le portefeuille, avec de fortes différences selon la position face aux taux (annexe). Un
+coefficient unique ne convient pas à un portefeuille coupé en deux ; l'étape suivante serait de mesurer la valeur
+économique du portefeuille sous ces chocs, avec le passif.

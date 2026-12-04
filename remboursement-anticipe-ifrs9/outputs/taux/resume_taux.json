@@ -1,0 +1,223 @@
+{
+  "cycles": {
+    "phases_completes": 25,
+    "hausse_mediane": {
+      "amplitude": 2.035,
+      "duree_mois": 15.0
+    },
+    "baisse_mediane": {
+      "amplitude": -2.7335,
+      "duree_mois": 28.0
+    },
+    "phase_en_cours": {
+      "debut": "2023-10",
+      "fin": "2026-02",
+      "sens": "baisse",
+      "niveau_debut": 7.62,
+      "niveau_fin": 6.0475,
+      "amplitude": -1.5724999999999998,
+      "duree_mois": 28,
+      "vitesse_pt_an": -0.6739285714285713,
+      "complete": false
+    }
+  },
+  "markov": {
+    "regimes_retenus": 2,
+    "bic": {
+      "2": -228.603710016639,
+      "3": -213.37550947691776
+    },
+    "ecart_type_pt_mois": [
+      0.09429457395970604,
+      0.2574829657215906
+    ],
+    "part_mois_regime_agite": {
+      "1990–1994": 0.6,
+      "1995–1999": 0.6,
+      "2000–2004": 0.31666666666666665,
+      "2005–2009": 0.55,
+      "2010–2014": 0.2,
+      "2015–2019": 0.18333333333333332,
+      "2020–2024": 0.6833333333333333,
+      "2025–2029": 0.06666666666666667
+    }
+  },
+  "controle_pmms20": {
+    "180": {
+      "poids_implicite_brut": 0.0182547437301089,
+      "poids_implicite_profil_egal": 0.0,
+      "poids_retenu": 0.0,
+      "poids_lineaire_duree": 0.0
+    },
+    "240": {
+      "poids_implicite_brut": 0.6822773051817786,
+      "poids_implicite_profil_egal": 0.6578086519126065,
+      "poids_retenu": 0.66,
+      "poids_lineaire_duree": 0.3333333333333333
+    },
+    "300": {
+      "poids_implicite_brut": 0.9694253641100496,
+      "poids_implicite_profil_egal": 0.9338709507202241,
+      "poids_retenu": 0.8300000000000001,
+      "poids_lineaire_duree": 0.6666666666666666
+    },
+    "360": {
+      "poids_implicite_brut": 0.981776336638492,
+      "poids_implicite_profil_egal": 1.0,
+      "poids_retenu": 1.0,
+      "poids_lineaire_duree": 1.0
+    }
+  },
+  "portefeuille": {
+    "2012-12": {
+      "dans_la_monnaie": 0.8259241509617832,
+      "verrouille": 0.0
+    },
+    "2016-08": {
+      "dans_la_monnaie": 0.5964850048109603,
+      "verrouille": 0.0
+    },
+    "2019-06": {
+      "dans_la_monnaie": 0.2170627980128203,
+      "verrouille": 0.0
+    },
+    "2020-12": {
+      "dans_la_monnaie": 0.8687337581826557,
+      "verrouille": 0.0
+    },
+    "2023-10": {
+      "dans_la_monnaie": 0.006694748110619894,
+      "verrouille": 0.7211241970363256
+    },
+    "2026-03": {
+      "dans_la_monnaie": 0.24915284124552092,
+      "verrouille": 0.33926177534874485
+    }
+  },
+  "arrete": {
+    "mois": "2026-03",
+    "pmms30_reference": 6.1025,
+    "pmms15_reference": 5.4425,
+    "prets_actifs": 326591,
+    "encours_md": 78.6790742032,
+    "dans_la_monnaie": 0.2705796449828352,
+    "verrouille": 0.30773526541044693,
+    "dans_la_monnaie_si_pmms_moins_1pt": 0.5402640625880692,
+    "dans_la_monnaie_si_pmms_moins_2pt": 0.6322151780656807,
+    "dans_la_monnaie_si_pmms_plus_1pt": 0.02248530901288924,
+    "par_generation": {
+      "2010–2019": {
+        "part_encours": 0.13531621129836563,
+        "incitation_mediane": -1.9425
+      },
+      "2020–2021": {
+        "part_encours": 0.19677804319830583,
+        "incitation_mediane": -2.9775
+      },
+      "2022–2026": {
+        "part_encours": 0.6679057455033285,
+        "incitation_mediane": 0.3875000000000002
+      }
+    }
+  },
+  "correlations": {
+    "taux_chomage_12m": {
+      "ensemble": {
+        "correlation": -0.285987138507702,
+        "ic90": [
+          -0.3931760822076207,
+          -0.1990929060688135
+        ]
+      },
+      "régime calme": {
+        "correlation": -0.2585311133473619,
+        "ic90": [
+          -0.344452316987469,
+          -0.1631847304900105
+        ]
+      },
+      "régime agité": {
+        "correlation": -0.38289449348590887,
+        "ic90": [
+          -0.5145012686850502,
+          -0.21537138934406252
+        ]
+      }
+    },
+    "taux_chomage_12m_bvar": -0.23906864399573013,
+    "decalage_correlation_max_mois": -7,
+    "taux_si_chomage_plus_1pt": {
+      "histoire 1992–2026": {
+        "dpmms_moyenne": -0.6323695652173914,
+        "part_baisse_taux": 0.9782608695652174
+      },
+      "BVAR (1 000 trajectoires)": {
+        "dpmms_moyenne": -0.4708108875680037,
+        "part_baisse_taux": 0.708228945846984
+      }
+    },
+    "episodes": {
+      "2008 : grande récession": {
+        "pmms30_pt": -0.7880000000000003,
+        "chomage_pt": 4.8,
+        "prix_pct": -11.748102905793079
+      },
+      "2020 : choc Covid": {
+        "pmms30_pt": -0.94,
+        "chomage_pt": 3.1,
+        "prix_pct": 11.036092655773032
+      },
+      "2022–2023 : hausse des taux": {
+        "pmms30_pt": 4.5525,
+        "chomage_pt": -0.19999999999999973,
+        "prix_pct": 13.997375840987214
+      }
+    }
+  },
+  "depart_simulation_pmms30": 6.1775,
+  "variations": {
+    "12m | histoire 1971–2026": {
+      "q05": -1.7355250000000004,
+      "q50": -0.13624999999999998,
+      "q95": 2.0263250000000004,
+      "freq_-2pt": 0.038580246913580245,
+      "freq_+2pt": 0.05401234567901234
+    },
+    "12m | histoire 1991–2026": {
+      "q05": -1.1784,
+      "q50": -0.18600000000000083,
+      "q95": 1.4272500000000001,
+      "freq_-2pt": 0.0024813895781637717,
+      "freq_+2pt": 0.03722084367245657
+    },
+    "12m | BVAR (1 000 trajectoires)": {
+      "q05": -1.5494663414032446,
+      "q50": -0.15476953948674455,
+      "q95": 1.2628580449486413,
+      "freq_-2pt": 0.008,
+      "freq_+2pt": 0.008
+    },
+    "36m | histoire 1971–2026": {
+      "q05": -3.05395,
+      "q50": -0.24025000000000007,
+      "q95": 4.1523,
+      "freq_-2pt": 0.14102564102564102,
+      "freq_+2pt": 0.12179487179487179
+    },
+    "36m | histoire 1991–2026": {
+      "q05": -1.9092000000000005,
+      "q50": -0.20999999999999996,
+      "q95": 3.288049999999997,
+      "freq_-2pt": 0.04221635883905013,
+      "freq_+2pt": 0.08179419525065963
+    },
+    "36m | BVAR (1 000 trajectoires)": {
+      "q05": -2.9727837097098546,
+      "q50": -0.577456943469568,
+      "q95": 1.9510191616550487,
+      "freq_-2pt": 0.155,
+      "freq_+2pt": 0.045
+    }
+  },
+  "duree_s": 17.6
+}

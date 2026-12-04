@@ -1,0 +1,11 @@
+{
+  "arrete": "2026-03",
+  "prets": 326590,
+  "hasard_ra_historique": 0.010894035207102125,
+  "cpr_historique": 0.12317312913897871,
+  "ecl_vie_naif_central": 215303861.17745155,
+  "ecl_vie_modele_central": 179632178.19329324,
+  "ecl_retenue_naif_pondere": 51744774.167953566,
+  "ecl_retenue_modele_pondere": 49130043.634602696,
+  "duree_s": 1148.0
+}

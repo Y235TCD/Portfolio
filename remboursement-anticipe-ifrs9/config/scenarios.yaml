@@ -1,0 +1,95 @@
+# Générateur de scénarios IFRS 9 (couche 1) et sensibilités de taux (couche 2).
+# Décisions V1 à V14 de A_FAIRE.md (28/11/2026). Toute modification est datée dans JOURNAL.md.
+
+donnees:
+  debut: "1991-09"        # 1er mois complet du PMMS 15 ans (série commençant le 1991-08-30)
+  fin: "2026-03"          # date d'arrêté : aucune information postérieure n'entre dans l'estimation
+  # Mois manquants interpolés linéairement (documentés) : chômage d'octobre 2025 (shutdown fédéral).
+  interpolation:
+    chomage: ["2025-10"]
+
+bvar:
+  # Prix en différence du log : dlog_hpi = 100 × Δlog(FHFA purchase-only désaisonnalisé) (28/11/2026, après backtest).
+  # Taux et chômage en niveau. Le niveau des prix est reconstruit par cumul.
+  variables: [pmms30, dlog_hpi, chomage]
+  variables_niveaux_comparaison: [pmms30, log_hpi, chomage]   # ancienne version, gardée pour le backtest
+  retards: 13
+  # V10 : équations (mois expliqués) exclues de l'estimation
+  exclusion: {debut: "2020-03", fin: "2020-12"}
+  prior:
+    # Moyenne a priori du 1er retard propre : 1 = marche aléatoire (niveaux) ; pour la croissance des prix,
+    # persistance choisie par vraisemblance marginale parmi la liste.
+    moyenne_premier_retard: {pmms30: 1.0, log_hpi: 1.0, chomage: [0.9, 0.95, 0.98, 1.0], dlog_hpi: [0.0, 0.25, 0.5, 0.75]}
+    # Sum-of-coefficients (racine unitaire imposée) : taux seulement (et prix si modélisés en niveau).
+    # Pas sur la croissance des prix (prix I(2) sinon), ni sur le chômage : stationnaire en niveau (ADF p = 0,03) ;
+    # avec lui dans le bloc, 9 % des trajectoires passaient sous 2 % de chômage en 6 ans (backtest du 28/11/2026).
+    sum_of_coefficients_sur: [pmms30, log_hpi]
+    # Réglages de la version précédente (prix en niveau), pour la comparaison du backtest
+    comparaison_niveaux: {moyenne: 1.0, sum_of_coefficients_sur: [pmms30, log_hpi, chomage]}
+    decroissance_retards: 1.0       # écart-type du prior ∝ 1 / retard^decroissance (variance ∝ 1 / retard²)
+    constante_diffuse: 1.0e-5
+    retard_ar_echelle: 1            # σ_i = écart-type des résidus d'un AR(1) univarié
+  # Hyperparamètres choisis par vraisemblance marginale exacte (Giannone, Lenza et Primiceri, 2015)
+  hyperparametres:
+    # Grille réduite (28/11/2026) : la persistance du chômage et de la croissance des prix multiplie le nombre de
+    # combinaisons par 16 ; les points écartés n'étaient jamais retenus et la vraisemblance est plate en μ sous 0,1.
+    lambda: [0.1, 0.2, 0.25, 0.3, 0.35, 0.5, 1.0]   # tension globale du prior Minnesota
+    mu: [0.05, 0.1, 0.3, 1.0, 5.0]                  # sum-of-coefficients (plus petit = plus contraignant)
+    delta: [0.05, 0.1, 0.15, 0.3, 1.0, 5.0]         # dummy initial observation
+    # Pas d'optimisation locale : la vraisemblance est très plate près de l'optimum et le point atteint
+    # dépendait de la machine (28/11/2026). Le choix sur grille fine est reproductible partout.
+    affiner: false
+
+simulation:
+  tirages: 10000
+  graine: 20260328
+  horizon_explicite: 36       # V5 : mois simulés par le BVAR
+  # Limite documentée (29/11/2026) : à 1 an, l'éventail est plus étroit que l'histoire (variation ≥ 2 pt du PMMS
+  # dans ~1 % des trajectoires contre 4–5 % des années depuis 1971). Choix : on garde le générateur tel quel ; les
+  # chocs de taux extrêmes sont couverts par la couche 2 (±200 pb), non par la couche 1.
+  fin_retour: 72              # V5 : retour linéaire vers l'ancrage de long terme entre 37 et 72, plat ensuite
+  # « melange » : le BVAR continue jusqu'au mois 72 et chaque trajectoire est mélangée à l'ancrage avec un poids
+  # passant linéairement de 0 à 1 (pas de cassure au mois 36) ; « interpolation » : trait droit depuis le mois 36.
+  mode_retour: melange
+  horizon_total: 360
+  # Ancrages de long terme : moyennes de la fenêtre d'estimation (taux et chômage en niveau,
+  # prix en croissance mensuelle moyenne).
+  planchers: {pmms30: 1.0, chomage: 2.0}
+
+ecart_15_30:                  # V11, V14 : PMMS15 = PMMS30 − max(écart, 0)
+  moyenne: fenetre            # « fenetre » = moyenne 1991-09 → 2026-03 ; ou une valeur numérique
+  moyenne_sensibilite: 0.75   # régime 2022–2026
+  plancher: 0.0
+
+severite:                     # V13
+  horizon: 36
+  # indice = z(Δ chômage) − z(Δ log FHFA) sur 36 mois, puis standardisé
+  poids: {chomage: 1.0, log_hpi: 1.0}
+
+scenarios:
+  # V3 : quadrature de Gauss à 3 points sur la loi empirique de l'indice de sévérité
+  noeuds: 3
+  voisins: 250                # trajectoires les plus proches de chaque nœud, moyennées
+  comparaison_regions: [0.20, 0.80]   # régions 20 / 60 / 20, en comparaison
+
+monte_carlo:                  # V12
+  trajectoires: 1000
+  strates: 10                 # tirage stratifié par décile de sévérité
+
+sensibilites:                 # couche 2, V4 : chocs IRRBB du dollar (BCBS d368 / SRP31)
+  chocs_pb: [-200, 0, 200]
+  variante_choc_long_pb: 225  # recalibrage BCBS d578
+  # Annexe IRRBB (29/11/2026) : multiplicateurs du CPR de l'approche standard (BCBS d368, avril 2016, table 3 p. 28 ;
+  # SRP31) pour les chocs parallèles, comparés au multiplicateur implicite de notre modèle de RA (PP12 choquée / PP12).
+  irrbb_multiplicateurs_cpr: {baisse: 1.2, hausse: 0.8}
+
+validation:                   # pipeline/02_validation_scenarios.py (contrôles, backtest, challengers, sensibilités)
+  ordre_cholesky: [chomage, log_hpi, pmms30]   # variables lentes d'abord, taux de marché en dernier
+  horizon_reponses: 60
+  tirages_reponses: 1000
+  backtest_fige: {origine: "2019-12", horizon: 72}            # choix figé : 2010–2019 → 2020–2025
+  backtest_glissant: {premiere: "2009-12", derniere: "2022-12", pas_mois: 12, horizons: [12, 24, 36]}
+  tirages_backtest: 2000
+  graines_stabilite: [1, 2, 3, 4, 5]
+  facteurs_prior: [0.5, 2.0]  # chaque hyperparamètre multiplié un à un
+  graine: 77

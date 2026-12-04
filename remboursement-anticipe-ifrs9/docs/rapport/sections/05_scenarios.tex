@@ -1,0 +1,69 @@
+\section{Scénarios macroéconomiques}
+\label{sec:scenarios}
+
+IFRS~9 demande une ECL « non biaisée et pondérée par les probabilités », sur plusieurs scénarios
+\citep{ifrs9}. Plutôt que de poser trois scénarios à dire d'expert, on les tire d'un modèle statistique de
+l'économie, ce qui donne à la fois leur contenu et leur poids.
+
+\subsection{Un BVAR mensuel}
+
+Le générateur est un modèle vectoriel autorégressif bayésien (BVAR) mensuel sur trois variables : le PMMS à 30 ans,
+la variation du logarithme de l'indice FHFA et le taux de chômage. Il est estimé sur \FenetreDebut--\FenetreFin
+avec \NbRetards retards. Le grand nombre de paramètres est discipliné par des a priori standard
+\citep{banbura2010, giannone2015} :
+\begin{itemize}
+  \item un a priori de Minnesota, qui tire chaque série vers une marche aléatoire ;
+  \item des a priori « somme des coefficients » et « observation initiale », qui évitent qu'un modèle en niveaux
+  n'explique les tendances par ses seules conditions initiales ;
+  \item des hyperparamètres choisis par maximum de la vraisemblance marginale, et non à la main.
+\end{itemize}
+Les mois de mars à décembre 2020, où le chômage a bondi de façon exceptionnelle, sont exclus de l'estimation : les
+garder ferait du choc du Covid la norme de la volatilité du chômage \citep{lenza2022}. Le PMMS à 15 ans suit
+l'écart au 30 ans, modélisé par un processus autorégressif qui revient vers sa moyenne de long terme.
+
+\subsection{Trois scénarios pondérés}
+
+Le BVAR produit \NbTirages trajectoires sur 30 ans à partir de la situation de l'arrêté (PMMS à \DepartPMMS,
+chômage à \DepartChomage). Chaque trajectoire reçoit un indice de sévérité qui combine, à poids égaux et après
+normalisation, la hausse du chômage et la baisse des prix sur 36 mois. Les trois scénarios sont les moyennes des
+trajectoires voisines de trois points de cet indice, choisis par une quadrature de Gauss à trois points : ils
+correspondent aux percentiles \PercFav, \PercCen et \PercAdv de la sévérité, avec des poids de \PoidsFav, \PoidsCen
+et \PoidsAdv.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{scenarios_eventail.png}
+  \caption{Éventail des trajectoires du générateur et trois scénarios IFRS~9.}
+  \label{fig:eventail}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Contenu des trois scénarios.}
+  \label{tab:scenarios}
+  \begin{tabular}{lccc}
+    \toprule
+    & Favorable & Central & Adverse \\
+    \midrule
+    Poids & \PoidsFav & \PoidsCen & \PoidsAdv \\
+    Chômage à 36 mois & \ChomTrenteSixFav & \ChomTrenteSixCen & \ChomTrenteSixAdv \\
+    Prix immobiliers sur 36 mois & \PrixTrenteSixFav & \PrixTrenteSixCen & \PrixTrenteSixAdv \\
+    PMMS 30 ans moyen & \PMMSmoyFav & \PMMSmoyCen & \PMMSmoyAdv \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le sens des taux dans chaque scénario n'est pas imposé : il sort du modèle. Les trois scénarios ont des taux très
+proches ; ils diffèrent surtout par le chômage et les prix. La couche des scénarios est donc avant tout un choc de
+crédit, et le canal des taux est mesuré à part (section~\ref{sec:sensibilites}). Un contrôle vérifie que ces trois
+scénarios pondérés reproduisent l'ECL moyenne sur \NbTrajMC trajectoires (section~\ref{sec:ecl}).
+
+\subsection{Validation du générateur}
+
+Le générateur est rejoué en conditions réelles depuis \NbOrigines dates d'origine successives, de fin 2009 à fin
+2022 : à chaque date, il est estimé avec les seules données disponibles, et ses prévisions sont comparées à la
+réalisation. L'intervalle à 90~\% contient la réalisation du PMMS dans \CouvPMMSDouze des cas à un an et
+\CouvPMMSTrenteSix à trois ans ; pour le chômage, \CouvChomDouze et \CouvChomTrenteSix ; pour les prix,
+\CouvPrixDouze et \CouvPrixTrenteSix. Les prix sont la variable la plus difficile : leur forte hausse de
+2020--2022 sort des intervalles. Le générateur reste en revanche un peu trop resserré pour les taux à un an, ce que
+compensent les chocs de $\pm$200~pb de la section~\ref{sec:sensibilites}.

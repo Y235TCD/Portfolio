@@ -1,0 +1,58 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Aux États-Unis, un crédit immobilier à taux fixe peut être remboursé à tout moment, sans pénalité. Un prêt à
+30 ans dure donc rarement 30 ans : l'emprunteur le rembourse quand il vend son bien, quand il peut refinancer son
+prêt à un meilleur taux, ou quand l'amélioration de sa situation lui ouvre une meilleure offre. Pour le prêteur, ce
+\emph{remboursement anticipé} (RA) est une option laissée à l'emprunteur, et elle s'exerce surtout quand les taux
+baissent.
+
+Les cinq dernières années en donnent une illustration extrême. Le taux de référence des crédits à 30 ans, le PMMS
+publié par Freddie Mac, est passé de \PMMSdebutBaisse fin 2018 à un plus bas historique de \PMMSbas en décembre 2020.
+À cette date, \MonnaieDecVingt de l'encours de notre portefeuille avait intérêt à refinancer, et la vague de
+remboursements de 2020--2021 a été la plus forte de la période. La Réserve fédérale a ensuite relevé ses taux, et le
+PMMS a atteint \PMMShaut en octobre 2023, en \DureeHausse mois. Les prêts émis pendant les années de taux bas se sont
+alors retrouvés \emph{verrouillés} : en octobre 2023, \VerrouOctVingtTrois de l'encours avait un taux inférieur de
+plus de deux points au marché, et presque plus personne n'avait intérêt à refinancer. À la date d'arrêté de cette
+étude (\Arrete), le PMMS est redescendu à \PMMSarrete ; \MonnaieArrete de l'encours est dans la monnaie et
+\VerrouArrete reste verrouillé. Le portefeuille est coupé en deux, et sa réaction à un nouveau mouvement de taux
+serait très asymétrique.
+
+Ce comportement de remboursement n'est pas qu'une affaire de taux : il pèse aussi sur le risque de crédit. Depuis
+2018, la norme IFRS~9 impose aux banques de provisionner leurs pertes de crédit attendues (\emph{expected credit
+loss}, ECL), sur 12 mois pour les prêts sains et sur toute la durée de vie restante pour ceux dont le risque s'est
+nettement dégradé, en tenant compte de plusieurs scénarios macroéconomiques pondérés \citep{ifrs9}. Or la durée de
+vie d'un crédit immobilier n'est pas sa durée contractuelle : c'est le RA qui la fixe. Un prêt remboursé ne peut plus
+faire défaut, alors qu'un prêt verrouillé reste exposé plus longtemps. Ignorer le RA, ou le supposer constant, fausse
+donc l'ECL, et l'erreur dépend des taux.
+
+La littérature économique traite depuis longtemps le remboursement anticipé et le défaut comme deux options
+détenues par l'emprunteur. \citet{schwartz1989} estiment une fonction de remboursement anticipé, avec un effet
+d'épuisement (\emph{burnout}) des emprunteurs les plus réactifs, pour valoriser les titres adossés à des crédits
+immobiliers. \citet{deng2000} modélisent ensemble le remboursement et le défaut comme des risques concurrents et
+montrent le rôle des fonds propres de l'emprunteur et de son hétérogénéité. Ce projet reprend cette logique de risques
+concurrents dans un cadre de gestion des risques bancaire : des modèles de hasard en temps discret, estimés sur des
+données récentes, puis branchés dans le calcul réglementaire de l'ECL avec des scénarios macroéconomiques.
+
+Ce projet part de là et répond à deux questions liées. La première est de savoir quels facteurs de risque de crédit
+pèsent sur la probabilité de remboursement anticipé à un an, à côté du canal des taux, avec des effets mesurés,
+validés hors période et lisibles en probabilité. La seconde est de savoir comment intégrer le RA dans l'ECL IFRS~9,
+et ce que cela change pour la provision, le classement des prêts en stages et la sensibilité aux scénarios. Un
+troisième objectif en découle : séparer le canal des taux de celui du crédit, pour savoir ce qui, dans un scénario
+défavorable, vient du chômage et des prix immobiliers, et ce qui vient du comportement de remboursement.
+
+Quelques notions reviennent tout au long du rapport. L'\emph{incitation} est l'écart entre le taux du contrat et le
+taux de marché de même durée : positive, le prêt est « dans la monnaie » et l'emprunteur gagne à refinancer ; très
+négative, il est verrouillé. La \emph{LTV courante} rapporte l'encours restant à la valeur actuelle du bien et mesure
+les fonds propres de l'emprunteur. La \emph{PP12} est la probabilité qu'un prêt vivant soit remboursé par anticipation
+dans les 12 mois, le défaut étant traité comme une issue concurrente. L'ECL, enfin, combine la probabilité de défaut
+(PD), la perte en cas de défaut (LGD) et l'exposition au moment du défaut (EAD).
+
+Le rapport suit l'ordre de la démarche. Les données (section~\ref{sec:donnees}) couvrent \NbPrets crédits à taux fixe
+de Freddie Mac, émis de 2010 à 2026. La section~\ref{sec:taux} étudie les cycles de taux et la position du
+portefeuille. La section~\ref{sec:facteurs} estime deux modèles de hasard, l'un pour le RA et l'autre pour le défaut,
+et répond à la première question. La section~\ref{sec:scenarios} construit trois scénarios macroéconomiques à partir
+d'un modèle vectoriel autorégressif bayésien (BVAR), que la section~\ref{sec:ecl} combine dans un moteur d'ECL à
+risques concurrents pour répondre à la seconde question. La section~\ref{sec:sensibilites} isole le canal des taux
+par des chocs de $\pm$200~pb et décompose l'écart entre scénarios ; la section~\ref{sec:limites} discute les limites.
+Le sujet est inspiré du DRiM Game 2026 ; tout le pipeline est public et se rejoue en une commande.

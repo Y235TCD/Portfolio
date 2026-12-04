@@ -1,0 +1,916 @@
+facteur,profil,reference,incitation,pp12
+FICO,760 (référence),True,-3.0,0.050183526109277565
+FICO,760 (référence),True,-2.9,0.051461019208366765
+FICO,760 (référence),True,-2.8,0.052770044680034545
+FICO,760 (référence),True,-2.7,0.05411132912448824
+FICO,760 (référence),True,-2.6,0.05548561315455047
+FICO,760 (référence),True,-2.5,0.0568936515163434
+FICO,760 (référence),True,-2.4,0.05833621320161697
+FICO,760 (référence),True,-2.3,0.059814081551006204
+FICO,760 (référence),True,-2.2,0.06132805434747213
+FICO,760 (référence),True,-2.1,0.06287894389913917
+FICO,760 (référence),True,-2.0,0.06446757711070661
+FICO,760 (référence),True,-1.9,0.06588759492290341
+FICO,760 (référence),True,-1.8,0.06733765715473117
+FICO,760 (référence),True,-1.7,0.06881834342514648
+FICO,760 (référence),True,-1.6,0.07033024195823256
+FICO,760 (référence),True,-1.5,0.07187394958612958
+FICO,760 (référence),True,-1.4,0.07345007174446427
+FICO,760 (référence),True,-1.3,0.07505922245984731
+FICO,760 (référence),True,-1.2,0.07670202432899065
+FICO,760 (référence),True,-1.1,0.07837910848898111
+FICO,760 (référence),True,-1.0,0.08009111457822993
+FICO,760 (référence),True,-0.9,0.08183869068760019
+FICO,760 (référence),True,-0.8,0.08362249330119587
+FICO,760 (référence),True,-0.7,0.08544318722628164
+FICO,760 (référence),True,-0.6,0.08730144551178043
+FICO,760 (référence),True,-0.5,0.0891979493547822
+FICO,760 (référence),True,-0.4,0.09113338799447335
+FICO,760 (référence),True,-0.3,0.09310845859288519
+FICO,760 (référence),True,-0.2,0.09512386610183354
+FICO,760 (référence),True,-0.1,0.09718032311540892
+FICO,760 (référence),True,0.0,0.09927854970735528
+FICO,760 (référence),True,0.1,0.11897977685858008
+FICO,760 (référence),True,0.2,0.14224579349652267
+FICO,760 (référence),True,0.3,0.16956937236511882
+FICO,760 (référence),True,0.4,0.2014437757323636
+FICO,760 (référence),True,0.5,0.23832783757306764
+FICO,760 (référence),True,0.6,0.2840365661894364
+FICO,760 (référence),True,0.7,0.33624415573496347
+FICO,760 (référence),True,0.8,0.3948950576600996
+FICO,760 (référence),True,0.9,0.459474629106589
+FICO,760 (référence),True,1.0,0.5288776165356786
+FICO,760 (référence),True,1.1,0.5956565442466437
+FICO,760 (référence),True,1.2,0.6631082914792366
+FICO,760 (référence),True,1.3,0.7289111209396905
+FICO,760 (référence),True,1.4,0.7905471079248845
+FICO,760 (référence),True,1.5,0.8456155128592736
+FICO,760 (référence),True,1.6,0.889234375835548
+FICO,760 (référence),True,1.7,0.9246234356435801
+FICO,760 (référence),True,1.8,0.9516555361681157
+FICO,760 (référence),True,1.9,0.9709638403134503
+FICO,760 (référence),True,2.0,0.9837723207417155
+FICO,760 (référence),True,2.1,0.9915912418936683
+FICO,760 (référence),True,2.2,0.9959893793342803
+FICO,760 (référence),True,2.3,0.9982472498260895
+FICO,760 (référence),True,2.4,0.9993005636283452
+FICO,760 (référence),True,2.5,0.9997457042564607
+FICO,760 (référence),True,2.6,0.9999158325809807
+FICO,760 (référence),True,2.7,0.999974622795152
+FICO,760 (référence),True,2.8,0.9999930155605746
+FICO,760 (référence),True,2.9,0.999998239404259
+FICO,760 (référence),True,3.0,0.9999995917210661
+FICO,700,False,-3.0,0.04432424898339071
+FICO,700,False,-2.9,0.04545648048389861
+FICO,700,False,-2.8,0.046616863339007275
+FICO,700,False,-2.7,0.04780605708666308
+FICO,700,False,-2.6,0.04902473458225631
+FICO,700,False,-2.5,0.05027358215123212
+FICO,700,False,-2.4,0.051553299736366354
+FICO,700,False,-2.3,0.05286460103915547
+FICO,700,False,-2.2,0.05420821365473827
+FICO,700,False,-2.1,0.05558487919973509
+FICO,700,False,-2.0,0.056995353432360396
+FICO,700,False,-1.9,0.05825638359960994
+FICO,700,False,-1.8,0.059544349794814266
+FICO,700,False,-1.7,0.060859783481091334
+FICO,700,False,-1.6,0.062203224588683326
+FICO,700,False,-1.5,0.06357522155285489
+FICO,700,False,-1.4,0.06497633134643455
+FICO,700,False,-1.3,0.0664071195066529
+FICO,700,False,-1.2,0.06786816015591779
+FICO,700,False,-1.1,0.06936003601615093
+FICO,700,False,-1.0,0.07088333841629546
+FICO,700,False,-0.9,0.07243866729259063
+FICO,700,False,-0.8,0.0740266311811898
+FICO,700,False,-0.7,0.07564784720268869
+FICO,700,False,-0.6,0.07730294103810631
+FICO,700,False,-0.5,0.07899254689585278
+FICO,700,False,-0.4,0.0807173074691937
+FICO,700,False,-0.3,0.08247787388370897
+FICO,700,False,-0.2,0.08427490563422468
+FICO,700,False,-0.1,0.0861090705106764
+FICO,700,False,0.0,0.08798104451235012
+FICO,700,False,0.1,0.10558546112875677
+FICO,700,False,0.2,0.12644062451857496
+FICO,700,False,0.3,0.15102588770259628
+FICO,700,False,0.4,0.17983728143336153
+FICO,700,False,0.5,0.21336100890276077
+FICO,700,False,0.6,0.2551940407298593
+FICO,700,False,0.7,0.3033917513097847
+FICO,700,False,0.8,0.35811240458367977
+FICO,700,False,0.9,0.4191399198369008
+FICO,700,False,1.0,0.4857462353959914
+FICO,700,False,1.1,0.5509824227996744
+FICO,700,False,1.2,0.6182224880194254
+FICO,700,False,1.3,0.685396737086518
+FICO,700,False,1.4,0.7500892259201304
+FICO,700,False,1.5,0.8097818960651075
+FICO,700,False,1.6,0.8587861172725719
+FICO,700,False,1.7,0.9001295809336447
+FICO,700,False,1.8,0.9331263619411381
+FICO,700,False,1.9,0.957873058521944
+FICO,700,False,2.0,0.9751940103517251
+FICO,700,False,2.1,0.9864018986520813
+FICO,700,False,2.2,0.9931126096634035
+FICO,700,False,2.3,0.996793446615006
+FICO,700,False,2.4,0.9986336079419234
+FICO,700,False,2.5,0.9994687438702871
+FICO,700,False,2.6,0.9998118803863888
+FICO,700,False,2.7,0.9999393551996382
+FICO,700,False,2.8,0.9999821828269375
+FICO,700,False,2.9,0.9999952178087557
+FICO,700,False,3.0,0.9999988230615602
+FICO,650,False,-3.0,0.05042789631765743
+FICO,650,False,-2.9,0.051711425061823024
+FICO,650,False,-2.8,0.0530266254615408
+FICO,650,False,-2.7,0.054374226814286164
+FICO,650,False,-2.6,0.05575497245408334
+FICO,650,False,-2.5,0.05716961987062952
+FICO,650,False,-2.4,0.05861894081992647
+FICO,650,False,-2.3,0.060103721425702195
+FICO,650,False,-2.2,0.06162476227086433
+FICO,650,False,-2.1,0.06318287847819681
+FICO,650,False,-2.0,0.06477889977946505
+FICO,650,False,-1.9,0.06620550913226397
+FICO,650,False,-1.8,0.06766229028292048
+FICO,650,False,-1.7,0.06914982475184317
+FICO,650,False,-1.6,0.07066870266583913
+FICO,650,False,-1.5,0.07221952275942267
+FICO,650,False,-1.4,0.07380289236852966
+FICO,650,False,-1.3,0.07541942741620145
+FICO,650,False,-1.2,0.07706975238978775
+FICO,650,False,-1.1,0.0787545003092015
+FICO,650,False,-1.0,0.08047431268574068
+FICO,650,False,-0.9,0.08222983947097529
+FICO,650,False,-0.8,0.08402173899518084
+FICO,650,False,-0.7,0.08585067789478096
+FICO,650,False,-0.6,0.0877173310282452
+FICO,650,False,-0.5,0.08962238137986767
+FICO,650,False,-0.4,0.09156651995083631
+FICO,650,False,-0.3,0.09355044563698345
+FICO,650,False,-0.2,0.09557486509258706
+FICO,650,False,-0.1,0.09764049257957885
+FICO,650,False,0.0,0.0997480498014911
+FICO,650,False,0.1,0.11666300442118183
+FICO,650,False,0.2,0.13620446400217623
+FICO,650,False,0.3,0.15868983414376003
+FICO,650,False,0.4,0.18444073565850228
+FICO,650,False,0.5,0.21376818164700118
+FICO,650,False,0.6,0.2500605210457715
+FICO,650,False,0.7,0.29119486497213976
+FICO,650,False,0.8,0.337314693965991
+FICO,650,False,0.9,0.3883639225968344
+FICO,650,False,1.0,0.44401645494574105
+FICO,650,False,1.1,0.49819972413819014
+FICO,650,False,1.2,0.5548743536302618
+FICO,650,False,1.3,0.612970986302894
+FICO,650,False,1.4,0.671155436677387
+FICO,650,False,1.5,0.7278900334353446
+FICO,650,False,1.6,0.7773279446234345
+FICO,650,False,1.7,0.8229404698973779
+FICO,650,False,1.8,0.8636640695553621
+FICO,650,False,1.9,0.8987141745899778
+FICO,650,False,2.0,0.927678624654567
+FICO,650,False,2.1,0.9504833179252212
+FICO,650,False,2.2,0.9676609085664973
+FICO,650,False,2.3,0.9799325108213871
+FICO,650,False,2.4,0.9882128932045867
+FICO,650,False,2.5,0.9934695683404019
+FICO,650,False,2.6,0.9965980245531436
+FICO,650,False,2.7,0.9983380352780864
+FICO,650,False,2.8,0.9992401663864406
+FICO,650,False,2.9,0.9996753456150361
+FICO,650,False,3.0,0.9998704458597792
+FICO,600,False,-3.0,0.044427604750919
+FICO,600,False,-2.9,0.045562407662262716
+FICO,600,False,-2.8,0.04672542225729248
+FICO,600,False,-2.7,0.04791730929678084
+FICO,600,False,-2.6,0.04913874287324127
+FICO,600,False,-2.5,0.05039041056306903
+FICO,600,False,-2.4,0.051673013573297344
+FICO,600,False,-2.3,0.05298726688241495
+FICO,600,False,-2.2,0.054333899374660266
+FICO,600,False,-2.1,0.05571365396717465
+FICO,600,False,-2.0,0.05712728772936826
+FICO,600,False,-1.9,0.05839113804793594
+FICO,600,False,-1.8,0.0596819801292795
+FICO,600,False,-1.7,0.061000346328878075
+FICO,600,False,-1.6,0.06234677747358053
+FICO,600,False,-1.5,0.06372182289895445
+FICO,600,False,-1.4,0.06512604048124115
+FICO,600,False,-1.3,0.06655999666357149
+FICO,600,False,-1.2,0.06802426647607829
+FICO,600,False,-1.1,0.06951943354953072
+FICO,600,False,-1.0,0.0710460901220975
+FICO,600,False,-0.9,0.07260483703883225
+FICO,600,False,-0.8,0.07419628374345932
+FICO,600,False,-0.7,0.07582104826201941
+FICO,600,False,-0.6,0.07747975717792221
+FICO,600,False,-0.5,0.07917304559793314
+FICO,600,False,-0.4,0.08090155710860514
+FICO,600,False,-0.3,0.0826659437226509
+FICO,600,False,-0.2,0.08446686581473095
+FICO,600,False,-0.1,0.08630499204611652
+FICO,600,False,0.0,0.08818099927766854
+FICO,600,False,0.1,0.10325856564931368
+FICO,600,False,0.2,0.12072454516870179
+FICO,600,False,0.3,0.14088590061423778
+FICO,600,False,0.4,0.1640619744239572
+FICO,600,False,0.5,0.190573514947612
+FICO,600,False,0.6,0.2235601008919622
+FICO,600,False,0.7,0.261198954534555
+FICO,600,False,0.8,0.30373677057042103
+FICO,600,False,0.9,0.3512674346431952
+FICO,600,False,1.0,0.40366572794347355
+FICO,600,False,1.1,0.45532306461663363
+FICO,600,False,1.2,0.5101133721917114
+FICO,600,False,1.3,0.5671906348424262
+FICO,600,False,1.4,0.6254261189295035
+FICO,600,False,1.5,0.6834354777771257
+FICO,600,False,1.6,0.7351786345135708
+FICO,600,False,1.7,0.7841401217585156
+FICO,600,False,1.8,0.8291107135635118
+FICO,600,False,1.9,0.8690599974085377
+FICO,600,False,2.0,0.903252006616104
+FICO,600,False,2.1,0.9312321343211223
+FICO,600,False,2.2,0.9532156845394684
+FICO,600,False,2.3,0.9696564905596208
+FICO,600,False,2.4,0.9813110198196101
+FICO,600,False,2.5,0.9891098899742197
+FICO,600,False,2.6,0.9940173027931788
+FICO,600,False,2.7,0.9969108369192422
+FICO,600,False,2.8,0.9985046460756919
+FICO,600,False,2.9,0.9993227475411328
+FICO,600,False,3.0,0.9997133814105472
+LTV courante,50 %,False,-3.0,0.05316283076119199
+LTV courante,50 %,False,-2.9,0.054513784611443405
+LTV courante,50 %,False,-2.8,0.055897959501189365
+LTV courante,50 %,False,-2.7,0.05731611437299666
+LTV courante,50 %,False,-2.6,0.058769022446536145
+LTV courante,50 %,False,-2.5,0.06025747131901937
+LTV courante,50 %,False,-2.4,0.06178226305559131
+LTV courante,50 %,False,-2.3,0.0633442142688806
+LTV courante,50 %,False,-2.2,0.06494415618687177
+LTV courante,50 %,False,-2.1,0.0665829347082263
+LTV courante,50 %,False,-2.0,0.06826141044413214
+LTV courante,50 %,False,-1.9,0.06976157600118926
+LTV courante,50 %,False,-1.8,0.07129332661785726
+LTV courante,50 %,False,-1.7,0.07285726451578645
+LTV courante,50 %,False,-1.6,0.07445400051323947
+LTV courante,50 %,False,-1.5,0.07608415400739343
+LTV courante,50 %,False,-1.4,0.07774835294797355
+LTV courante,50 %,False,-1.3,0.0794472338017449
+LTV courante,50 %,False,-1.2,0.0811814415073685
+LTV courante,50 %,False,-1.1,0.08295162942011602
+LTV courante,50 %,False,-1.0,0.08475845924591452
+LTV courante,50 %,False,-0.9,0.08660260096417804
+LTV courante,50 %,False,-0.8,0.08848473273886359
+LTV courante,50 %,False,-0.7,0.090405540817172
+LTV courante,50 %,False,-0.6,0.09236571941529326
+LTV courante,50 %,False,-0.5,0.09436597059058105
+LTV courante,50 %,False,-0.4,0.09640700409951874
+LTV courante,50 %,False,-0.3,0.09848953724082343
+LTV courante,50 %,False,-0.2,0.10061429468301464
+LTV courante,50 %,False,-0.1,0.10278200827575545
+LTV courante,50 %,False,0.0,0.10499341684425656
+LTV courante,50 %,False,0.1,0.1257407648122557
+LTV courante,50 %,False,0.2,0.15020299761963773
+LTV courante,50 %,False,0.3,0.17887596637189251
+LTV courante,50 %,False,0.4,0.2122466995783917
+LTV courante,50 %,False,0.5,0.25075414317680744
+LTV courante,50 %,False,0.6,0.29830685797529877
+LTV courante,50 %,False,0.7,0.352381302244237
+LTV courante,50 %,False,0.8,0.4128047789776974
+LTV courante,50 %,False,0.9,0.4789061070191375
+LTV courante,50 %,False,1.0,0.549391404563282
+LTV courante,50 %,False,1.1,0.6166059570226259
+LTV courante,50 %,False,1.2,0.6838089748654477
+LTV courante,50 %,False,1.3,0.7485904020499119
+LTV courante,50 %,False,1.4,0.8084309434931558
+LTV courante,50 %,False,1.5,0.8610414542535458
+LTV courante,50 %,False,1.6,0.9019779932273313
+LTV courante,50 %,False,1.7,0.9345538838152988
+LTV courante,50 %,False,1.8,0.9589047735958413
+LTV courante,50 %,False,1.9,0.9758869632016945
+LTV courante,50 %,False,2.0,0.9868615674745554
+LTV courante,50 %,False,2.1,0.9933745748543458
+LTV courante,50 %,False,2.2,0.9969296978859189
+LTV courante,50 %,False,2.3,0.9986979867896809
+LTV courante,50 %,False,2.4,0.9994962858622938
+LTV courante,50 %,False,2.5,0.9998225282140273
+LTV courante,50 %,False,2.6,0.9999430737542286
+LTV courante,50 %,False,2.7,0.9999833573151914
+LTV courante,50 %,False,2.8,0.9999955542019646
+LTV courante,50 %,False,2.9,0.9999989107844462
+LTV courante,50 %,False,3.0,0.9999997540867567
+LTV courante,70 % (référence),True,-3.0,0.050183526109277565
+LTV courante,70 % (référence),True,-2.9,0.051461019208366765
+LTV courante,70 % (référence),True,-2.8,0.052770044680034545
+LTV courante,70 % (référence),True,-2.7,0.05411132912448824
+LTV courante,70 % (référence),True,-2.6,0.05548561315455047
+LTV courante,70 % (référence),True,-2.5,0.0568936515163434
+LTV courante,70 % (référence),True,-2.4,0.05833621320161697
+LTV courante,70 % (référence),True,-2.3,0.059814081551006204
+LTV courante,70 % (référence),True,-2.2,0.06132805434747213
+LTV courante,70 % (référence),True,-2.1,0.06287894389913917
+LTV courante,70 % (référence),True,-2.0,0.06446757711070661
+LTV courante,70 % (référence),True,-1.9,0.06588759492290341
+LTV courante,70 % (référence),True,-1.8,0.06733765715473117
+LTV courante,70 % (référence),True,-1.7,0.06881834342514648
+LTV courante,70 % (référence),True,-1.6,0.07033024195823256
+LTV courante,70 % (référence),True,-1.5,0.07187394958612958
+LTV courante,70 % (référence),True,-1.4,0.07345007174446427
+LTV courante,70 % (référence),True,-1.3,0.07505922245984731
+LTV courante,70 % (référence),True,-1.2,0.07670202432899065
+LTV courante,70 % (référence),True,-1.1,0.07837910848898111
+LTV courante,70 % (référence),True,-1.0,0.08009111457822993
+LTV courante,70 % (référence),True,-0.9,0.08183869068760019
+LTV courante,70 % (référence),True,-0.8,0.08362249330119587
+LTV courante,70 % (référence),True,-0.7,0.08544318722628164
+LTV courante,70 % (référence),True,-0.6,0.08730144551178043
+LTV courante,70 % (référence),True,-0.5,0.0891979493547822
+LTV courante,70 % (référence),True,-0.4,0.09113338799447335
+LTV courante,70 % (référence),True,-0.3,0.09310845859288519
+LTV courante,70 % (référence),True,-0.2,0.09512386610183354
+LTV courante,70 % (référence),True,-0.1,0.09718032311540892
+LTV courante,70 % (référence),True,0.0,0.09927854970735528
+LTV courante,70 % (référence),True,0.1,0.11897977685858008
+LTV courante,70 % (référence),True,0.2,0.14224579349652267
+LTV courante,70 % (référence),True,0.3,0.16956937236511882
+LTV courante,70 % (référence),True,0.4,0.2014437757323636
+LTV courante,70 % (référence),True,0.5,0.23832783757306764
+LTV courante,70 % (référence),True,0.6,0.2840365661894364
+LTV courante,70 % (référence),True,0.7,0.33624415573496347
+LTV courante,70 % (référence),True,0.8,0.3948950576600996
+LTV courante,70 % (référence),True,0.9,0.459474629106589
+LTV courante,70 % (référence),True,1.0,0.5288776165356786
+LTV courante,70 % (référence),True,1.1,0.5956565442466437
+LTV courante,70 % (référence),True,1.2,0.6631082914792366
+LTV courante,70 % (référence),True,1.3,0.7289111209396905
+LTV courante,70 % (référence),True,1.4,0.7905471079248845
+LTV courante,70 % (référence),True,1.5,0.8456155128592736
+LTV courante,70 % (référence),True,1.6,0.889234375835548
+LTV courante,70 % (référence),True,1.7,0.9246234356435801
+LTV courante,70 % (référence),True,1.8,0.9516555361681157
+LTV courante,70 % (référence),True,1.9,0.9709638403134503
+LTV courante,70 % (référence),True,2.0,0.9837723207417155
+LTV courante,70 % (référence),True,2.1,0.9915912418936683
+LTV courante,70 % (référence),True,2.2,0.9959893793342803
+LTV courante,70 % (référence),True,2.3,0.9982472498260895
+LTV courante,70 % (référence),True,2.4,0.9993005636283452
+LTV courante,70 % (référence),True,2.5,0.9997457042564607
+LTV courante,70 % (référence),True,2.6,0.9999158325809807
+LTV courante,70 % (référence),True,2.7,0.999974622795152
+LTV courante,70 % (référence),True,2.8,0.9999930155605746
+LTV courante,70 % (référence),True,2.9,0.999998239404259
+LTV courante,70 % (référence),True,3.0,0.9999995917210661
+LTV courante,85 %,False,-3.0,0.038798528015062894
+LTV courante,85 %,False,-2.9,0.03979281274325597
+LTV courante,85 %,False,-2.8,0.04081198742520675
+LTV courante,85 %,False,-2.7,0.041856644126666676
+LTV courante,85 %,False,-2.6,0.04292738735846713
+LTV courante,85 %,False,-2.5,0.044024834249230316
+LTV courante,85 %,False,-2.4,0.04514961471520218
+LTV courante,85 %,False,-2.3,0.046302371626794625
+LTV courante,85 %,False,-2.2,0.047483760971402056
+LTV courante,85 %,False,-2.1,0.0486944520120296
+LTV courante,85 %,False,-2.0,0.04993512744124651
+LTV courante,85 %,False,-1.9,0.05104456558983139
+LTV courante,85 %,False,-1.8,0.052177912600261944
+LTV courante,85 %,False,-1.7,0.053335649959529774
+LTV courante,85 %,False,-1.6,0.054518267297733236
+LTV courante,85 %,False,-1.5,0.055726262451687436
+LTV courante,85 %,False,-1.4,0.056960141524983965
+LTV courante,85 %,False,-1.3,0.058220418944234686
+LTV courante,85 %,False,-1.2,0.05950761751121758
+LTV courante,85 %,False,-1.1,0.06082226845063177
+LTV courante,85 %,False,-1.0,0.06216491145315639
+LTV courante,85 %,False,-0.9,0.0635360947134952
+LTV courante,85 %,False,-0.8,0.0649363749630737
+LTV courante,85 %,False,-0.7,0.06636631749704325
+LTV courante,85 %,False,-0.6,0.06782649619523251
+LTV courante,85 %,False,-0.5,0.06931749353667105
+LTV courante,85 %,False,-0.4,0.07083990060729561
+LTV courante,85 %,False,-0.3,0.07239431710043365
+LTV courante,85 %,False,-0.2,0.07398135130964445
+LTV courante,85 %,False,-0.1,0.07560162011348115
+LTV courante,85 %,False,0.0,0.07725574895172005
+LTV courante,85 %,False,0.1,0.09283443553966486
+LTV courante,85 %,False,0.2,0.11134430843333931
+LTV courante,85 %,False,0.3,0.1332426679819213
+LTV courante,85 %,False,0.4,0.15901584336674657
+LTV courante,85 %,False,0.5,0.1891602650563613
+LTV courante,85 %,False,0.6,0.22702258446274437
+LTV courante,85 %,False,0.7,0.27100442217743415
+LTV courante,85 %,False,0.8,0.3214390957865385
+LTV courante,85 %,False,0.9,0.37837167713252784
+LTV courante,85 %,False,1.0,0.441425745265535
+LTV courante,85 %,False,1.1,0.5042343629245702
+LTV courante,85 %,False,1.2,0.5702336723322666
+LTV courante,85 %,False,1.3,0.6376857062286394
+LTV courante,85 %,False,1.4,0.7044027442623402
+LTV courante,85 %,False,1.5,0.7679094166858478
+LTV courante,85 %,False,1.6,0.8218861652640203
+LTV courante,85 %,False,1.7,0.8691960335957543
+LTV courante,85 %,False,1.8,0.9086174760202091
+LTV courante,85 %,False,1.9,0.9396439343115945
+LTV courante,85 %,False,2.0,0.9625536249463289
+LTV courante,85 %,False,2.1,0.9782722861127061
+LTV courante,85 %,False,2.2,0.9882996907825878
+LTV courante,85 %,False,2.3,0.9941858591416094
+LTV courante,85 %,False,2.4,0.9973471499916706
+LTV courante,85 %,False,2.5,0.9988930438512068
+LTV courante,85 %,False,2.6,0.9995787851043915
+LTV courante,85 %,False,2.7,0.9998540572266749
+LTV courante,85 %,False,2.8,0.999953959401086
+LTV courante,85 %,False,2.9,0.9999867572501232
+LTV courante,85 %,False,3.0,0.9999965175664912
+LTV courante,95 %,False,-3.0,0.0322781152788264
+LTV courante,95 %,False,-2.9,0.03310843595627755
+LTV courante,95 %,False,-2.8,0.03395970715352825
+LTV courante,95 %,False,-2.7,0.03483243599451169
+LTV courante,95 %,False,-2.6,0.03572714074173533
+LTV courante,95 %,False,-2.5,0.0366443509795642
+LTV courante,95 %,False,-2.4,0.03758460779697348
+LTV courante,95 %,False,-2.3,0.038548463969507285
+LTV courante,95 %,False,-2.2,0.03953648414016042
+LTV courante,95 %,False,-2.1,0.04054924499888546
+LTV courante,95 %,False,-2.0,0.041587335460404495
+LTV courante,95 %,False,-1.9,0.0425158300900782
+LTV courante,95 %,False,-1.8,0.04346454136061362
+LTV courante,95 %,False,-1.7,0.044433885994802136
+LTV courante,95 %,False,-1.6,0.045424288224936604
+LTV courante,95 %,False,-1.5,0.046436179876963246
+LTV courante,95 %,False,-1.4,0.04747000045289951
+LTV courante,95 %,False,-1.3,0.04852619721133533
+LTV courante,95 %,False,-1.2,0.04960522524582467
+LTV courante,95 %,False,-1.1,0.05070754756096807
+LTV courante,95 %,False,-1.0,0.0518336351459735
+LTV courante,95 %,False,-0.9,0.052983967045474145
+LTV courante,95 %,False,-0.8,0.0541590304273738
+LTV courante,95 %,False,-0.7,0.0553593206474744
+LTV courante,95 %,False,-0.6,0.05658534131063431
+LTV courante,95 %,False,-0.5,0.05783760432819207
+LTV courante,95 %,False,-0.4,0.059116629971377566
+LTV courante,95 %,False,-0.3,0.06042294692042294
+LTV courante,95 %,False,-0.2,0.06175709230907045
+LTV courante,95 %,False,-0.1,0.06311961176416325
+LTV courante,95 %,False,0.0,0.06451105943999036
+LTV courante,95 %,False,0.1,0.07540866796724477
+LTV courante,95 %,False,0.2,0.0880515764622386
+LTV courante,95 %,False,0.3,0.10268390995458154
+LTV courante,95 %,False,0.4,0.11957078353534789
+LTV courante,95 %,False,0.5,0.13899490650796942
+LTV courante,95 %,False,0.6,0.16340882959796144
+LTV courante,95 %,False,0.7,0.19157244226432935
+LTV courante,95 %,False,0.8,0.22385148453840775
+LTV courante,95 %,False,0.9,0.2605637064641575
+LTV courante,95 %,False,1.0,0.30193911744467494
+LTV courante,95 %,False,1.1,0.3436919368885861
+LTV courante,95 %,False,1.2,0.38931003481262194
+LTV courante,95 %,False,1.3,0.43855090873408786
+LTV courante,95 %,False,1.4,0.49096109778933217
+LTV courante,95 %,False,1.5,0.5458461835057073
+LTV courante,95 %,False,1.6,0.5975073058908293
+LTV courante,95 %,False,1.7,0.6495412545309687
+LTV courante,95 %,False,1.8,0.7008939440365505
+LTV courante,95 %,False,1.9,0.7504213395997079
+LTV courante,95 %,False,2.0,0.7969668732807621
+LTV courante,95 %,False,2.1,0.8392910309196283
+LTV courante,95 %,False,2.2,0.8767209229399902
+LTV courante,95 %,False,2.3,0.9086627439764967
+LTV courante,95 %,False,2.4,0.9348689435686498
+LTV courante,95 %,False,2.5,0.9554606320912721
+LTV courante,95 %,False,2.6,0.9708967907215812
+LTV courante,95 %,False,2.7,0.9818937103885547
+LTV courante,95 %,False,2.8,0.9893112743167416
+LTV courante,95 %,False,2.9,0.9940316445844163
+LTV courante,95 %,False,3.0,0.9968566516142123
+LTV courante,110 %,False,-3.0,0.02047769990626036
+LTV courante,110 %,False,-2.9,0.02100804531417244
+LTV courante,110 %,False,-2.8,0.021551961554939325
+LTV courante,110 %,False,-2.7,0.02210978720978196
+LTV courante,110 %,False,-2.6,0.02268186884774226
+LTV courante,110 %,False,-2.5,0.02326856118951015
+LTV courante,110 %,False,-2.4,0.023870227273240285
+LTV courante,110 %,False,-2.3,0.02448723862230029
+LTV courante,110 %,False,-2.2,0.025119975414879092
+LTV courante,110 %,False,-2.1,0.025768826655383936
+LTV courante,110 %,False,-2.0,0.026434190347539355
+LTV courante,110 %,False,-1.9,0.027029552888181207
+LTV courante,110 %,False,-1.8,0.02763811715242337
+LTV courante,110 %,False,-1.7,0.0282601663617571
+LTV courante,110 %,False,-1.6,0.02889598937497284
+LTV courante,110 %,False,-1.5,0.02954588077980924
+LTV courante,110 %,False,-1.4,0.030210140985078793
+LTV courante,110 %,False,-1.3,0.030889076313213137
+LTV courante,110 %,False,-1.2,0.03158299909316664
+LTV courante,110 %,False,-1.1,0.032292227753613734
+LTV courante,110 %,False,-1.0,0.0330170869163694
+LTV courante,110 %,False,-0.9,0.033757907489960326
+LTV courante,110 %,False,-0.8,0.03451502676326745
+LTV courante,110 %,False,-0.7,0.035288788499154955
+LTV courante,110 %,False,-0.6,0.03607954302799843
+LTV courante,110 %,False,-0.5,0.03688764734101857
+LTV courante,110 %,False,-0.4,0.03771346518331686
+LTV courante,110 %,False,-0.3,0.03855736714651248
+LTV courante,110 %,False,-0.2,0.0394197307608648
+LTV courante,110 %,False,-0.1,0.04030094058676448
+LTV courante,110 %,False,0.0,0.041201388305469266
+LTV courante,110 %,False,0.1,0.048272152694170734
+LTV courante,110 %,False,0.2,0.05651715519846212
+LTV courante,110 %,False,0.3,0.06611669219198535
+LTV courante,110 %,False,0.4,0.0772732166265373
+LTV courante,110 %,False,0.5,0.09021192188688576
+LTV courante,110 %,False,0.6,0.10664024820189266
+LTV courante,110 %,False,0.7,0.1258301429640588
+LTV courante,110 %,False,0.8,0.14815315617842295
+LTV courante,110 %,False,0.9,0.17399327814048804
+LTV courante,110 %,False,1.0,0.20373022487951098
+LTV courante,110 %,False,1.1,0.23444993148955873
+LTV courante,110 %,False,1.2,0.26890323252118353
+LTV courante,110 %,False,1.3,0.307241259175009
+LTV courante,110 %,False,1.4,0.34951319884170473
+LTV courante,110 %,False,1.5,0.3956291191224124
+LTV courante,110 %,False,1.6,0.44103719640946926
+LTV courante,110 %,False,1.7,0.48908570306281396
+LTV courante,110 %,False,1.8,0.5392392041085909
+LTV courante,110 %,False,1.9,0.5907821242669471
+LTV courante,110 %,False,2.0,0.6428246285753363
+LTV courante,110 %,False,2.1,0.6941171490331537
+LTV courante,110 %,False,2.2,0.7437536596740191
+LTV courante,110 %,False,2.3,0.7905882822084105
+LTV courante,110 %,False,2.4,0.8335439394664029
+LTV courante,110 %,False,2.5,0.8717146304718435
+LTV courante,110 %,False,2.6,0.9044618088221644
+LTV courante,110 %,False,2.7,0.9314860613300806
+LTV courante,110 %,False,2.8,0.9528566052364723
+LTV courante,110 %,False,2.9,0.9689881847673427
+LTV courante,110 %,False,3.0,0.980566868647022
+Montant à l'octroi,100 k$,False,-3.0,0.04484090953216069
+Montant à l'octroi,100 k$,False,-2.9,0.04598599190339314
+Montant à l'octroi,100 k$,False,-2.8,0.047159526958305276
+Montant à l'octroi,100 k$,False,-2.7,0.04836218033322659
+Montant à l'octroi,100 k$,False,-2.6,0.04959463105266415
+Montant à l'octroi,100 k$,False,-2.5,0.05085757167952898
+Montant à l'octroi,100 k$,False,-2.4,0.05215170845977879
+Montant à l'octroi,100 k$,False,-2.3,0.053477761460910656
+Montant à l'octroi,100 k$,False,-2.2,0.054836464703707066
+Montant à l'octroi,100 k$,False,-2.1,0.05622856628660822
+Montant à l'octroi,100 k$,False,-2.0,0.057654828502048616
+Montant à l'octroi,100 k$,False,-1.9,0.05892995057983752
+Montant à l'octroi,100 k$,False,-1.8,0.0602322869709907
+Montant à l'octroi,100 k$,False,-1.7,0.06156237358393035
+Montant à l'octroi,100 k$,False,-1.6,0.06292075481476911
+Montant à l'octroi,100 k$,False,-1.5,0.06430798358243561
+Montant à l'octroi,100 k$,False,-1.4,0.06572462135826185
+Montant à l'octroi,100 k$,False,-1.3,0.06717123818968096
+Montant à l'octroi,100 k$,False,-1.2,0.06864841271766586
+Montant à l'octroi,100 k$,False,-1.1,0.07015673218752572
+Montant à l'octroi,100 k$,False,-1.0,0.0716967924526638
+Montant à l'octroi,100 k$,False,-0.9,0.07326919797088138
+Montant à l'octroi,100 k$,False,-0.8,0.07487456179279872
+Montant à l'octroi,100 k$,False,-0.7,0.07651350554194902
+Montant à l'octroi,100 k$,False,-0.6,0.07818665938608105
+Montant à l'octroi,100 k$,False,-0.5,0.07989466199919415
+Montant à l'octroi,100 k$,False,-0.4,0.08163816051380757
+Montant à l'octroi,100 k$,False,-0.3,0.08341781046295227
+Montant à l'octroi,100 k$,False,-0.2,0.08523427571135356
+Montant à l'octroi,100 k$,False,-0.1,0.08708822837525643
+Montant à l'octroi,100 k$,False,0.0,0.0889803487303259
+Montant à l'octroi,100 k$,False,0.1,0.10288136584227359
+Montant à l'octroi,100 k$,False,0.2,0.11879687511541381
+Montant à l'octroi,100 k$,False,0.3,0.13696500938667566
+Montant à l'octroi,100 k$,False,0.4,0.15763347007057005
+Montant à l'octroi,100 k$,False,0.5,0.18105274542134264
+Montant à l'octroi,100 k$,False,0.6,0.2101553506183439
+Montant à l'octroi,100 k$,False,0.7,0.2431428299882783
+Montant à l'octroi,100 k$,False,0.8,0.28024962462561753
+Montant à l'octroi,100 k$,False,0.9,0.32161817989633146
+Montant à l'octroi,100 k$,False,1.0,0.36725678738261824
+Montant à l'octroi,100 k$,False,1.1,0.4120728332282523
+Montant à l'octroi,100 k$,False,1.2,0.4599546887129736
+Montant à l'octroi,100 k$,False,1.3,0.5104337204818066
+Montant à l'octroi,100 k$,False,1.4,0.562843005127827
+Montant à l'octroi,100 k$,False,1.5,0.6163132704460537
+Montant à l'octroi,100 k$,False,1.6,0.6650811737343894
+Montant à l'octroi,100 k$,False,1.7,0.7129518087429376
+Montant à l'octroi,100 k$,False,1.8,0.7589670954361915
+Montant à l'octroi,100 k$,False,1.9,0.8021757907269668
+Montant à l'octroi,100 k$,False,2.0,0.8417062743160262
+Montant à l'octroi,100 k$,False,2.1,0.876698033595871
+Montant à l'octroi,100 k$,False,2.2,0.9068507426815667
+Montant à l'octroi,100 k$,False,2.3,0.9319498476369161
+Montant à l'octroi,100 k$,False,2.4,0.9520680116029413
+Montant à l'octroi,100 k$,False,2.5,0.9675462703968517
+Montant à l'octroi,100 k$,False,2.6,0.9789400477419119
+Montant à l'octroi,100 k$,False,2.7,0.9869395744482081
+Montant à l'octroi,100 k$,False,2.8,0.992280456293702
+Montant à l'octroi,100 k$,False,2.9,0.9956619633103783
+Montant à l'octroi,100 k$,False,3.0,0.9976872287590532
+Montant à l'octroi,250 k$ (référence),True,-3.0,0.050183526109277565
+Montant à l'octroi,250 k$ (référence),True,-2.9,0.051461019208366765
+Montant à l'octroi,250 k$ (référence),True,-2.8,0.052770044680034545
+Montant à l'octroi,250 k$ (référence),True,-2.7,0.05411132912448824
+Montant à l'octroi,250 k$ (référence),True,-2.6,0.05548561315455047
+Montant à l'octroi,250 k$ (référence),True,-2.5,0.0568936515163434
+Montant à l'octroi,250 k$ (référence),True,-2.4,0.05833621320161697
+Montant à l'octroi,250 k$ (référence),True,-2.3,0.059814081551006204
+Montant à l'octroi,250 k$ (référence),True,-2.2,0.06132805434747213
+Montant à l'octroi,250 k$ (référence),True,-2.1,0.06287894389913917
+Montant à l'octroi,250 k$ (référence),True,-2.0,0.06446757711070661
+Montant à l'octroi,250 k$ (référence),True,-1.9,0.06588759492290341
+Montant à l'octroi,250 k$ (référence),True,-1.8,0.06733765715473117
+Montant à l'octroi,250 k$ (référence),True,-1.7,0.06881834342514648
+Montant à l'octroi,250 k$ (référence),True,-1.6,0.07033024195823256
+Montant à l'octroi,250 k$ (référence),True,-1.5,0.07187394958612958
+Montant à l'octroi,250 k$ (référence),True,-1.4,0.07345007174446427
+Montant à l'octroi,250 k$ (référence),True,-1.3,0.07505922245984731
+Montant à l'octroi,250 k$ (référence),True,-1.2,0.07670202432899065
+Montant à l'octroi,250 k$ (référence),True,-1.1,0.07837910848898111
+Montant à l'octroi,250 k$ (référence),True,-1.0,0.08009111457822993
+Montant à l'octroi,250 k$ (référence),True,-0.9,0.08183869068760019
+Montant à l'octroi,250 k$ (référence),True,-0.8,0.08362249330119587
+Montant à l'octroi,250 k$ (référence),True,-0.7,0.08544318722628164
+Montant à l'octroi,250 k$ (référence),True,-0.6,0.08730144551178043
+Montant à l'octroi,250 k$ (référence),True,-0.5,0.0891979493547822
+Montant à l'octroi,250 k$ (référence),True,-0.4,0.09113338799447335
+Montant à l'octroi,250 k$ (référence),True,-0.3,0.09310845859288519
+Montant à l'octroi,250 k$ (référence),True,-0.2,0.09512386610183354
+Montant à l'octroi,250 k$ (référence),True,-0.1,0.09718032311540892
+Montant à l'octroi,250 k$ (référence),True,0.0,0.09927854970735528
+Montant à l'octroi,250 k$ (référence),True,0.1,0.11897977685858008
+Montant à l'octroi,250 k$ (référence),True,0.2,0.14224579349652267
+Montant à l'octroi,250 k$ (référence),True,0.3,0.16956937236511882
+Montant à l'octroi,250 k$ (référence),True,0.4,0.2014437757323636
+Montant à l'octroi,250 k$ (référence),True,0.5,0.23832783757306764
+Montant à l'octroi,250 k$ (référence),True,0.6,0.2840365661894364
+Montant à l'octroi,250 k$ (référence),True,0.7,0.33624415573496347
+Montant à l'octroi,250 k$ (référence),True,0.8,0.3948950576600996
+Montant à l'octroi,250 k$ (référence),True,0.9,0.459474629106589
+Montant à l'octroi,250 k$ (référence),True,1.0,0.5288776165356786
+Montant à l'octroi,250 k$ (référence),True,1.1,0.5956565442466437
+Montant à l'octroi,250 k$ (référence),True,1.2,0.6631082914792366
+Montant à l'octroi,250 k$ (référence),True,1.3,0.7289111209396905
+Montant à l'octroi,250 k$ (référence),True,1.4,0.7905471079248845
+Montant à l'octroi,250 k$ (référence),True,1.5,0.8456155128592736
+Montant à l'octroi,250 k$ (référence),True,1.6,0.889234375835548
+Montant à l'octroi,250 k$ (référence),True,1.7,0.9246234356435801
+Montant à l'octroi,250 k$ (référence),True,1.8,0.9516555361681157
+Montant à l'octroi,250 k$ (référence),True,1.9,0.9709638403134503
+Montant à l'octroi,250 k$ (référence),True,2.0,0.9837723207417155
+Montant à l'octroi,250 k$ (référence),True,2.1,0.9915912418936683
+Montant à l'octroi,250 k$ (référence),True,2.2,0.9959893793342803
+Montant à l'octroi,250 k$ (référence),True,2.3,0.9982472498260895
+Montant à l'octroi,250 k$ (référence),True,2.4,0.9993005636283452
+Montant à l'octroi,250 k$ (référence),True,2.5,0.9997457042564607
+Montant à l'octroi,250 k$ (référence),True,2.6,0.9999158325809807
+Montant à l'octroi,250 k$ (référence),True,2.7,0.999974622795152
+Montant à l'octroi,250 k$ (référence),True,2.8,0.9999930155605746
+Montant à l'octroi,250 k$ (référence),True,2.9,0.999998239404259
+Montant à l'octroi,250 k$ (référence),True,3.0,0.9999995917210661
+Montant à l'octroi,500 k$,False,-3.0,0.05463088551739137
+Montant à l'octroi,500 k$,False,-2.9,0.056017937380250515
+Montant à l'octroi,500 k$,False,-2.8,0.05743903481128665
+Montant à l'octroi,500 k$,False,-2.7,0.05889495225632335
+Montant à l'octroi,500 k$,False,-2.6,0.060386478546861966
+Montant à l'octroi,500 k$,False,-2.5,0.061914416989578
+Montant à l'octroi,500 k$,False,-2.4,0.06347958544490562
+Montant à l'octroi,500 k$,False,-2.3,0.06508281639387137
+Montant à l'octroi,500 k$,False,-2.2,0.06672495699229852
+Montant à l'octroi,500 k$,False,-2.1,0.06840686911146121
+Montant à l'octroi,500 k$,False,-2.0,0.07012942936422539
+Montant à l'octroi,500 k$,False,-1.9,0.07166891562038291
+Montant à l'octroi,500 k$,False,-1.8,0.07324073622358362
+Montant à l'octroi,500 k$,False,-1.7,0.07484550407063584
+Montant à l'octroi,500 k$,False,-1.6,0.07648384063169256
+Montant à l'octroi,500 k$,False,-1.5,0.07815637592171731
+Montant à l'octroi,500 k$,False,-1.4,0.07986374846268829
+Montant à l'octroi,500 k$,False,-1.3,0.08160660523604801
+Montant à l'octroi,500 k$,False,-1.2,0.08338560162488351
+Montant à l'octroi,500 k$,False,-1.1,0.0852014013453074
+Montant à l'octroi,500 k$,False,-1.0,0.08705467636649156
+Montant à l'octroi,500 k$,False,-0.9,0.08894610681878679
+Montant à l'octroi,500 k$,False,-0.8,0.09087638088934225
+Montant à l'octroi,500 k$,False,-0.7,0.09284619470462452
+Montant à l'octroi,500 k$,False,-0.6,0.09485625219921057
+Montant à l'octroi,500 k$,False,-0.5,0.09690726497021784
+Montant à l'octroi,500 k$,False,-0.4,0.09899995211671031
+Montant à l'octroi,500 k$,False,-0.3,0.10113504006340301
+Montant à l'octroi,500 k$,False,-0.2,0.10331326236796923
+Montant à l'octroi,500 k$,False,-0.1,0.10553535951123583
+Montant à l'octroi,500 k$,False,0.0,0.10780207866953229
+Montant à l'octroi,500 k$,False,0.1,0.13267475829887254
+Montant à l'octroi,500 k$,False,0.2,0.162698635672746
+Montant à l'octroi,500 k$,False,0.3,0.19863579402278597
+Montant à l'octroi,500 k$,False,0.4,0.24120263863038816
+Montant à l'octroi,500 k$,False,0.5,0.2909724061426928
+Montant à l'octroi,500 k$,False,0.6,0.35227036898774333
+Montant à l'octroi,500 k$,False,0.7,0.4218587145032294
+Montant à l'octroi,500 k$,False,0.8,0.49866618772459637
+Montant à l'octroi,500 k$,False,0.9,0.5805364700927366
+Montant à l'octroi,500 k$,False,1.0,0.664133986160698
+Montant à l'octroi,500 k$,False,1.1,0.7398256746291629
+Montant à l'octroi,500 k$,False,1.2,0.8093836376463054
+Montant à l'octroi,500 k$,False,1.3,0.8692594906207183
+Montant à l'octroi,500 k$,False,1.4,0.9169902187435435
+Montant à l'octroi,500 k$,False,1.5,0.9517937158159603
+Montant à l'octroi,500 k$,False,1.6,0.9736136034313813
+Montant à l'octroi,500 k$,False,1.7,0.9869266796462313
+Montant à l'octroi,500 k$,False,1.8,0.9941916580528944
+Montant à l'octroi,500 k$,False,1.9,0.9977046207812156
+Montant à l'octroi,500 k$,False,2.0,0.9991982223313679
+Montant à l'octroi,500 k$,False,2.1,0.9997525439805107
+Montant à l'octroi,500 k$,False,2.2,0.9999328098326771
+Montant à l'octroi,500 k$,False,2.3,0.9999839293713342
+Montant à l'octroi,500 k$,False,2.4,0.9999966009507875
+Montant à l'octroi,500 k$,False,2.5,0.9999993603451092
+Montant à l'octroi,500 k$,False,2.6,0.9999998920427068
+Montant à l'octroi,500 k$,False,2.7,0.9999999835076628
+Montant à l'octroi,500 k$,False,2.8,0.9999999976966899
+Montant à l'octroi,500 k$,False,2.9,0.9999999997029239
+Montant à l'octroi,500 k$,False,3.0,0.9999999999642613
+Burnout (mois passés dans la monnaie),0 (référence),True,-3.0,0.050183526109277565
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.9,0.051461019208366765
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.8,0.052770044680034545
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.7,0.05411132912448824
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.6,0.05548561315455047
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.5,0.0568936515163434
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.4,0.05833621320161697
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.3,0.059814081551006204
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.2,0.06132805434747213
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.1,0.06287894389913917
+Burnout (mois passés dans la monnaie),0 (référence),True,-2.0,0.06446757711070661
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.9,0.06588759492290341
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.8,0.06733765715473117
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.7,0.06881834342514648
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.6,0.07033024195823256
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.5,0.07187394958612958
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.4,0.07345007174446427
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.3,0.07505922245984731
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.2,0.07670202432899065
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.1,0.07837910848898111
+Burnout (mois passés dans la monnaie),0 (référence),True,-1.0,0.08009111457822993
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.9,0.08183869068760019
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.8,0.08362249330119587
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.7,0.08544318722628164
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.6,0.08730144551178043
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.5,0.0891979493547822
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.4,0.09113338799447335
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.3,0.09310845859288519
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.2,0.09512386610183354
+Burnout (mois passés dans la monnaie),0 (référence),True,-0.1,0.09718032311540892
+Burnout (mois passés dans la monnaie),0 (référence),True,0.0,0.09927854970735528
+Burnout (mois passés dans la monnaie),0 (référence),True,0.1,0.11897977685858008
+Burnout (mois passés dans la monnaie),0 (référence),True,0.2,0.14224579349652267
+Burnout (mois passés dans la monnaie),0 (référence),True,0.3,0.16956937236511882
+Burnout (mois passés dans la monnaie),0 (référence),True,0.4,0.2014437757323636
+Burnout (mois passés dans la monnaie),0 (référence),True,0.5,0.23832783757306764
+Burnout (mois passés dans la monnaie),0 (référence),True,0.6,0.2840365661894364
+Burnout (mois passés dans la monnaie),0 (référence),True,0.7,0.33624415573496347
+Burnout (mois passés dans la monnaie),0 (référence),True,0.8,0.3948950576600996
+Burnout (mois passés dans la monnaie),0 (référence),True,0.9,0.459474629106589
+Burnout (mois passés dans la monnaie),0 (référence),True,1.0,0.5288776165356786
+Burnout (mois passés dans la monnaie),0 (référence),True,1.1,0.5956565442466437
+Burnout (mois passés dans la monnaie),0 (référence),True,1.2,0.6631082914792366
+Burnout (mois passés dans la monnaie),0 (référence),True,1.3,0.7289111209396905
+Burnout (mois passés dans la monnaie),0 (référence),True,1.4,0.7905471079248845
+Burnout (mois passés dans la monnaie),0 (référence),True,1.5,0.8456155128592736
+Burnout (mois passés dans la monnaie),0 (référence),True,1.6,0.889234375835548
+Burnout (mois passés dans la monnaie),0 (référence),True,1.7,0.9246234356435801
+Burnout (mois passés dans la monnaie),0 (référence),True,1.8,0.9516555361681157
+Burnout (mois passés dans la monnaie),0 (référence),True,1.9,0.9709638403134503
+Burnout (mois passés dans la monnaie),0 (référence),True,2.0,0.9837723207417155
+Burnout (mois passés dans la monnaie),0 (référence),True,2.1,0.9915912418936683
+Burnout (mois passés dans la monnaie),0 (référence),True,2.2,0.9959893793342803
+Burnout (mois passés dans la monnaie),0 (référence),True,2.3,0.9982472498260895
+Burnout (mois passés dans la monnaie),0 (référence),True,2.4,0.9993005636283452
+Burnout (mois passés dans la monnaie),0 (référence),True,2.5,0.9997457042564607
+Burnout (mois passés dans la monnaie),0 (référence),True,2.6,0.9999158325809807
+Burnout (mois passés dans la monnaie),0 (référence),True,2.7,0.999974622795152
+Burnout (mois passés dans la monnaie),0 (référence),True,2.8,0.9999930155605746
+Burnout (mois passés dans la monnaie),0 (référence),True,2.9,0.999998239404259
+Burnout (mois passés dans la monnaie),0 (référence),True,3.0,0.9999995917210661
+Burnout (mois passés dans la monnaie),12,False,-3.0,0.0528812563323906
+Burnout (mois passés dans la monnaie),12,False,-2.9,0.0542252790070612
+Burnout (mois passés dans la monnaie),12,False,-2.8,0.05560236400505503
+Burnout (mois passés dans la monnaie),12,False,-2.7,0.05701326726273459
+Burnout (mois passés dans la monnaie),12,False,-2.6,0.058458758971106195
+Burnout (mois passés dans la monnaie),12,False,-2.5,0.05993962367828376
+Burnout (mois passés dans la monnaie),12,False,-2.4,0.06145666038207098
+Burnout (mois passés dans la monnaie),12,False,-2.3,0.06301068261187315
+Burnout (mois passés dans la monnaie),12,False,-2.2,0.0646025184991118
+Burnout (mois passés dans la monnaie),12,False,-2.1,0.06623301083527522
+Burnout (mois passés dans la monnaie),12,False,-2.0,0.06790301711669633
+Burnout (mois passés dans la monnaie),12,False,-1.9,0.06939562792855358
+Burnout (mois passés dans la monnaie),12,False,-1.8,0.07091967934219034
+Burnout (mois passés dans la monnaie),12,False,-1.7,0.07247577149695583
+Burnout (mois passés dans la monnaie),12,False,-1.6,0.07406451313184415
+Burnout (mois passés dans la monnaie),12,False,-1.5,0.07568652156982414
+Burnout (mois passés dans la monnaie),12,False,-1.4,0.07734242269361502
+Burnout (mois passés dans la monnaie),12,False,-1.3,0.07903285091243362
+Burnout (mois passés dans la monnaie),12,False,-1.2,0.08075844911922991
+Burnout (mois passés dans la monnaie),12,False,-1.1,0.08251986863790273
+Burnout (mois passés dans la monnaie),12,False,-1.0,0.0843177691599768
+Burnout (mois passés dans la monnaie),12,False,-0.9,0.0861528186701983
+Burnout (mois passés dans la monnaie),12,False,-0.8,0.08802569336049437
+Burnout (mois passés dans la monnaie),12,False,-0.7,0.08993707753171742
+Burnout (mois passés dans la monnaie),12,False,-0.6,0.09188766348258237
+Burnout (mois passés dans la monnaie),12,False,-0.5,0.09387815138518352
+Burnout (mois passés dans la monnaie),12,False,-0.4,0.09590924914645782
+Burnout (mois passés dans la monnaie),12,False,-0.3,0.09798167225494758
+Burnout (mois passés dans la monnaie),12,False,-0.2,0.10009614361219199
+Burnout (mois passés dans la monnaie),12,False,-0.1,0.10225339334805916
+Burnout (mois passés dans la monnaie),12,False,0.0,0.1044541586193164
+Burnout (mois passés dans la monnaie),12,False,0.1,0.11723366740149488
+Burnout (mois passés dans la monnaie),12,False,0.2,0.13144906072165963
+Burnout (mois passés dans la monnaie),12,False,0.3,0.14722776488842515
+Burnout (mois passés dans la monnaie),12,False,0.4,0.1646993600198381
+Burnout (mois passés dans la monnaie),12,False,0.5,0.1839927642135979
+Burnout (mois passés dans la monnaie),12,False,0.6,0.20789682301442214
+Burnout (mois passés dans la monnaie),12,False,0.7,0.23439882563089243
+Burnout (mois passés dans la monnaie),12,False,0.8,0.263634986537191
+Burnout (mois passés dans la monnaie),12,False,0.9,0.29570450763865475
+Burnout (mois passés dans la monnaie),12,False,1.0,0.33065479823303523
+Burnout (mois passés dans la monnaie),12,False,1.1,0.3639133238639086
+Burnout (mois passés dans la monnaie),12,False,1.2,0.3993350215225817
+Burnout (mois passés dans la monnaie),12,False,1.3,0.4367875117769152
+Burnout (mois passés dans la monnaie),12,False,1.4,0.47606699409259845
+Burnout (mois passés dans la monnaie),12,False,1.5,0.5168909120620827
+Burnout (mois passés dans la monnaie),12,False,1.6,0.5542005265937953
+Burnout (mois passés dans la monnaie),12,False,1.7,0.5921307487114754
+Burnout (mois passés dans la monnaie),12,False,1.8,0.6303193672734346
+Burnout (mois passés dans la monnaie),12,False,1.9,0.6683609886951558
+Burnout (mois passés dans la monnaie),12,False,2.0,0.7058170607967158
+Burnout (mois passés dans la monnaie),12,False,2.1,0.7420272164371327
+Burnout (mois passés dans la monnaie),12,False,2.2,0.7767542931073734
+Burnout (mois passés dans la monnaie),12,False,2.3,0.8095652577375261
+Burnout (mois passés dans la monnaie),12,False,2.4,0.8400673494769293
+Burnout (mois passés dans la monnaie),12,False,2.5,0.8679297854095142
+Burnout (mois passés dans la monnaie),12,False,2.6,0.8929033681325445
+Burnout (mois passés dans la monnaie),12,False,2.7,0.9148357685861327
+Burnout (mois passés dans la monnaie),12,False,2.8,0.9336804260735447
+Burnout (mois passés dans la monnaie),12,False,2.9,0.9494975486725041
+Burnout (mois passés dans la monnaie),12,False,3.0,0.9624465896290604
+Burnout (mois passés dans la monnaie),36,False,-3.0,0.05402128496947012
+Burnout (mois passés dans la monnaie),36,False,-2.9,0.05539335536988188
+Burnout (mois passés dans la monnaie),36,False,-2.8,0.05679912956433775
+Burnout (mois passés dans la monnaie),36,False,-2.7,0.05823937559570802
+Burnout (mois passés dans la monnaie),36,False,-2.6,0.05971487584919033
+Burnout (mois passés dans la monnaie),36,False,-2.5,0.061226427146425344
+Burnout (mois passés dans la monnaie),36,False,-2.4,0.06277484082906393
+Burnout (mois passés dans la monnaie),36,False,-2.3,0.06436094283096261
+Burnout (mois passés dans la monnaie),36,False,-2.2,0.0659855737381484
+Burnout (mois passés dans la monnaie),36,False,-2.1,0.06764958883565064
+Burnout (mois passés dans la monnaie),36,False,-2.0,0.06935385814025508
+Burnout (mois passés dans la monnaie),36,False,-1.9,0.07087703052669159
+Burnout (mois passés dans la monnaie),36,False,-1.8,0.07243222691300422
+Burnout (mois passés dans la monnaie),36,False,-1.7,0.0740200558001275
+Burnout (mois passés dans la monnaie),36,False,-1.6,0.07564113427351826
+Burnout (mois passés dans la monnaie),36,False,-1.5,0.07729608797917387
+Burnout (mois passés dans la monnaie),36,False,-1.4,0.07898555109063654
+Burnout (mois passés dans la monnaie),36,False,-1.3,0.08071016626649874
+Burnout (mois passés dans la monnaie),36,False,-1.2,0.08247058459790357
+Burnout (mois passés dans la monnaie),36,False,-1.1,0.08426746554552089
+Burnout (mois passés dans la monnaie),36,False,-1.0,0.08610147686545755
+Burnout (mois passés dans la monnaie),36,False,-0.9,0.0879732945235463
+Burnout (mois passés dans la monnaie),36,False,-0.8,0.08988360259743722
+Burnout (mois passés dans la monnaie),36,False,-0.7,0.09183309316589727
+Burnout (mois passés dans la monnaie),36,False,-0.6,0.09382246618470724
+Burnout (mois passés dans la monnaie),36,False,-0.5,0.09585242934852412
+Burnout (mois passés dans la monnaie),36,False,-0.4,0.09792369793805877
+Burnout (mois passés dans la monnaie),36,False,-0.3,0.10003699465190252
+Burnout (mois passés dans la monnaie),36,False,-0.2,0.10219304942231466
+Burnout (mois passés dans la monnaie),36,False,-0.1,0.10439259921426525
+Burnout (mois passés dans la monnaie),36,False,0.0,0.10663638780701068
+Burnout (mois passés dans la monnaie),36,False,0.1,0.11652845454609351
+Burnout (mois passés dans la monnaie),36,False,0.2,0.12726557457616794
+Burnout (mois passés dans la monnaie),36,False,0.3,0.1389054665232049
+Burnout (mois passés dans la monnaie),36,False,0.4,0.15150684900114397
+Burnout (mois passés dans la monnaie),36,False,0.5,0.1651287698656575
+Burnout (mois passés dans la monnaie),36,False,0.6,0.18220634006470038
+Burnout (mois passés dans la monnaie),36,False,0.7,0.20081045986443113
+Burnout (mois passés dans la monnaie),36,False,0.8,0.22102329867238957
+Burnout (mois passés dans la monnaie),36,False,0.9,0.24291862936042663
+Burnout (mois passés dans la monnaie),36,False,1.0,0.2665581655841791
+Burnout (mois passés dans la monnaie),36,False,1.1,0.28813907753018075
+Burnout (mois passés dans la monnaie),36,False,1.2,0.3110391476247162
+Burnout (mois passés dans la monnaie),36,False,1.3,0.33526113023660775
+Burnout (mois passés dans la monnaie),36,False,1.4,0.36079173408561305
+Burnout (mois passés dans la monnaie),36,False,1.5,0.3875990267362984
+Burnout (mois passés dans la monnaie),36,False,1.6,0.4115088896707424
+Burnout (mois passés dans la monnaie),36,False,1.7,0.43626782962077715
+Burnout (mois passés dans la monnaie),36,False,1.8,0.4618151518770378
+Burnout (mois passés dans la monnaie),36,False,1.9,0.4880755740693372
+Burnout (mois passés dans la monnaie),36,False,2.0,0.5149585919322686
+Burnout (mois passés dans la monnaie),36,False,2.1,0.5421457794976574
+Burnout (mois passés dans la monnaie),36,False,2.2,0.569722864425619
+Burnout (mois passés dans la monnaie),36,False,2.3,0.5975565194311631
+Burnout (mois passés dans la monnaie),36,False,2.4,0.6254997921662835
+Burnout (mois passés dans la monnaie),36,False,2.5,0.6533936164476856
+Burnout (mois passés dans la monnaie),36,False,2.6,0.6810689158666203
+Burnout (mois passés dans la monnaie),36,False,2.7,0.7083493174329429
+Burnout (mois passés dans la monnaie),36,False,2.8,0.735054462575995
+Burnout (mois passés dans la monnaie),36,False,2.9,0.7610038658483436
+Burnout (mois passés dans la monnaie),36,False,3.0,0.7860212294481087
