@@ -18,7 +18,7 @@
 | Backtesting de stratégies sur Capgemini | Trading | Excel | [Fichier](./Analyse%20capgemini.xlsx) |
 | Rendements boursiers multi-actifs | Finance quantitative | R | [Script](./Finance.R) |
 | Dashboard de suivi des ventes | BI | Power BI | [Fichier](./sales.pbix) |
-| Accès aux centres de santé (Centre-Val de Loire) | Géodata / dataviz | R Shiny | [Code](./dashboard-centres-sante-cvl) |
+| Accès aux centres de santé (Centre-Val de Loire) | Géodata / dataviz | R Shiny | [Application en ligne](https://01a2426a-7ed6-c5a3-65d3-1118cbc3dedd.share.connect.posit.cloud/) · [Code](./dashboard-centres-sante-cvl) |
 
 ---
 
@@ -60,6 +60,8 @@ Données 2023 : 1 043 lignes, 500 commandes, 4 régions
 - **Chiffres clés** : CA de **2,40 M€**, panier moyen ≈ 4 800 €, **24,6 %** de commandes annulées
 
 ### 🗺️ Accès aux centres de santé en Centre-Val de Loire (R Shiny)
+👉 **[Ouvrir l'application en ligne](https://01a2426a-7ed6-c5a3-65d3-1118cbc3dedd.share.connect.posit.cloud/)** (Posit Connect Cloud ; quelques secondes de chargement si elle est en veille)
+
 Tableau de bord interactif (flexdashboard + Shiny) croisant les logements sociaux (RPLS 2025) et les centres de santé (BPE 2025)
 - **Indicateur** : distance de chaque parcelle de logements sociaux au centre de santé le plus proche, et nombre de centres à moins de 3 km
 - **Filtres** : département, type de logement, année de construction, éloignement minimal (pour isoler les logements les moins bien desservis)
